@@ -2,6 +2,7 @@
 uid: "f70320cf-d8a8-59e3-8da4-659330df2c79"
 slug: "summary"
 title: "Tổng kết và dự án cuối khóa"
+summary: "Đề dự án có rubric: ERD, schema 3NF có ràng buộc, seed, 15-20 truy vấn báo cáo, transaction, view, function/trigger, `EXPLAIN` trước/sau index, API nhỏ dùng truy vấn tham số hóa, backup; lộ trình học tiếp"
 objectives:
   - "Tự kiểm tra mình đã nắm từng chặng chưa bằng 10 câu ôn tập có đáp án."
   - "Thiết kế và xây dựng một database hoàn chỉnh cho một bài toán thật: từ ERD, schema 3NF có ràng buộc, dữ liệu mẫu, đến truy vấn báo cáo, index, API và sao lưu."

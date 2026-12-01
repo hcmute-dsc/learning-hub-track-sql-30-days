@@ -2,6 +2,7 @@
 uid: "95cfcf3a-d50e-5110-9e23-8439de6da65d"
 slug: "views"
 title: "Ngày 19: View và materialized view"
+summary: "View, view cập nhật được và giới hạn, `WITH CHECK OPTION`, materialized view và `REFRESH`, dùng view để giới hạn những gì người khác được xem"
 objectives:
   - "Viết được `CREATE VIEW` để gói một truy vấn JOIN và GROUP BY dài thành một tên ngắn, rồi truy vấn view như một bảng."
   - "Sửa view đúng luật của PostgreSQL (`CREATE OR REPLACE VIEW` chỉ thêm cột ở cuối) và xóa view khi có view khác phụ thuộc."

@@ -2,6 +2,7 @@
 uid: "ec9b758d-47df-55b9-bece-b913cdda65f7"
 slug: "join"
 title: "Ngày 10: Kết hợp nhiều bảng với JOIN"
+summary: "`INNER`/`LEFT`/`RIGHT`/`FULL`/`CROSS JOIN`, SELF JOIN (`employees`), JOIN 3-4 bảng, alias bảng, điều kiện ở `ON` và ở `WHERE` với `LEFT JOIN`, anti-join, nhân dòng khi JOIN rồi `SUM`"
 objectives:
   - "Viết được truy vấn `INNER JOIN` và `LEFT JOIN` có alias bảng để lấy thông tin từ 2-4 bảng liên quan."
   - "Chọn đúng kiểu JOIN (INNER, LEFT, RIGHT, FULL, CROSS) và dự đoán được số dòng kết quả."

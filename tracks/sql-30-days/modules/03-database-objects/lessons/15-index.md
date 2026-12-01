@@ -2,6 +2,7 @@
 uid: "5e972586-b489-513f-b017-17ea2a430910"
 slug: "index"
 title: "Ngày 15: Index"
+summary: "B-tree, đo trước/sau trên schema `perf`, index nhiều cột và quy tắc tiền tố trái, `UNIQUE` index, partial index, expression index, selectivity, chi phí ghi, index cho khóa ngoại"
 objectives:
   - "Tạo, liệt kê và xóa index bằng `CREATE INDEX`, `pg_indexes`, `DROP INDEX`."
   - "Đo một truy vấn trước và sau khi tạo index bằng `EXPLAIN ANALYZE` và nhận ra truy vấn có dùng index hay không."

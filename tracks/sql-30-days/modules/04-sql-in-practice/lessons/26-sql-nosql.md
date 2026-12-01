@@ -2,6 +2,7 @@
 uid: "9f948b19-3359-5ce1-87a2-90be2bf09e9b"
 slug: "sql-nosql"
 title: "Ngày 26: SQL và NoSQL"
+summary: "So sánh mô hình dữ liệu, khi nào chọn gì (bài đọc)"
 objectives:
   - "Kể tên 4 loại NoSQL chính và một bài toán phù hợp với mỗi loại."
   - "Giải thích đúng các khác biệt về schema, JOIN, transaction và cách mở rộng giữa PostgreSQL và một hệ NoSQL như MongoDB."

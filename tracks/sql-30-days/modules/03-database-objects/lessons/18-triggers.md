@@ -2,6 +2,7 @@
 uid: "989b8b1f-0750-5a71-aa0b-21f1ad8cc4d7"
 slug: "triggers"
 title: "Ngày 18: Trigger"
+summary: "Trigger PL/pgSQL: `BEFORE`/`AFTER`, `ROW`/`STATEMENT`, `NEW`/`OLD`; trừ tồn kho, audit log, chặn dữ liệu sai; khi nào không nên dùng trigger"
 objectives:
   - "Viết được trigger function (`RETURNS trigger`) và gắn nó vào bảng bằng `CREATE TRIGGER`."
   - "Chọn đúng BEFORE hay AFTER, FOR EACH ROW hay FOR EACH STATEMENT, và dùng `NEW`, `OLD`, `TG_OP`, điều kiện `WHEN`."
