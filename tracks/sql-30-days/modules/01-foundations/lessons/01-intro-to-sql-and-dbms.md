@@ -78,12 +78,7 @@ Hướng dẫn đầy đủ (kể cả xử lý sự cố, nạp dữ liệu l�
 Docker chạy PostgreSQL trong một "container" tách biệt, không đụng tới máy bạn, và dữ liệu mẫu được nạp tự động.
 
 1. Cài [Docker Desktop](https://www.docker.com/products/docker-desktop/) và mở nó lên.
-2. Tải khóa học về và mở terminal ở thư mục `tracks/sql-30-days` (nơi có file `docker-compose.yml`):
-
-```sh
-git clone https://github.com/hcmute-dsc/learning-hub-content.git
-cd learning-hub-content/tracks/sql-30-days
-```
+2. Vào [tab Cài đặt](https://learn.hcmute-dsc.io.vn/tracks/sql-30-days/setup) của lộ trình, bấm **Tải .zip** ở thẻ "Bộ file cài đặt", giải nén, rồi mở terminal trong thư mục `sql-30-days` vừa giải nén (nơi có file `docker-compose.yml`). Không cần Git.
 
 Mọi lệnh `docker compose ...` và đường dẫn `setup/...` trong khóa học đều chạy từ thư mục này.
 

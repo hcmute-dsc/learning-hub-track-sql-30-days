@@ -127,7 +127,7 @@ flowchart LR
     F2["File trên máy chủ DB"] -->|"COPY: server tự đọc file"| DB
 ```
 
-Khi bạn chạy `docker compose exec db psql ...`, psql cũng chạy bên trong container, nên cả `COPY` lẫn `\copy` đều thấy `/data`. Nếu bạn cài psql trực tiếp trên Windows và kết nối tới `localhost:5432`, `\copy` đọc file theo đường dẫn Windows (ví dụ `'D:/repos/learning-hub-content/tracks/sql-30-days/setup/data/new_customers.csv'`), còn `COPY` thì không thấy file đó.
+Khi bạn chạy `docker compose exec db psql ...`, psql cũng chạy bên trong container, nên cả `COPY` lẫn `\copy` đều thấy `/data`. Nếu bạn cài psql trực tiếp trên Windows và kết nối tới `localhost:5432`, `\copy` đọc file theo đường dẫn Windows (ví dụ `'C:/Users/ban/Downloads/sql-30-days/setup/data/new_customers.csv'`), còn `COPY` thì không thấy file đó.
 
 Với database trên cloud (Supabase, Neon, RDS...) bạn không có quyền superuser và không đặt file lên máy chủ được, nên file phải do phía client đọc rồi gửi qua kết nối: dùng `\copy`, hoặc `COPY ... FROM STDIN` từ code ứng dụng (ví dụ `cursor.copy()` của psycopg 3). Một user bình thường chạy `COPY` với file sẽ nhận lỗi:
 
@@ -560,12 +560,12 @@ Nếu mọi cột đều là chữ thì không có lỗi nào, dòng `full_name,
 
 ```sql
 COPY customers (full_name, email, phone, city, birth_date)
-FROM 'D:/repos/learning-hub-content/tracks/sql-30-days/setup/data/new_customers.csv'
+FROM 'C:/Users/ban/Downloads/sql-30-days/setup/data/new_customers.csv'
 WITH (FORMAT csv, HEADER true);
 ```
 
 ```text
-ERROR:  could not open file "D:/repos/learning-hub-content/tracks/sql-30-days/setup/data/new_customers.csv" for reading: No such file or directory
+ERROR:  could not open file "C:/Users/ban/Downloads/sql-30-days/setup/data/new_customers.csv" for reading: No such file or directory
 HINT:  COPY FROM instructs the PostgreSQL server process to read a file. You may want a client-side facility such as psql's \copy.
 ```
 
