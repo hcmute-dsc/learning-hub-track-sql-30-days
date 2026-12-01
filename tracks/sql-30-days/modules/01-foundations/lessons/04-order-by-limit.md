@@ -2,6 +2,7 @@
 uid: "e6b0c5cb-4ad5-5d35-b580-b089b579b24b"
 slug: "order-by-limit"
 title: "Ngày 4: ORDER BY và LIMIT, sắp xếp và phân trang"
+summary: "`ORDER BY` nhiều cột, `ASC`/`DESC`, `NULLS FIRST`/`LAST`; `LIMIT`/`OFFSET`, `FETCH FIRST`; phân trang và vấn đề `OFFSET` lớn"
 objectives:
   - "Viết được `ORDER BY` nhiều cột, trộn `ASC`/`DESC`, và chọn chỗ đứng cho `NULL` bằng `NULLS FIRST`/`NULLS LAST`."
   - "Lấy được top N bằng `LIMIT` hoặc `FETCH FIRST`, biết khi nào cần `WITH TIES`."

@@ -2,6 +2,7 @@
 uid: "9fce6157-6b2b-5afe-bad8-2da4e4c62a57"
 slug: "review-1"
 title: "Ngày 7: Ôn tập 1 (Ngày 1 đến 6)"
+summary: "Bài tập tổng hợp Ngày 1-6"
 objectives:
   - "Tự kiểm tra mình đã nắm chắc phần nào của Ngày 1 đến 6 và phần nào cần đọc lại."
   - "Viết được truy vấn đọc dữ liệu kết hợp lọc, xử lý NULL, sắp xếp, phân trang và cột tính toán."

@@ -2,6 +2,7 @@
 uid: "5c8090fb-1075-5af9-8068-54c1aa6e9f08"
 slug: "case-when"
 title: "Ngày 13: CASE và tổng hợp có điều kiện"
+summary: "`CASE` simple/searched, `CASE` trong `SELECT`/`ORDER BY`/`UPDATE`, `SUM(CASE ...)`, `FILTER (WHERE ...)`, pivot đơn giản"
 objectives:
   - "Viết được `CASE` dạng tìm kiếm (searched) và dạng đơn giản (simple) để gắn nhãn, phân loại dữ liệu."
   - "Dùng `CASE` trong `ORDER BY` để sắp xếp theo thứ tự nghiệp vụ, và trong `GROUP BY` để gom nhóm theo phân khúc tự định nghĩa."

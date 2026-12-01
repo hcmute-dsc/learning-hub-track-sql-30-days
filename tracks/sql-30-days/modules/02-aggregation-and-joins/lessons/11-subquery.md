@@ -2,6 +2,7 @@
 uid: "b6103102-58b2-59ef-b904-f6164e82dda0"
 slug: "subquery"
 title: "Ngày 11: Truy vấn con (subquery) và CTE"
+summary: "Subquery vô hướng, `IN`, `EXISTS`/`NOT EXISTS`, bẫy `NOT IN` với NULL, subquery tương quan, subquery trong `FROM`, CTE `WITH` (không đệ quy)"
 objectives:
   - "Viết được subquery vô hướng trong `WHERE` và `SELECT` để so sánh với một giá trị tính toán (trung bình, lớn nhất)."
   - "Dùng được `IN`, `EXISTS`, `NOT EXISTS` để lọc theo dữ liệu ở bảng khác, và giải thích được vì sao `NOT IN` trả về 0 dòng khi danh sách có NULL."

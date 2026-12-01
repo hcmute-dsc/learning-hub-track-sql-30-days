@@ -2,6 +2,7 @@
 uid: "0e099bb5-7564-5554-948b-ae363d597116"
 slug: "group-by-having"
 title: "Ngày 9: Nhóm dữ liệu với GROUP BY và HAVING"
+summary: "Nhóm theo một và nhiều cột, `HAVING` khác `WHERE`, thứ tự thực thi logic đầy đủ; `ROLLUP` nhắc qua"
 objectives:
   - "Viết truy vấn `GROUP BY` theo một cột, nhiều cột hoặc một biểu thức (năm, tháng) để làm báo cáo tổng hợp."
   - "Giải thích được quy tắc \"cột trong SELECT phải nằm trong GROUP BY hoặc nằm trong hàm tổng hợp\" và sửa được lỗi tương ứng."

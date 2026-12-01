@@ -2,6 +2,7 @@
 uid: "84a63e85-799f-5df7-8158-499d77fbdcb4"
 slug: "transactions-acid"
 title: "Ngày 16: Transaction và ACID"
+summary: "ACID, `BEGIN`/`COMMIT`/`ROLLBACK`, `SAVEPOINT`, autocommit; isolation level và các hiện tượng (dirty/non-repeatable/phantom read, lost update) có demo hai phiên `psql`; `SELECT ... FOR UPDATE`; deadlock; chuyển tiền an toàn"
 objectives:
   - "Viết được transaction đặt hàng (tạo đơn, thêm dòng hàng, trừ tồn kho) và biết lúc nào nó COMMIT, lúc nào bị ROLLBACK."
   - "Dùng SAVEPOINT để bỏ một phần công việc mà không hủy cả transaction."
