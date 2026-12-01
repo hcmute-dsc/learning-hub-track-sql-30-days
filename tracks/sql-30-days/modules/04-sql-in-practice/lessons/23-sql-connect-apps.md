@@ -66,14 +66,12 @@ postgresql://postgres:postgres@localhost:5432/sql_challenge
 
 Đừng viết chuỗi này (nhất là mật khẩu) thẳng vào code: push lên GitHub là lộ. Hãy đặt nó trong biến môi trường `DATABASE_URL` rồi để code đọc ra:
 
-```sh
-# Git Bash / macOS / Linux
-export DATABASE_URL="postgresql://postgres:postgres@localhost:5432/sql_challenge"
+```powershell os=windows
+$env:DATABASE_URL = "postgresql://postgres:postgres@localhost:5432/sql_challenge"
 ```
 
-```powershell
-# PowerShell
-$env:DATABASE_URL = "postgresql://postgres:postgres@localhost:5432/sql_challenge"
+```bash os=macos,linux
+export DATABASE_URL="postgresql://postgres:postgres@localhost:5432/sql_challenge"
 ```
 
 Dự án thật thường để biến này trong file `.env` (và thêm `.env` vào `.gitignore`). User `postgres` là superuser, chỉ dùng khi học. Ứng dụng thật nên dùng một user riêng chỉ có đúng các quyền cần thiết; [Ngày 30](30-database-security.md) sẽ tạo user như vậy.
@@ -687,7 +685,22 @@ app.listen(3000, () => console.log('API chạy ở http://localhost:3000'));
 
 Cài `npm install express pg`, chạy `node server.js` rồi gọi thử:
 
-```sh
+```powershell os=windows
+curl.exe "http://localhost:3000/products?category_id=10&max_price=1000000"
+# [{"product_id":24,"sku":"ACC-009","name":"Lót chuột DSC XXL","price":"250000","stock_quantity":30},
+#  {"product_id":16,"sku":"ACC-001","name":"Chuột Logitech G102","price":"399000","stock_quantity":60}]
+
+curl.exe -i http://localhost:3000/products/XXX-999
+# HTTP/1.1 404 ... {"error":"Không tìm thấy sản phẩm"}
+
+curl.exe -X PATCH http://localhost:3000/products/LAP-001/price -H "Content-Type: application/json" --% -d "{\"price\": 31990000}"
+# {"sku":"LAP-001","price":"31990000"}
+
+curl.exe -X PATCH http://localhost:3000/products/LAP-001/price -H "Content-Type: application/json" --% -d "{\"price\": -5}"
+# {"error":"Dữ liệu không hợp lệ"}   (CHECK price >= 0 chặn ở database, mã 23514)
+```
+
+```bash os=macos,linux
 curl "http://localhost:3000/products?category_id=10&max_price=1000000"
 # [{"product_id":24,"sku":"ACC-009","name":"Lót chuột DSC XXL","price":"250000","stock_quantity":30},
 #  {"product_id":16,"sku":"ACC-001","name":"Chuột Logitech G102","price":"399000","stock_quantity":60}]
@@ -701,6 +714,8 @@ curl -X PATCH http://localhost:3000/products/LAP-001/price -H "Content-Type: app
 curl -X PATCH http://localhost:3000/products/LAP-001/price -H "Content-Type: application/json" -d '{"price": -5}'
 # {"error":"Dữ liệu không hợp lệ"}   (CHECK price >= 0 chặn ở database, mã 23514)
 ```
+
+Trong PowerShell, `curl` là một lệnh khác nên dùng `curl.exe`; `--%` bảo PowerShell gửi phần còn lại nguyên văn cho curl, để dấu nháy kép trong JSON không bị mất.
 
 Mẹo `($1::int IS NULL OR category_id = $1::int)` cho phép một câu SQL cố định phục vụ cả trường hợp có và không có bộ lọc, mà không phải ghép chuỗi SQL. Lưu ý: không trả `err.message` thô cho client, vì thông báo lỗi có thể lộ tên bảng, tên cột cho kẻ tấn công.
 
