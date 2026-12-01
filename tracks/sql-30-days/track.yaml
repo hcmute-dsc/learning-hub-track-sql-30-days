@@ -20,6 +20,11 @@ position: 10
 source:
   repo: "hcmute-dsc/sql-challenge"
   commit: "6ae7152cb6cd8e236de50ed0662df4ce0542418a"
+# Gói file người học tải ở tab Cài đặt (learning-hub#170), không cần git clone.
+downloads:
+  - slug: setup
+    title: "Bộ file cài đặt: Docker Compose và dữ liệu DSC Shop"
+    paths: [docker-compose.yml, setup/]
 modules:
   - "01-foundations"
   - "02-aggregation-and-joins"
