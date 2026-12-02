@@ -3,6 +3,7 @@ uid: "83a55adc-9121-56fb-8db2-be6597070c95"
 slug: "big-data"
 title: "Ngày 25: SQL và dữ liệu lớn"
 summary: "Partition `RANGE`/`LIST`/`HASH`, partition pruning; replication, sharding, kho dữ liệu dạng cột ở mức tổng quan"
+estimatedMinutes: 90
 objectives:
   - "Tạo partitioned table kiểu RANGE, LIST, HASH đúng luật PostgreSQL (khóa chính chứa partition key, cận trên không bao gồm, đủ partition HASH)."
   - "Đọc EXPLAIN để biết truy vấn có được partition pruning (cắt tỉa partition) hay không, và viết lại điều kiện WHERE để được cắt tỉa."

@@ -4,6 +4,7 @@ title: "Bài tập: CASE và tổng hợp có điều kiện"
 type: "self_check"
 difficulty: "medium"
 lesson: "case-when"
+estimatedMinutes: 60
 tags:
   - "sql"
 authors:

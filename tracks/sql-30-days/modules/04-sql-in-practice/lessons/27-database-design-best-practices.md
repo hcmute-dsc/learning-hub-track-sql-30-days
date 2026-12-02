@@ -3,6 +3,7 @@ uid: "512c519e-bbb8-5194-a4fa-a48ad1db1338"
 slug: "database-design-best-practices"
 title: "Ngày 27: Thiết kế cơ sở dữ liệu"
 summary: "ERD, quan hệ 1-1/1-n/n-n và bảng trung gian, phụ thuộc hàm, chuẩn hóa 1NF/2NF/3NF/BCNF, khi nào phi chuẩn hóa; vì sao DSC Shop được thiết kế như vậy"
+estimatedMinutes: 80
 objectives:
   - "Đọc và vẽ ERD, xác định quan hệ 1-1, 1-n, n-n và đặt khóa ngoại, bảng trung gian đúng chỗ."
   - "Viết ra các phụ thuộc hàm của một bảng và kiểm tra chúng trên dữ liệu bằng `GROUP BY ... HAVING`."

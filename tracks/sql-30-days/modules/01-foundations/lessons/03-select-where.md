@@ -3,6 +3,7 @@ uid: "b15db38a-ed7f-50ec-9ddf-d434c88184c9"
 slug: "select-where"
 title: "Ngày 3: SELECT và WHERE, truy vấn và lọc dữ liệu"
 summary: "`SELECT`, cột tính toán, bí danh `AS`, `DISTINCT`; `WHERE` với `=`, `<>`, `>`, `<`, `AND`/`OR`/`NOT`, `IN`, `BETWEEN`, `LIKE`/`ILIKE`; `IS NULL`/`IS NOT NULL`, logic ba trị, vì sao `= NULL` sai; thứ tự thực thi `FROM` → `WHERE` → `SELECT`"
+estimatedMinutes: 100
 objectives:
   - "Viết được câu `SELECT` lấy đúng các cột cần, thêm cột tính toán và đặt tên cột bằng `AS`."
   - "Dùng `DISTINCT` để xem một cột có những giá trị khác nhau nào."

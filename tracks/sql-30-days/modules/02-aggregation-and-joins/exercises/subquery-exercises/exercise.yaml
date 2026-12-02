@@ -4,6 +4,7 @@ title: "Bài tập: Truy vấn con (subquery) và CTE"
 type: "self_check"
 difficulty: "medium"
 lesson: "subquery"
+estimatedMinutes: 55
 tags:
   - "sql"
 authors:

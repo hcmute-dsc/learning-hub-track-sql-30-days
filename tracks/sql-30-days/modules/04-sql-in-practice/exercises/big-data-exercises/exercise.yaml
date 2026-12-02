@@ -4,6 +4,7 @@ title: "Bài tập: SQL và dữ liệu lớn"
 type: "self_check"
 difficulty: "hard"
 lesson: "big-data"
+estimatedMinutes: 50
 tags:
   - "sql"
 authors:

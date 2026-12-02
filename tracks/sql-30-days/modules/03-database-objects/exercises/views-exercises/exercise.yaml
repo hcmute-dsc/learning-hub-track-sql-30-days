@@ -4,6 +4,7 @@ title: "Bài tập: View và materialized view"
 type: "self_check"
 difficulty: "medium"
 lesson: "views"
+estimatedMinutes: 60
 tags:
   - "sql"
 authors:

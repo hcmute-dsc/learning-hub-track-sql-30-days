@@ -4,6 +4,7 @@ title: "Bài tập: Trigger"
 type: "self_check"
 difficulty: "hard"
 lesson: "triggers"
+estimatedMinutes: 50
 tags:
   - "sql"
 authors:

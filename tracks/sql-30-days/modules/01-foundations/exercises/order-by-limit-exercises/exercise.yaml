@@ -4,6 +4,7 @@ title: "Bài tập: ORDER BY và LIMIT, sắp xếp và phân trang"
 type: "self_check"
 difficulty: "medium"
 lesson: "order-by-limit"
+estimatedMinutes: 55
 tags:
   - "sql"
 authors:

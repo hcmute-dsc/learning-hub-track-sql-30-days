@@ -4,6 +4,7 @@ title: "Bài tập: Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)"
 type: "self_check"
 difficulty: "medium"
 lesson: "insert-update-delete"
+estimatedMinutes: 65
 tags:
   - "sql"
 authors:

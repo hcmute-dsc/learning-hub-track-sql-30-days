@@ -4,6 +4,7 @@ title: "Bài tập: Bảo mật cơ sở dữ liệu"
 type: "self_check"
 difficulty: "hard"
 lesson: "database-security"
+estimatedMinutes: 50
 tags:
   - "sql"
 authors:

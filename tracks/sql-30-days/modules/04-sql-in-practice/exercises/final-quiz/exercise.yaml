@@ -4,6 +4,7 @@ title: "Quiz tổng kết 30 ngày SQL"
 type: "quiz"
 difficulty: "medium"
 lesson: "summary"
+estimatedMinutes: 20
 tags:
   - "sql"
 authors:

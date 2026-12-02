@@ -4,13 +4,13 @@
 
 ### Mục tiêu và hình thức
 
-Bạn (cá nhân hoặc nhóm 2-3 người) xây dựng **từ đầu** database cho một bài toán mới, không dùng lại DSC Shop, kèm một API nhỏ dùng database đó. Thời gian gợi ý: **2 tuần**. Cuối kỳ có buổi demo 10 phút và vấn đáp 5 phút với mentor.
+Bạn (cá nhân hoặc nhóm 2-3 người) xây dựng **từ đầu** database cho một bài toán mới, không dùng lại DSC Shop, kèm một API nhỏ dùng database đó. Thời gian gợi ý: khoảng **25 giờ**, chia ra nhiều buổi theo tốc độ của bạn. Sau khi nộp, mentor có thể hỏi lại vài câu trong mục "Trao đổi với mentor" để bạn giải thích phần mình làm.
 
 Mục tiêu là chứng minh bạn **vận dụng** được kiến thức, nên rubric chấm cả việc chạy đúng lẫn việc bạn giải thích được vì sao làm vậy.
 
 ### Chọn đề tài
 
-Chọn một trong ba đề dưới đây, hoặc tự đề xuất đề tài có độ phức tạp tương đương (cần mentor duyệt trước ngày 2).
+Chọn một trong ba đề dưới đây, hoặc tự đề xuất đề tài có độ phức tạp tương đương (nhắn mentor duyệt đề trước khi bắt đầu vẽ ERD).
 
 **Đề A. Quản lý sự kiện CLB.** Thành viên, các ban trong CLB (ban có thể có ban con), sự kiện, đăng ký tham gia, check-in tại sự kiện, phân công nhân sự cho sự kiện, phản hồi sau sự kiện.
 
@@ -78,15 +78,17 @@ Yêu cầu bắt buộc theo từng phần:
 
 ### Lịch gợi ý
 
-| Thời gian | Việc | Mốc kiểm tra với mentor |
-| --- | --- | --- |
-| Ngày 1-2 | Chọn đề, liệt kê nghiệp vụ, vẽ ERD | Mentor duyệt đề và ERD |
-| Ngày 3-4 | Viết `01_schema.sql`, `02_seed.sql` | Script chạy được trên database rỗng |
-| Ngày 5-7 | Viết truy vấn báo cáo | Nộp nháp 10 truy vấn đầu |
-| Ngày 8-9 | Transaction, view, function, trigger, role | |
-| Ngày 10-11 | Sinh dữ liệu lớn, đo `EXPLAIN`, thêm index | |
-| Ngày 12-13 | API, sao lưu và khôi phục thử | |
-| Ngày 14 | Hoàn thiện README, tập demo | Demo và vấn đáp |
+Làm lần lượt từng bước, xong bước này mới sang bước sau. Thời gian là ước lượng cho người mới, nhanh hay chậm hơn đều bình thường.
+
+| Bước | Việc | Thời gian gợi ý | Tự kiểm tra trước khi sang bước sau |
+| --- | --- | --- | --- |
+| 1 | Chọn đề, liệt kê nghiệp vụ, vẽ ERD | 3 giờ | Đề tự đề xuất đã được mentor duyệt; ERD có đủ các bảng và quan hệ n-n |
+| 2 | Viết `01_schema.sql`, `02_seed.sql` | 4 giờ | Script chạy được trên database rỗng |
+| 3 | Viết truy vấn báo cáo | 5 giờ | 10 truy vấn đầu chạy đúng; muốn góp ý sớm thì gửi mentor |
+| 4 | Transaction, view, function, trigger, role | 4 giờ | Mỗi đối tượng chạy được và có chú thích vì sao cần |
+| 5 | Sinh dữ liệu lớn, đo `EXPLAIN`, thêm index | 3 giờ | Có số liệu "trước" và "sau" |
+| 6 | API, sao lưu và khôi phục thử | 4 giờ | Gọi được các endpoint; khôi phục thử thành công |
+| 7 | Hoàn thiện README | 2 giờ | Người khác đọc README là chạy được dự án |
 
 ### Rubric chấm điểm (100 điểm)
 
@@ -110,25 +112,5 @@ Quy ước tổng điểm:
 - **Đạt:** từ 60 điểm. **Khá:** từ 75. **Giỏi:** từ 85.
 - **Điều kiện bắt buộc:** `db/01_schema.sql` và `db/02_seed.sql` phải chạy được trên một database rỗng. Không chạy được thì tiêu chí 2, 3, 4 tối đa chỉ được mức "Một phần".
 - **Lỗi bảo mật nghiêm trọng** (SQL ghép chuỗi từ input, mật khẩu dạng rõ, mật khẩu database commit lên repo): tiêu chí liên quan nhận 0 và bài không được xếp loại Giỏi dù đủ điểm.
-- **Vấn đáp:** mentor chọn ngẫu nhiên 2 truy vấn và 1 quyết định thiết kế để hỏi. Không giải thích được phần mình nộp thì tiêu chí tương ứng hạ một mức.
+- **Giải thích được phần mình nộp:** khi review, mentor có thể chọn 2 truy vấn và 1 quyết định thiết kế để hỏi lại trong mục "Trao đổi với mentor". Không giải thích được phần mình nộp thì tiêu chí tương ứng hạ một mức.
 - **Điểm cộng** (tối đa +5, tổng không quá 100): partition cho bảng lớn, row-level security, materialized view có lịch refresh, test tự động cho API, CI chạy script SQL.
-
-### Hướng dẫn cho mentor khi chấm
-
-Để chấm nhất quán giữa các mentor:
-
-1. Dựng database sạch và chạy script của học viên. Với môi trường Docker của khóa học:
-
-   ```sh
-   docker compose exec -T db psql -U postgres -c "DROP DATABASE IF EXISTS cham_bai" -c "CREATE DATABASE cham_bai"
-   docker compose exec -T db psql -U postgres -d cham_bai -v ON_ERROR_STOP=1 < db/01_schema.sql
-   docker compose exec -T db psql -U postgres -d cham_bai -v ON_ERROR_STOP=1 < db/02_seed.sql
-   ```
-
-   `ON_ERROR_STOP=1` làm psql dừng ngay ở lỗi đầu tiên, nên bạn biết chắc script có chạy trọn vẹn hay không. Database `cham_bai` mới tạo không có sẵn `search_path` và `timezone = 'Asia/Ho_Chi_Minh'` như `sql_challenge`; nếu README của học viên yêu cầu, đặt bằng `ALTER DATABASE cham_bai SET ...` trước khi chạy script.
-2. Chạy `queries/bao-cao.sql` tương tự, đối chiếu vài kết quả với dữ liệu seed bằng cách tự đếm tay trên 1-2 câu.
-3. Tìm nhanh lỗi SQL injection trong `app/`: mọi chỗ gọi `execute`/`query` mà chuỗi SQL được tạo bằng f-string, `+` hoặc template string có biến từ request.
-4. Mở `perf/explain.md`: số dòng của bảng lớn có đủ không, có cả "trước" và "sau" không, kiểu scan có đổi không.
-5. Ghi điểm từng tiêu chí kèm 1 câu nhận xét; nhận xét quan trọng hơn con số với người học.
-
----

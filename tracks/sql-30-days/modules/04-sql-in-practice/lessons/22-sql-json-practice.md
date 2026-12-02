@@ -3,6 +3,7 @@ uid: "fb9f69ca-9e06-5127-853e-0386075566c7"
 slug: "sql-json-practice"
 title: "Ngày 22: Làm việc với JSON và JSONB"
 summary: "`->`, `->>`, `@>`, `?`, `jsonb_array_elements`, `jsonb_set`, GIN index; khi nào dùng JSONB, khi nào tách bảng (`products.attributes`)"
+estimatedMinutes: 80
 objectives:
   - "Viết được truy vấn lấy giá trị trong JSONB bằng `->`, `->>`, `#>>` và ép kiểu để so sánh số."
   - "Lọc sản phẩm theo thông số bằng `@>` và `?`, và giải thích chúng xử lý NULL thế nào."

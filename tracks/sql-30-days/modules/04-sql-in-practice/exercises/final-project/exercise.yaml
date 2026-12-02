@@ -4,6 +4,7 @@ title: "Dự án cuối khóa"
 type: "project"
 difficulty: "hard"
 lesson: "summary"
+estimatedMinutes: 600
 tags:
   - "sql"
 authors:

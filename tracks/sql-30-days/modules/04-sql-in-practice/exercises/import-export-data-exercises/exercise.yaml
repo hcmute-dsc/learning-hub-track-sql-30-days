@@ -4,6 +4,7 @@ title: "Bài tập: Nhập và xuất dữ liệu với CSV"
 type: "self_check"
 difficulty: "medium"
 lesson: "import-export-data"
+estimatedMinutes: 50
 tags:
   - "sql"
 authors:

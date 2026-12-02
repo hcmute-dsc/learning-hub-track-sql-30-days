@@ -4,6 +4,7 @@ title: "Bài tập: Bảng, kiểu dữ liệu và ràng buộc"
 type: "self_check"
 difficulty: "medium"
 lesson: "table-structure-and-data-types"
+estimatedMinutes: 60
 tags:
   - "sql"
 authors:

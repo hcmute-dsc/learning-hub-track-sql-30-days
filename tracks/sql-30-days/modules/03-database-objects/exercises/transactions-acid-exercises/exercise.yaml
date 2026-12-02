@@ -4,6 +4,7 @@ title: "Bài tập: Transaction và ACID"
 type: "self_check"
 difficulty: "medium"
 lesson: "transactions-acid"
+estimatedMinutes: 55
 tags:
   - "sql"
 authors:

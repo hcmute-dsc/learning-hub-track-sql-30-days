@@ -3,6 +3,7 @@ uid: "3d1620b6-aaf6-5983-a916-0f2d070b6113"
 slug: "sql-query-optimization"
 title: "Ngày 28: Tối ưu truy vấn"
 summary: "Sargability, viết lại truy vấn, `EXISTS`/`IN`/`JOIN`, phân trang keyset, tránh `SELECT *`, N+1, đo bằng `EXPLAIN ANALYZE` trên `perf`"
+estimatedMinutes: 110
 objectives:
   - "Nhận ra điều kiện không sargable (hàm, phép tính, ép kiểu bọc quanh cột, `LIKE '%...'`) và viết lại để dùng được index."
   - "Viết lại subquery tương quan thành `JOIN` + `GROUP BY` và giải thích khi nào việc đó quan trọng."

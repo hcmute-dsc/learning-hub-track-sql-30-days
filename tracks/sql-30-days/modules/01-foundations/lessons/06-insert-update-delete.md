@@ -3,6 +3,7 @@ uid: "5eb7d481-4759-506f-a92d-0aecb0093d38"
 slug: "insert-update-delete"
 title: "Ngày 6: Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)"
 summary: "`INSERT` (nhiều dòng, `RETURNING`, `INSERT ... SELECT`), `UPDATE` (có điều kiện, `UPDATE ... FROM`), `DELETE`, UPSERT `ON CONFLICT`, `TRUNCATE`; quy trình an toàn: `SELECT` xem trước, chạy trong `BEGIN ... ROLLBACK`/`COMMIT`; lỗi vi phạm ràng buộc"
+estimatedMinutes: 95
 objectives:
   - "Viết được `INSERT` một dòng, nhiều dòng, `INSERT ... SELECT`, và dùng `RETURNING` để lấy id vừa sinh."
   - "Viết được `UPDATE` và `DELETE` có điều kiện theo khóa chính, kể cả `UPDATE ... FROM` khi điều kiện nằm ở bảng khác."

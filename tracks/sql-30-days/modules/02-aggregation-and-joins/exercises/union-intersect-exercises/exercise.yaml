@@ -4,6 +4,7 @@ title: "Bài tập: UNION, INTERSECT và EXCEPT"
 type: "self_check"
 difficulty: "medium"
 lesson: "union-intersect"
+estimatedMinutes: 55
 tags:
   - "sql"
 authors:

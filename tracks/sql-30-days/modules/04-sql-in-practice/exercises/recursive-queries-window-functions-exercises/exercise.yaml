@@ -4,6 +4,7 @@ title: "Bài tập: Window function và truy vấn đệ quy"
 type: "self_check"
 difficulty: "medium"
 lesson: "recursive-queries-window-functions"
+estimatedMinutes: 65
 tags:
   - "sql"
 authors:

@@ -4,6 +4,7 @@ title: "Bài tập: Index"
 type: "self_check"
 difficulty: "medium"
 lesson: "index"
+estimatedMinutes: 50
 tags:
   - "sql"
 authors:

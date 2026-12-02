@@ -3,6 +3,7 @@ uid: "bbcd36c9-a5cb-59d9-b3fb-91978307dd3f"
 slug: "query-performance"
 title: "Ngày 20: Đọc kế hoạch thực thi với EXPLAIN"
 summary: "`EXPLAIN`, `EXPLAIN ANALYZE`, `BUFFERS`: cost, số dòng ước lượng và thực tế, Seq/Index/Index Only/Bitmap Scan, Nested Loop/Hash/Merge Join, Sort; `ANALYZE` và thống kê; số liệu đo thật trên `perf`"
+estimatedMinutes: 90
 objectives:
   - "Đọc được `cost`, `rows`, `width`, `actual time`, `loops`, `Rows Removed by Filter`, `Buffers` trong một plan."
   - "Phân biệt Seq Scan, Index Scan, Index Only Scan, Bitmap Heap Scan và biết khi nào mỗi loại được chọn."

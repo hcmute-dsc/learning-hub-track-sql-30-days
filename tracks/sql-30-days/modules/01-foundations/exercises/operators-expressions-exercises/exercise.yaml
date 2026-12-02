@@ -4,6 +4,7 @@ title: "Bài tập: Toán tử, biểu thức và hàm thường dùng"
 type: "self_check"
 difficulty: "medium"
 lesson: "operators-expressions"
+estimatedMinutes: 60
 tags:
   - "sql"
 authors:

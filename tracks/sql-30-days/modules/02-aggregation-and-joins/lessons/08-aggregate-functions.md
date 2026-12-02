@@ -3,6 +3,7 @@ uid: "c9682a49-81f9-5338-9ef2-9f02eb33c31e"
 slug: "aggregate-functions"
 title: "Ngày 8: Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)"
 summary: "`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`; `COUNT(*)`, `COUNT(cột)` và `COUNT(DISTINCT ...)`; NULL trong hàm tổng hợp; tính tổng tiền đơn từ `order_items`"
+estimatedMinutes: 65
 objectives:
   - "Viết được truy vấn dùng `COUNT`, `SUM`, `AVG`, `MIN`, `MAX` kết hợp `WHERE` để trả lời câu hỏi thống kê trên DSC Shop."
   - "Chọn đúng giữa `COUNT(*)`, `COUNT(cot)` và `COUNT(DISTINCT cot)`, và giải thích vì sao ba con số khác nhau."

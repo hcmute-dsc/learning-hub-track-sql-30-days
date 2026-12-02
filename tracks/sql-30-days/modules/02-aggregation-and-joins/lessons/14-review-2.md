@@ -3,6 +3,7 @@ uid: "71e6a1e6-9f46-5bee-96b7-d5a8028b1dae"
 slug: "review-2"
 title: "Ngày 14: Ôn tập 2 - Báo cáo trên DSC Shop"
 summary: "Bài tập tổng hợp Ngày 8-13 (chưa dùng window function)"
+estimatedMinutes: 10
 objectives:
   - "Viết được báo cáo doanh thu theo thời gian, theo danh mục, theo kênh và theo nhân viên trên dữ liệu nhiều bảng."
   - "Chọn đúng công cụ cho câu hỏi \"có ở A mà không có ở B\": `NOT EXISTS`, `LEFT JOIN ... IS NULL`, `EXCEPT`."
