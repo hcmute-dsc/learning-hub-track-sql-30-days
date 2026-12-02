@@ -4,6 +4,7 @@ title: "Bài tập: SELECT và WHERE, truy vấn và lọc dữ liệu"
 type: "self_check"
 difficulty: "easy"
 lesson: "select-where"
+estimatedMinutes: 60
 tags:
   - "sql"
 authors:

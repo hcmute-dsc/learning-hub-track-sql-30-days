@@ -4,6 +4,7 @@ title: "Bài tập: Ôn tập 1 (Ngày 1 đến 6)"
 type: "self_check"
 difficulty: "medium"
 lesson: "review-1"
+estimatedMinutes: 115
 tags:
   - "sql"
 authors:

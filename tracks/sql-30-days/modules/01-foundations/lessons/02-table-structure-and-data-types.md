@@ -3,6 +3,7 @@ uid: "0bf413e2-4991-569a-96ae-445371b1f1cc"
 slug: "table-structure-and-data-types"
 title: "Ngày 2: Bảng, kiểu dữ liệu và ràng buộc"
 summary: "Bảng, cột, dòng; kiểu dữ liệu PostgreSQL (`INT`/`BIGINT`, `NUMERIC` và `FLOAT` cho tiền, `VARCHAR`/`TEXT`, `DATE`/`TIMESTAMP`/`TIMESTAMPTZ`, `BOOLEAN`, `JSONB`); `IDENTITY`; ràng buộc `PRIMARY KEY`, `FOREIGN KEY` (`ON DELETE CASCADE`/`SET NULL`/`RESTRICT`), `UNIQUE`, `NOT NULL`, `CHECK`, `DEFAULT`; `ALTER TABLE`, `DROP TABLE`; đọc schema DSC Shop"
+estimatedMinutes: 100
 objectives:
   - "Chọn kiểu dữ liệu PostgreSQL phù hợp cho từng cột, đặc biệt là tiền (`NUMERIC`) và thời điểm (`TIMESTAMPTZ`)."
   - "Viết `CREATE TABLE` có khóa chính tự tăng (`IDENTITY`) và đủ các ràng buộc `NOT NULL`, `UNIQUE`, `CHECK`, `DEFAULT`, `FOREIGN KEY`."

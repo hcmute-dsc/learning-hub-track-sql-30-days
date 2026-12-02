@@ -4,6 +4,7 @@ title: "Bài tập: SQL và NoSQL"
 type: "self_check"
 difficulty: "medium"
 lesson: "sql-nosql"
+estimatedMinutes: 45
 tags:
   - "sql"
 authors:

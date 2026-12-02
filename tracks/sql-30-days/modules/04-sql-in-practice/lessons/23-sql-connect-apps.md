@@ -3,6 +3,7 @@ uid: "0b4131f9-7ef0-5b68-b628-ea29ac9fb40d"
 slug: "sql-connect-apps"
 title: "Ngày 23: Kết nối SQL từ ứng dụng"
 summary: "Python (psycopg 3) và Node.js (pg); truy vấn tham số hóa và vì sao chặn được SQL injection; connection pool; transaction từ code; xử lý lỗi; ORM và vấn đề N+1"
+estimatedMinutes: 95
 objectives:
   - "Viết được đoạn Python và Node.js kết nối PostgreSQL, chạy truy vấn có tham số và đọc kết quả."
   - "Giải thích được vì sao truy vấn tham số hóa chặn được SQL injection, và dùng đúng ký hiệu placeholder của từng driver."

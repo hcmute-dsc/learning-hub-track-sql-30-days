@@ -4,6 +4,7 @@ title: "Bài tập: Tối ưu truy vấn"
 type: "self_check"
 difficulty: "hard"
 lesson: "sql-query-optimization"
+estimatedMinutes: 50
 tags:
   - "sql"
 authors:

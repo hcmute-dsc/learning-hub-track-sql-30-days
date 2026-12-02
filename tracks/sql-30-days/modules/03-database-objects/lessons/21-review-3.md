@@ -3,6 +3,7 @@ uid: "101ec2e5-daa9-5c01-af54-3acd1c096d3d"
 slug: "review-3"
 title: "Ngày 21: Ôn tập 3 (Ngày 15-20)"
 summary: "Bài tập tổng hợp Ngày 15-20"
+estimatedMinutes: 10
 objectives:
   - "Đo một truy vấn trên 1 triệu dòng bằng `EXPLAIN ANALYZE` trước và sau khi tạo index, và giải thích vì sao plan thay đổi."
   - "Chọn đúng loại index (một cột, nhiều cột, partial) cho một truy vấn và nhận ra khi nào index không được dùng."

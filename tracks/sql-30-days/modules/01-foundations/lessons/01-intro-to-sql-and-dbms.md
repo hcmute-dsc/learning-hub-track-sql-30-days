@@ -3,6 +3,7 @@ uid: "cede657f-6c2f-5ddd-b27d-f5b9f8933690"
 slug: "intro-to-sql-and-dbms"
 title: "Ngày 1: Giới thiệu SQL, RDBMS và môi trường thực hành"
 summary: "SQL, RDBMS, PostgreSQL; dựng môi trường bằng Docker (hoặc cài trực tiếp); `psql` và Adminer; khám phá DSC Shop (`\\dt`, `\\d customers`, `SELECT` đầu tiên); các nhóm lệnh DDL, DML, DCL, TCL"
+estimatedMinutes: 55
 objectives:
   - "Giải thích SQL, database, RDBMS là gì và vì sao khóa học chọn PostgreSQL."
   - "Dựng môi trường thực hành bằng Docker (hoặc cài trực tiếp) và kết nối được bằng `psql` và Adminer."
@@ -107,7 +108,7 @@ docker compose ps
 Nếu máy không chạy được Docker:
 
 1. Tải và cài PostgreSQL 16 trở lên từ <https://www.postgresql.org/download/>. Trên Windows, trình cài đặt hỏi mật khẩu cho user `postgres`: hãy ghi nhớ nó. Nhớ chọn cài kèm "Command Line Tools" để có `psql`.
-2. Tải khóa học về như bước 2 của Cách 1, rồi ở thư mục `tracks/sql-30-days`, tạo database và nạp dữ liệu:
+2. Tải khóa học về như bước 2 của Cách 1, rồi ở thư mục `sql-30-days`, tạo database và nạp dữ liệu:
 
 ```sh
 createdb -U postgres sql_challenge

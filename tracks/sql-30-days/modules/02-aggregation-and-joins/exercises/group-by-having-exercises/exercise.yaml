@@ -4,6 +4,7 @@ title: "Bài tập: Nhóm dữ liệu với GROUP BY và HAVING"
 type: "self_check"
 difficulty: "medium"
 lesson: "group-by-having"
+estimatedMinutes: 60
 tags:
   - "sql"
 authors:

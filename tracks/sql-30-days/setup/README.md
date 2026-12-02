@@ -12,7 +12,7 @@ Mọi lệnh `docker compose ...` và mọi đường dẫn `setup/...` trong kh
 
 ### Cách 1: Docker (khuyến nghị)
 
-Cần cài [Docker Desktop](https://www.docker.com/products/docker-desktop/). Ở thư mục `tracks/sql-30-days`:
+Cần cài [Docker Desktop](https://www.docker.com/products/docker-desktop/). Ở thư mục `sql-30-days`:
 
 ```sh
 docker compose up -d
@@ -38,7 +38,7 @@ Bạn cũng có thể dùng DBeaver, pgAdmin, DataGrip hoặc extension PostgreS
 ### Cách 2: Cài PostgreSQL trực tiếp
 
 1. Cài PostgreSQL 16 trở lên từ <https://www.postgresql.org/download/>.
-2. Tạo database và nạp dữ liệu (chạy ở thư mục `tracks/sql-30-days`):
+2. Tạo database và nạp dữ liệu (chạy ở thư mục `sql-30-days`):
 
 ```sh
 createdb -U postgres sql_challenge
@@ -49,10 +49,20 @@ psql -U postgres -d sql_challenge -f setup/init/01_schema.sql -f setup/init/02_s
 
 Ngày 04 (đo phân trang), 15, 19, 20, 21, 25 và 28 cần dữ liệu đủ lớn để thấy khác biệt khi có và không có index. File [perf_seed.sql](perf_seed.sql) tạo schema `perf` với 100.000 khách và 1.000.000 đơn hàng (mất khoảng 10 giây):
 
-```sh
-# Docker
+Với Docker, chạy ở thư mục `sql-30-days`. PowerShell không có dấu `<` để đẩy nội dung file vào lệnh, nên trên Windows ta chép file vào container rồi cho `psql` đọc file đó:
+
+```powershell os=windows
+docker compose cp setup/perf_seed.sql db:/tmp/perf_seed.sql
+docker compose exec db psql -U postgres -d sql_challenge -f /tmp/perf_seed.sql
+```
+
+```sh os=macos,linux
 docker compose exec -T db psql -U postgres -d sql_challenge < setup/perf_seed.sql
-# Cài trực tiếp
+```
+
+Nếu cài PostgreSQL trực tiếp (Cách 2), lệnh giống nhau trên mọi hệ điều hành:
+
+```sh
 psql -U postgres -d sql_challenge -f setup/perf_seed.sql
 ```
 

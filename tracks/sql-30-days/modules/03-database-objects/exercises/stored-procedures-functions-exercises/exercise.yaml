@@ -4,6 +4,7 @@ title: "Bài tập: Function và Stored Procedure"
 type: "self_check"
 difficulty: "hard"
 lesson: "stored-procedures-functions"
+estimatedMinutes: 60
 tags:
   - "sql"
 authors:

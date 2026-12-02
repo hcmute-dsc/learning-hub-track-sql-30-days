@@ -4,6 +4,7 @@ title: "Bài tập: Giới thiệu SQL, RDBMS và môi trường thực hành"
 type: "self_check"
 difficulty: "easy"
 lesson: "intro-to-sql-and-dbms"
+estimatedMinutes: 55
 tags:
   - "sql"
 authors:

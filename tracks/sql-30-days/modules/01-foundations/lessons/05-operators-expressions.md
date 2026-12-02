@@ -3,6 +3,7 @@ uid: "de89fcae-5bd8-5bd5-8b30-4fc728d5be74"
 slug: "operators-expressions"
 title: "Ngày 5: Toán tử, biểu thức và hàm thường dùng"
 summary: "Số học (chia nguyên, `%`), nối chuỗi `\\|\\|`; `UPPER`, `LOWER`, `TRIM`, `LENGTH`, `SUBSTRING`, `REPLACE`, `CONCAT`; `CURRENT_DATE`, `now()`, `EXTRACT`, `DATE_TRUNC`, `AGE`, `INTERVAL`; `CAST`/`::`, `ROUND`; `COALESCE`, `NULLIF`; làm sạch `customers.city`"
+estimatedMinutes: 100
 objectives:
   - "Tính toán đúng trên cột số, biết khi nào `/` là chia nguyên và cách lấy kết quả thập phân."
   - "Ghép, cắt, đổi hoa thường và thay thế chuỗi bằng `||`, `CONCAT`, `UPPER`, `LOWER`, `TRIM`, `LENGTH`, `SUBSTRING`, `REPLACE`."

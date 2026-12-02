@@ -4,6 +4,7 @@ title: "Bài tập: Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)"
 type: "self_check"
 difficulty: "easy"
 lesson: "aggregate-functions"
+estimatedMinutes: 60
 tags:
   - "sql"
 authors:

@@ -3,6 +3,7 @@ uid: "39d4404e-bf8b-5a8c-a295-9d8a51366f8c"
 slug: "union-intersect"
 title: "Ngày 12: UNION, INTERSECT và EXCEPT"
 summary: "`UNION`, `UNION ALL`, `INTERSECT`, `EXCEPT` (và bản `ALL`), quy tắc số cột và kiểu, `ORDER BY` ở cuối"
+estimatedMinutes: 60
 objectives:
   - "Gộp kết quả từ hai bảng khác nhau thành một danh sách bằng `UNION ALL`, có cột đánh dấu nguồn."
   - "Giải thích được khi nào `UNION` loại trùng làm mất dữ liệu và khi nào nên dùng `UNION ALL`."

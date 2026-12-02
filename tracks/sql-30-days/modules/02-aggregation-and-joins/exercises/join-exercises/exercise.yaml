@@ -4,6 +4,7 @@ title: "Bài tập: Kết hợp nhiều bảng với JOIN"
 type: "self_check"
 difficulty: "medium"
 lesson: "join"
+estimatedMinutes: 55
 tags:
   - "sql"
 authors:

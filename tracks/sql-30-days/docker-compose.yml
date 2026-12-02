@@ -16,7 +16,7 @@ services:
       - db-data:/var/lib/postgresql/data
 
   adminer:
-    image: adminer:4
+    image: adminer:6
     container_name: sql-challenge-adminer
     ports:
       - "8080:8080"

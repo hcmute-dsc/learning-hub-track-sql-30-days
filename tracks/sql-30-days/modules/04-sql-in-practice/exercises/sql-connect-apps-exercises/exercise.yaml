@@ -4,6 +4,7 @@ title: "Bài tập: Kết nối SQL từ ứng dụng"
 type: "self_check"
 difficulty: "hard"
 lesson: "sql-connect-apps"
+estimatedMinutes: 50
 tags:
   - "sql"
 authors:

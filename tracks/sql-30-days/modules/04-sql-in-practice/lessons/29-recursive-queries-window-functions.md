@@ -3,6 +3,7 @@ uid: "50e4b038-854f-5f1b-a81e-c5bc4637b19f"
 slug: "recursive-queries-window-functions"
 title: "Ngày 29: Window function và truy vấn đệ quy"
 summary: "`ROW_NUMBER`/`RANK`/`DENSE_RANK`/`NTILE`, `SUM`/`AVG OVER`, `PARTITION BY`, frame `ROWS`/`RANGE`, `LAG`/`LEAD`, top-N mỗi nhóm; CTE đệ quy trên cây `categories` và `employees`, chống vòng lặp"
+estimatedMinutes: 120
 objectives:
   - "Viết được `SUM/AVG/COUNT ... OVER (PARTITION BY ... ORDER BY ...)` để tính tỷ trọng, lũy kế và trung bình trượt mà vẫn giữ từng dòng."
   - "Chọn đúng `ROW_NUMBER`, `RANK`, `DENSE_RANK`, `NTILE` khi xếp hạng có giá trị bằng nhau, và lấy top-N mỗi nhóm qua CTE."

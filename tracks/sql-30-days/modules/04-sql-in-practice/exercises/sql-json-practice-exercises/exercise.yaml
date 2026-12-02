@@ -4,6 +4,7 @@ title: "Bài tập: Làm việc với JSON và JSONB"
 type: "self_check"
 difficulty: "hard"
 lesson: "sql-json-practice"
+estimatedMinutes: 65
 tags:
   - "sql"
 authors:

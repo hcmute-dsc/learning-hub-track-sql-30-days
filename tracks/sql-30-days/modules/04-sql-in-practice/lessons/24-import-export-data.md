@@ -3,6 +3,7 @@ uid: "ada96cdb-e128-5ebe-bdce-6f1352293248"
 slug: "import-export-data"
 title: "Ngày 24: Nhập và xuất dữ liệu với CSV"
 summary: "`COPY` và `\\copy`, CSV (header, delimiter, encoding), xử lý dòng lỗi qua bảng staging, xuất kết quả truy vấn; file mẫu trong `setup/data`"
+estimatedMinutes: 95
 objectives:
   - "Nạp file CSV vào bảng bằng `COPY ... FROM` và `\\copy ... FROM`, chỉ định đúng header, dấu phân cách, cách biểu diễn NULL."
   - "Phân biệt `COPY` (file nằm trên máy chủ database) với `\\copy` (file nằm trên máy chạy psql), và biết khi nào dùng cái nào."

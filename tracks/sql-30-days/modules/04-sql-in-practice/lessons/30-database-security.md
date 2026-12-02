@@ -3,6 +3,7 @@ uid: "aed122a8-95bc-5eac-bd3e-08ba93cc624d"
 slug: "database-security"
 title: "Ngày 30: Bảo mật cơ sở dữ liệu"
 summary: "Role/user, `GRANT`/`REVOKE`, quyền tối thiểu, row-level security nhắc qua, demo SQL injection trong code, lưu mật khẩu bằng hash, sao lưu `pg_dump`/`pg_restore`"
+estimatedMinutes: 105
 objectives:
   - "Tạo role đăng nhập và role nhóm, cấp và thu hồi quyền ở từng tầng: database, schema, bảng, cột."
   - "Thiết kế bộ quyền tối thiểu cho một ứng dụng và cho người làm báo cáo, rồi tự kiểm chứng quyền bằng `SET ROLE`."

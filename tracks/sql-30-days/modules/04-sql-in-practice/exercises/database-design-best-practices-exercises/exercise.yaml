@@ -4,6 +4,7 @@ title: "Bài tập: Thiết kế cơ sở dữ liệu"
 type: "self_check"
 difficulty: "hard"
 lesson: "database-design-best-practices"
+estimatedMinutes: 55
 tags:
   - "sql"
 authors:

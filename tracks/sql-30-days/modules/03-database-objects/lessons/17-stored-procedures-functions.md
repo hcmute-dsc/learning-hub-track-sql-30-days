@@ -3,6 +3,7 @@ uid: "4c8a55a6-0461-59ca-b17d-59ba7a63d1fc"
 slug: "stored-procedures-functions"
 title: "Ngày 17: Function và Stored Procedure"
 summary: "Function và procedure bằng SQL và PL/pgSQL, tham số, `RETURNS TABLE`, `CALL`, xử lý lỗi (`RAISE`, `EXCEPTION`), transaction trong procedure"
+estimatedMinutes: 100
 objectives:
   - "Viết được function bằng `LANGUAGE sql` và `LANGUAGE plpgsql` có tham số, giá trị mặc định, trả về một giá trị hoặc một bảng (`RETURNS TABLE`)."
   - "Viết được procedure và gọi bằng `CALL`, trả kết quả qua tham số `OUT`."

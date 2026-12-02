@@ -4,6 +4,7 @@ title: "Bài tập: Đọc kế hoạch thực thi với EXPLAIN"
 type: "self_check"
 difficulty: "medium"
 lesson: "query-performance"
+estimatedMinutes: 50
 tags:
   - "sql"
 authors:

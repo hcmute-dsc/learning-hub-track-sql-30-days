@@ -4,7 +4,7 @@ title: "30 ngày học SQL"
 summary: "Lộ trình học SQL trong 30 ngày với PostgreSQL 16 và bộ dữ liệu DSC Shop: từ SELECT cơ bản tới index, transaction, window function, tối ưu truy vấn và bảo mật."
 language: "vi"
 level: "beginner"
-estimatedHours: 60
+estimatedHours: 96
 tags:
   - "sql"
   - "postgresql"

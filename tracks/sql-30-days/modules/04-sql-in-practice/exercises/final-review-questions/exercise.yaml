@@ -4,6 +4,7 @@ title: "Câu hỏi ôn tập cuối khóa"
 type: "self_check"
 difficulty: "medium"
 lesson: "summary"
+estimatedMinutes: 70
 tags:
   - "sql"
 authors:

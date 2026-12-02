@@ -2,6 +2,7 @@
 uid: "4fd6ff0e-8461-5bb9-8fea-a9999d5ac739"
 slug: "30-day-sql-learning-roadmap"
 title: "Lộ trình 30 ngày học SQL"
+estimatedMinutes: 15
 objectives:
   - "Biết khóa học có những chặng nào và mỗi chặng học gì."
   - "Dựng xong môi trường thực hành (PostgreSQL 16 + dữ liệu DSC Shop) trước khi vào Ngày 1."
