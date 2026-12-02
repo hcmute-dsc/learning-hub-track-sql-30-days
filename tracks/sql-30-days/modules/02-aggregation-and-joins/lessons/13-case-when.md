@@ -59,7 +59,7 @@ flowchart TD
 Ba điều cần nhớ ngay từ đầu:
 
 - `CASE ... END` là **một biểu thức**, trả về **một giá trị** cho mỗi dòng. Nó không phải câu lệnh điều khiển luồng chạy.
-- Điều kiện cho kết quả `NULL` (chưa biết, theo logic ba trị của Ngày 3) được xử lý như sai: chuyển sang `WHEN` tiếp theo.
+- Điều kiện cho kết quả `NULL` (chưa biết, theo logic ba trị của [Ngày 3](../../01-foundations/lessons/03-select-where.md)) được xử lý như sai: chuyển sang `WHEN` tiếp theo.
 - Không có `ELSE` mà không điều kiện nào đúng thì kết quả là `NULL`.
 
 ## 2. CASE dạng tìm kiếm (searched CASE)
@@ -139,7 +139,7 @@ ORDER BY order_id;
 | 38 | paid | Đã thanh toán |
 | 40 | pending | Chờ xác nhận |
 
-`CASE status WHEN 'pending' THEN ...` tương đương `CASE WHEN status = 'pending' THEN ...`. Vì bên trong là phép `=`, dạng đơn giản **không bắt được `NULL`** (xem mục Lỗi thường gặp). Cột `status` có constraint `CHECK` nên chỉ có 5 giá trị trên; ở đây không cần `ELSE`.
+`CASE status WHEN 'pending' THEN ...` tương đương `CASE WHEN status = 'pending' THEN ...`. Vì bên trong là phép `=`, dạng đơn giản **không bắt được `NULL`** (xem [mục Lỗi thường gặp](#lỗi-thường-gặp)). Cột `status` có constraint `CHECK` nên chỉ có 5 giá trị trên; ở đây không cần `ELSE`.
 
 ## 4. Điều kiện phức tạp: AND, OR, LIKE
 
@@ -173,7 +173,7 @@ ORDER BY stock_quantity, sku;
 
 Nokia 105 4G vừa hết hàng vừa ngừng bán, nhưng chỉ nhận nhãn "Ngừng bán" vì nhánh đó đứng trước. Thứ tự nhánh chính là thứ tự ưu tiên của nghiệp vụ.
 
-`WHERE` ở đây không dùng được alias `canh_bao_kho` (Ngày 3: `WHERE` chạy trước `SELECT`), nên phải viết lại điều kiện lọc.
+`WHERE` ở đây không dùng được alias `canh_bao_kho` ([Ngày 3](../../01-foundations/lessons/03-select-where.md): `WHERE` chạy trước `SELECT`), nên phải viết lại điều kiện lọc.
 
 ## 5. CASE trong ORDER BY: sắp xếp theo thứ tự nghiệp vụ
 
@@ -285,7 +285,7 @@ FROM orders;
 Có hai cách đếm:
 
 - `SUM(CASE WHEN ... THEN 1 ELSE 0 END)`: dòng thỏa góp 1, dòng không thỏa góp 0.
-- `COUNT(CASE WHEN ... THEN 1 END)`: dòng không thỏa nhận `NULL` (vì không có `ELSE`), mà `COUNT(biểu_thức)` bỏ qua `NULL` (Ngày 8).
+- `COUNT(CASE WHEN ... THEN 1 END)`: dòng không thỏa nhận `NULL` (vì không có `ELSE`), mà `COUNT(biểu_thức)` bỏ qua `NULL` ([Ngày 8](08-aggregate-functions.md)).
 
 Nếu không dùng `CASE`, bạn phải viết ba câu `SELECT COUNT(*) ... WHERE ...` riêng, hoặc `GROUP BY` rồi nhận kết quả theo dòng thay vì theo cột.
 
@@ -322,7 +322,7 @@ ORDER BY channel;
 | offline | 15 | 0 | 0.0 |
 | online | 25 | 3 | 12.0 |
 
-Nhân `100.0` (số thập phân) trước khi chia để tránh phép chia nguyên của Ngày 5.
+Nhân `100.0` (số thập phân) trước khi chia để tránh phép chia nguyên của [Ngày 5](../../01-foundations/lessons/05-operators-expressions.md).
 
 > **Ghi chú dialect:** MySQL và SQL Server không có `FILTER`; hãy dùng `SUM(CASE ...)`/`COUNT(CASE ...)`, cách này chạy ở mọi hệ quản trị. MySQL còn có hàm `IF(dieu_kien, a, b)` và SQL Server có `IIF(dieu_kien, a, b)` cho trường hợp chỉ có hai nhánh; PostgreSQL không có hai hàm này, chỉ dùng `CASE`.
 
@@ -370,7 +370,7 @@ Tháng 3 không có đơn online nào, nhưng cột `online` vẫn là `0` chứ
 
 `CASE` giúp một câu `UPDATE` áp dụng nhiều quy tắc khác nhau cho từng nhóm dòng. Giả sử shop muốn: tăng giá 5% cho laptop gaming (`category_id = 3`), giảm 10% cho phụ kiện tồn từ 30 cái trở lên (danh mục 10, 11, 12), làm tròn đến nghìn đồng.
 
-Theo quy trình an toàn ở Ngày 6, luôn **xem trước bằng SELECT** với đúng biểu thức sẽ dùng:
+Theo quy trình an toàn ở [Ngày 6](../../01-foundations/lessons/06-insert-update-delete.md), luôn **xem trước bằng SELECT** với đúng biểu thức sẽ dùng:
 
 ```sql
 SELECT sku, name, category_id, stock_quantity, price AS gia_cu,
@@ -419,7 +419,7 @@ ROLLBACK;
 | ACC-007 | 801000 |
 | LAP-001 | 34640000 |
 
-Sau `ROLLBACK`, giá trở lại như cũ. Nếu lỡ `COMMIT`, chạy lại script init theo mục "Làm lại từ đầu" trong [setup/README.md](../../../setup/README.md).
+Sau `ROLLBACK`, giá trở lại như cũ. Nếu lỡ `COMMIT`, chạy lại script init theo mục "Làm lại từ đầu" trong [setup/README.md](../../../setup/README.md#làm-lại-từ-đầu).
 
 Điều quan trọng nhất: **`WHERE` của `UPDATE` phải khớp với các nhánh `CASE`**. Nếu bỏ `WHERE`, mọi dòng không thuộc laptop gaming sẽ rơi vào `ELSE` và bị giảm giá 10%, kể cả iPhone. Một cách phòng thủ khác là viết `ELSE price` để dòng không thuộc nhánh nào giữ nguyên giá.
 
@@ -449,7 +449,7 @@ Hãy ưu tiên `AND`/`OR` trong `WHERE`, chỉ dùng `CASE` khi logic thật s�
 
 ## Lỗi thường gặp
 
-**1. Sai thứ tự `WHEN`.** Nhánh đúng đầu tiên thắng. Đặt điều kiện rộng (`price < 20000000`) trước điều kiện hẹp (`price < 1000000`) thì nhánh hẹp không bao giờ được chạy (mục 2).
+**1. Sai thứ tự `WHEN`.** Nhánh đúng đầu tiên thắng. Đặt điều kiện rộng (`price < 20000000`) trước điều kiện hẹp (`price < 1000000`) thì nhánh hẹp không bao giờ được chạy ([mục 2](#2-case-dạng-tìm-kiếm-searched-case)).
 
 **2. `CASE cot WHEN NULL` không bao giờ đúng.** Dạng đơn giản so sánh bằng `=`, mà `NULL = NULL` không phải `TRUE`.
 
@@ -474,7 +474,7 @@ ORDER BY customer_id;
 | 11 | Lý Thanh Mai | NULL | NULL | Chưa rõ |
 | 17 | Châu Ngọc Trâm | NULL | NULL | Chưa rõ |
 
-Muốn bắt `NULL` thì dùng dạng tìm kiếm với `IS NULL`. Với trường hợp đơn giản "thay NULL bằng giá trị mặc định", `COALESCE(city, 'Chưa rõ')` (Ngày 5) còn gọn hơn.
+Muốn bắt `NULL` thì dùng dạng tìm kiếm với `IS NULL`. Với trường hợp đơn giản "thay NULL bằng giá trị mặc định", `COALESCE(city, 'Chưa rõ')` ([Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)) còn gọn hơn.
 
 **3. Các nhánh trả về khác kiểu.** Mọi nhánh `THEN`/`ELSE` phải chuyển được về cùng một kiểu:
 
@@ -519,11 +519,11 @@ Quy tắc dễ nhớ: đếm thì dùng `COUNT(*) FILTER (...)` hoặc `COUNT(CA
 
 **5. Quên `WHERE` khi `UPDATE ... SET cot = CASE ...`.** Mọi dòng không khớp nhánh nào rơi vào `ELSE` (hoặc thành `NULL` nếu không có `ELSE`, và vi phạm constraint `NOT NULL` nếu cột có constraint này). Luôn xem trước bằng `SELECT`, giới hạn bằng `WHERE`, và chạy trong `BEGIN`.
 
-**6. Chia cho 0 trong nhánh tính tỷ lệ.** `CASE` không tự bảo vệ phép chia. Mẫu số có thể bằng 0 thì dùng `NULLIF(mau_so, 0)` (Ngày 5) để kết quả là `NULL` thay vì lỗi `division by zero`.
+**6. Chia cho 0 trong nhánh tính tỷ lệ.** `CASE` không tự bảo vệ phép chia. Mẫu số có thể bằng 0 thì dùng `NULLIF(mau_so, 0)` ([Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)) để kết quả là `NULL` thay vì lỗi `division by zero`.
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: CASE và tổng hợp có điều kiện** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: CASE và tổng hợp có điều kiện**](../exercises/case-when-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

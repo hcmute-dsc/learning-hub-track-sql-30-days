@@ -30,7 +30,7 @@ license: "MIT"
 
 **Cần biết trước:** [Ngày 6](../../01-foundations/lessons/06-insert-update-delete.md) (INSERT/UPDATE/DELETE, RETURNING, ràng buộc CHECK), [Ngày 2](../../01-foundations/lessons/02-table-structure-and-data-types.md) (ràng buộc).
 
-> Bài này có sửa dữ liệu shop thật (các ví dụ có `COMMIT` hoặc chạy ở chế độ autocommit). Mọi kết quả trong bài được chạy trên dữ liệu gốc, nên sau mỗi ví dụ như vậy bài sẽ nhắc bạn chạy lại hai file init như trong [setup/README.md](../../../setup/README.md) mục "Làm lại từ đầu" trước khi đi tiếp.
+> Bài này có sửa dữ liệu shop thật (các ví dụ có `COMMIT` hoặc chạy ở chế độ autocommit). Mọi kết quả trong bài được chạy trên dữ liệu gốc, nên sau mỗi ví dụ như vậy bài sẽ nhắc bạn chạy lại hai file init như trong [setup/README.md](../../../setup/README.md#làm-lại-từ-đầu) mục "Làm lại từ đầu" trước khi đi tiếp.
 
 ---
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 ## 2. Autocommit: khi bạn không viết BEGIN
 
-Từ Ngày 1 tới giờ bạn chưa viết `BEGIN` lần nào, nhưng thật ra mọi câu lệnh đều chạy trong transaction. PostgreSQL mặc định ở chế độ **autocommit**: mỗi câu lệnh đứng riêng là một transaction, chạy xong là tự COMMIT.
+Từ [Ngày 1](../../01-foundations/lessons/01-intro-to-sql-and-dbms.md) tới giờ bạn chưa viết `BEGIN` lần nào, nhưng thật ra mọi câu lệnh đều chạy trong transaction. PostgreSQL mặc định ở chế độ **autocommit**: mỗi câu lệnh đứng riêng là một transaction, chạy xong là tự COMMIT.
 
 Hệ quả: `ROLLBACK` sau một câu lệnh lẻ không cứu được gì.
 
@@ -86,7 +86,7 @@ WARNING:  there is no transaction in progress
 
 Giá đã đổi thật, `ROLLBACK` chỉ nhận lại một cảnh báo. Muốn có quyền hối hận, phải mở transaction bằng `BEGIN` **trước** khi sửa.
 
-> Câu UPDATE trên đã được lưu thật. Trước khi đi tiếp, chạy lại hai file init (setup/README.md, mục "Làm lại từ đầu") để giá MacBook về 24990000 như các mục sau.
+> Câu UPDATE trên đã được lưu thật. Trước khi đi tiếp, chạy lại hai file init ([setup/README.md](../../../setup/README.md#làm-lại-từ-đầu), mục "Làm lại từ đầu") để giá MacBook về 24990000 như các mục sau.
 
 > Trong psql, dấu nhắc cho bạn biết đang ở đâu: `sql_challenge=#` là ngoài transaction, `sql_challenge=*#` là đang trong transaction, `sql_challenge=!#` là transaction đã bị lỗi và đang chờ bạn ROLLBACK.
 
@@ -106,7 +106,7 @@ RETURNING order_id;
 | --- |
 | 41 |
 
-Các câu sau cần đúng `order_id` vừa sinh. Trên dữ liệu gốc đó là 41, nhưng nếu bạn đã chạy thử vài lần thì id sẽ khác (mục 3.2 giải thích vì sao), nên đừng gõ cứng số 41. Hàm `currval('orders_order_id_seq')` trả về id mà bảng `orders` vừa sinh **trong chính phiên làm việc của bạn**, dù đó là số mấy:
+Các câu sau cần đúng `order_id` vừa sinh. Trên dữ liệu gốc đó là 41, nhưng nếu bạn đã chạy thử vài lần thì id sẽ khác ([mục 3.2](#32-một-câu-lỗi-cả-transaction-bị-hủy) giải thích vì sao), nên đừng gõ cứng số 41. Hàm `currval('orders_order_id_seq')` trả về id mà bảng `orders` vừa sinh **trong chính phiên làm việc của bạn**, dù đó là số mấy:
 
 ```sql
 INSERT INTO order_items (order_id, product_id, quantity, unit_price)
@@ -133,7 +133,7 @@ WHERE o.order_id = currval('orders_order_id_seq');
 
 Tồn kho chuột G102 giảm từ 60 xuống 58, đơn và dòng hàng đều đã lưu.
 
-> Transaction này đã COMMIT thật. Trước khi sang mục 3.2, chạy lại hai file init (setup/README.md, mục "Làm lại từ đầu") để quay về 40 đơn và tồn kho gốc.
+> Transaction này đã COMMIT thật. Trước khi sang [mục 3.2](#32-một-câu-lỗi-cả-transaction-bị-hủy), chạy lại hai file init ([setup/README.md](../../../setup/README.md#làm-lại-từ-đầu), mục "Làm lại từ đầu") để quay về 40 đơn và tồn kho gốc.
 
 ### 3.2. Một câu lỗi, cả transaction bị hủy
 
@@ -209,7 +209,7 @@ UPDATE 0
 UPDATE 0
 ```
 
-Không có lỗi nào. Nếu sau hai câu này bạn gõ `COMMIT`, phần còn lại của transaction (tạo đơn, ...) vẫn được lưu. Vì vậy **người viết transaction phải tự kiểm tra số dòng bị ảnh hưởng** (`UPDATE 0` trong psql, `rowcount` trong code ứng dụng ở Ngày 23, `FOUND` trong PL/pgSQL ở Ngày 17) rồi quyết định ROLLBACK. Còn ràng buộc `CHECK` là chốt chặn cuối cùng: nó biến "số âm" thành lỗi thật.
+Không có lỗi nào. Nếu sau hai câu này bạn gõ `COMMIT`, phần còn lại của transaction (tạo đơn, ...) vẫn được lưu. Vì vậy **người viết transaction phải tự kiểm tra số dòng bị ảnh hưởng** (`UPDATE 0` trong psql, `rowcount` trong code ứng dụng ở [Ngày 23](../../04-sql-in-practice/lessons/23-sql-connect-apps.md), `FOUND` trong PL/pgSQL ở [Ngày 17](17-stored-procedures-functions.md)) rồi quyết định ROLLBACK. Còn ràng buộc `CHECK` là chốt chặn cuối cùng: nó biến "số âm" thành lỗi thật.
 
 ## 4. SAVEPOINT: lùi một bước, không hủy cả đơn
 
@@ -258,18 +258,18 @@ ORDER BY oi.product_id;
 
 Dòng loa JBL biến mất (đã bị lùi về savepoint), hai món còn lại được lưu.
 
-> Đơn này đã COMMIT thật. Chạy lại hai file init (setup/README.md, mục "Làm lại từ đầu") trước khi sang mục 6.
+> Đơn này đã COMMIT thật. Chạy lại hai file init ([setup/README.md](../../../setup/README.md#làm-lại-từ-đầu), mục "Làm lại từ đầu") trước khi sang [mục 6](#6-hai-người-mua-cùng-lúc-lost-update).
 
 ## 5. ACID: bốn lời hứa của transaction
 
 | Tính chất | Ý nghĩa | Ở DSC Shop |
 | --- | --- | --- |
-| **A**tomicity (nguyên tử) | Được cả hoặc mất cả | Mục 3.2: lỗi trừ kho thì đơn và dòng hàng cũng bị hủy |
+| **A**tomicity (nguyên tử) | Được cả hoặc mất cả | [Mục 3.2](#32-một-câu-lỗi-cả-transaction-bị-hủy): lỗi trừ kho thì đơn và dòng hàng cũng bị hủy |
 | **C**onsistency (nhất quán) | Sau transaction, dữ liệu vẫn thỏa mọi ràng buộc | `CHECK (stock_quantity >= 0)`, khóa ngoại `order_items → orders` không bao giờ bị vi phạm khi COMMIT |
-| **I**solation (cô lập) | Các transaction chạy song song không thấy "nửa chừng" của nhau, mức độ tùy isolation level | Mục 6, 7 |
+| **I**solation (cô lập) | Các transaction chạy song song không thấy "nửa chừng" của nhau, mức độ tùy isolation level | [Mục 6](#6-hai-người-mua-cùng-lúc-lost-update), [7](#7-isolation-level-transaction-thấy-gì-của-nhau) |
 | **D**urability (bền vững) | Đã COMMIT thì không mất, kể cả khi mất điện ngay sau đó | PostgreSQL ghi nhật ký WAL xuống đĩa trước khi báo COMMIT thành công |
 
-Chữ C phụ thuộc vào chính bạn: database chỉ giữ được những ràng buộc bạn đã khai báo. Nếu không có `CHECK (stock_quantity >= 0)`, ví dụ ở mục 3.2 sẽ COMMIT vui vẻ với tồn kho âm 5.
+Chữ C phụ thuộc vào chính bạn: database chỉ giữ được những ràng buộc bạn đã khai báo. Nếu không có `CHECK (stock_quantity >= 0)`, ví dụ ở [mục 3.2](#32-một-câu-lỗi-cả-transaction-bị-hủy) sẽ COMMIT vui vẻ với tồn kho âm 5.
 
 ## 6. Hai người mua cùng lúc: lost update
 
@@ -281,7 +281,7 @@ docker compose exec db psql -U postgres -d sql_challenge
 
 Gọi cửa sổ thứ nhất là **phiên A**, cửa sổ thứ hai là **phiên B**, rồi gõ lệnh theo đúng thứ tự từng bước trong bảng. (Adminer không dùng được cho demo này, vì mỗi lần bấm "Execute" nó mở một kết nối mới.)
 
-> Các kịch bản hai phiên ở mục 6, 7 và 8 đều COMMIT thật. Mỗi bảng kịch bản bắt đầu từ dữ liệu gốc (ASUS còn 5, MacBook giá 24990000), nên trước **mỗi** kịch bản hãy chạy lại hai file init (setup/README.md, mục "Làm lại từ đầu").
+> Các kịch bản hai phiên ở [mục 6](#6-hai-người-mua-cùng-lúc-lost-update), [7](#7-isolation-level-transaction-thấy-gì-của-nhau) và [8](#8-deadlock) đều COMMIT thật. Mỗi bảng kịch bản bắt đầu từ dữ liệu gốc (ASUS còn 5, MacBook giá 24990000), nên trước **mỗi** kịch bản hãy chạy lại hai file init ([setup/README.md](../../../setup/README.md#làm-lại-từ-đầu), mục "Làm lại từ đầu").
 
 ### 6.1. Kiểu viết sai: đọc ra, tính ở ứng dụng, ghi lại
 
@@ -337,7 +337,7 @@ Khi hàng chỉ còn đủ cho một người, người đến sau nhận `UPDAT
 | 3 | `COMMIT;` | trả về `(0 rows)`, `UPDATE 0` |
 | 4 | | `ROLLBACK;` (báo khách hết hàng) |
 
-`UPDATE 0` chính là tín hiệu để ứng dụng ROLLBACK, như đã nói ở mục 3.3.
+`UPDATE 0` chính là tín hiệu để ứng dụng ROLLBACK, như đã nói ở [mục 3.3](#33-update-trúng-0-dòng-không-phải-là-lỗi).
 
 ### 6.3. Cách 2: khóa dòng trước bằng SELECT ... FOR UPDATE
 
@@ -361,7 +361,7 @@ Isolation level quyết định một transaction được thấy thay đổi c�
 - **Dirty read**: đọc được dữ liệu mà transaction khác **chưa COMMIT** (và có thể sẽ ROLLBACK).
 - **Non-repeatable read**: trong một transaction, đọc lại **cùng một dòng** hai lần mà ra hai giá trị khác nhau.
 - **Phantom read**: chạy lại **cùng một điều kiện WHERE** mà tập dòng trả về khác đi (có dòng mới "hiện ra").
-- **Lost update**: hai transaction cùng đọc rồi ghi, lần ghi sau đè lần ghi trước (mục 6).
+- **Lost update**: hai transaction cùng đọc rồi ghi, lần ghi sau đè lần ghi trước ([mục 6](#6-hai-người-mua-cùng-lúc-lost-update)).
 
 Trong PostgreSQL 16:
 
@@ -458,7 +458,7 @@ Chạy lại đúng kịch bản trên (sau khi khôi phục dữ liệu), chỉ
 
 ### 7.5. REPEATABLE READ chặn lost update bằng lỗi
 
-Chạy lại kịch bản lost update ở mục 6.1 nhưng cả hai phiên mở bằng `BEGIN ISOLATION LEVEL REPEATABLE READ;`:
+Chạy lại kịch bản lost update ở [mục 6.1](#61-kiểu-viết-sai-đọc-ra-tính-ở-ứng-dụng-ghi-lại) nhưng cả hai phiên mở bằng `BEGIN ISOLATION LEVEL REPEATABLE READ;`:
 
 | Bước | Phiên A | Phiên B |
 | --- | --- | --- |
@@ -473,7 +473,7 @@ SERIALIZABLE còn chặt hơn: nó bảo đảm kết quả giống hệt như k
 
 ### 7.6. Chọn mức nào?
 
-- Mặc định READ COMMITTED là đủ cho phần lớn thao tác, **với điều kiện** bạn ghi bằng UPDATE có điều kiện hoặc khóa bằng `FOR UPDATE` (mục 6).
+- Mặc định READ COMMITTED là đủ cho phần lớn thao tác, **với điều kiện** bạn ghi bằng UPDATE có điều kiện hoặc khóa bằng `FOR UPDATE` ([mục 6](#6-hai-người-mua-cùng-lúc-lost-update)).
 - Báo cáo nhiều câu cần số liệu nhất quán: REPEATABLE READ.
 - Logic phức tạp mà bạn không chắc đã khóa đủ: SERIALIZABLE, kèm vòng thử lại khi gặp lỗi `40001`.
 
@@ -595,7 +595,7 @@ Số dư không đổi. Trong psql bạn tự nhìn `UPDATE 1` / `UPDATE 0` đ�
 
 ## Lỗi thường gặp
 
-**1. Tưởng ROLLBACK cứu được câu lệnh đã chạy ở chế độ autocommit.** Không có `BEGIN` thì mỗi câu tự COMMIT ngay (mục 2). Thói quen tốt khi sửa dữ liệu thật: luôn `BEGIN`, chạy, `SELECT` kiểm tra, rồi mới `COMMIT`.
+**1. Tưởng ROLLBACK cứu được câu lệnh đã chạy ở chế độ autocommit.** Không có `BEGIN` thì mỗi câu tự COMMIT ngay ([mục 2](#2-autocommit-khi-bạn-không-viết-begin)). Thói quen tốt khi sửa dữ liệu thật: luôn `BEGIN`, chạy, `SELECT` kiểm tra, rồi mới `COMMIT`.
 
 **2. Coi `UPDATE 0` là lỗi.** Sai:
 
@@ -607,9 +607,9 @@ COMMIT;  -- vẫn COMMIT, tiền "biến mất" nếu trước đó đã trừ v
 
 Đúng: kiểm tra số dòng bị ảnh hưởng sau mỗi câu và tự `ROLLBACK` khi không như mong đợi.
 
-**3. Đọc rồi ghi mà không khóa.** `SELECT stock_quantity ...` rồi `UPDATE ... SET stock_quantity = <số tính ở ngoài>` gây lost update (mục 6.1). Đúng: `SET stock_quantity = stock_quantity - n WHERE ... AND stock_quantity >= n`, hoặc `SELECT ... FOR UPDATE` trước.
+**3. Đọc rồi ghi mà không khóa.** `SELECT stock_quantity ...` rồi `UPDATE ... SET stock_quantity = <số tính ở ngoài>` gây lost update ([mục 6.1](#61-kiểu-viết-sai-đọc-ra-tính-ở-ứng-dụng-ghi-lại)). Đúng: `SET stock_quantity = stock_quantity - n WHERE ... AND stock_quantity >= n`, hoặc `SELECT ... FOR UPDATE` trước.
 
-**4. Đặt `SET TRANSACTION` trước `BEGIN`** trong PostgreSQL: bị bỏ qua (mục 7.1). Đúng: `BEGIN ISOLATION LEVEL ...;` hoặc `SET TRANSACTION` ngay sau `BEGIN`.
+**4. Đặt `SET TRANSACTION` trước `BEGIN`** trong PostgreSQL: bị bỏ qua ([mục 7.1](#71-cách-đặt-isolation-level-trong-postgresql)). Đúng: `BEGIN ISOLATION LEVEL ...;` hoặc `SET TRANSACTION` ngay sau `BEGIN`.
 
 **5. Cố chạy tiếp sau khi transaction đã lỗi.** PostgreSQL từ chối mọi câu với thông báo `current transaction is aborted`. Đúng: `ROLLBACK` (hoặc `ROLLBACK TO SAVEPOINT` nếu đã đặt savepoint trước đó).
 
@@ -619,7 +619,7 @@ COMMIT;  -- vẫn COMMIT, tiền "biến mất" nếu trước đó đã trừ v
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Transaction và ACID** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Transaction và ACID**](../exercises/transactions-acid-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

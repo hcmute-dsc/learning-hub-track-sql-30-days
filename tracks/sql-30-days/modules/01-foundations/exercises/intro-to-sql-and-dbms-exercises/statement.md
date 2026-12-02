@@ -105,7 +105,7 @@ Kết quả (vài dòng đầu):
 
 (... tổng 24 dòng)
 
-Có 3 sản phẩm hết hàng: `Acer Nitro V 15`, `Nokia 105 4G`, `Loa JBL Flip 6`. Đếm bằng mắt chỉ ổn với 24 dòng; Ngày 3 bạn sẽ dùng `WHERE stock_quantity = 0` để lọc, Ngày 8 dùng `COUNT` để đếm.
+Có 3 sản phẩm hết hàng: `Acer Nitro V 15`, `Nokia 105 4G`, `Loa JBL Flip 6`. Đếm bằng mắt chỉ ổn với 24 dòng; [Ngày 3](../../lessons/03-select-where.md) bạn sẽ dùng `WHERE stock_quantity = 0` để lọc, [Ngày 8](../../../02-aggregation-and-joins/lessons/08-aggregate-functions.md) dùng `COUNT` để đếm.
 </details>
 
 **Bài 5.** Chạy `SELECT * FROM categories;` (kết quả có ở mục [Câu SELECT đầu tiên](../../lessons/01-intro-to-sql-and-dbms.md#câu-select-đầu-tiên) của bài học), rồi vẽ cây danh mục ra giấy. Danh mục nào là gốc (không có cha)? `Laptop gaming` nằm dưới những danh mục nào?
@@ -113,7 +113,7 @@ Có 3 sản phẩm hết hàng: `Acer Nitro V 15`, `Nokia 105 4G`, `Loa JBL Flip
 <details>
 <summary>Đáp án</summary>
 
-Bốn danh mục gốc có `parent_id` là NULL: `Máy tính` (1), `Điện thoại & Tablet` (6), `Phụ kiện` (9), `Thiết bị mạng` (13). `Laptop gaming` (3) có cha là `Laptop` (2), và `Laptop` có cha là `Máy tính` (1): `Máy tính` > `Laptop` > `Laptop gaming`. Ngày 29 bạn sẽ viết truy vấn đệ quy để máy tự đi theo cây này.
+Bốn danh mục gốc có `parent_id` là NULL: `Máy tính` (1), `Điện thoại & Tablet` (6), `Phụ kiện` (9), `Thiết bị mạng` (13). `Laptop gaming` (3) có cha là `Laptop` (2), và `Laptop` có cha là `Máy tính` (1): `Máy tính` > `Laptop` > `Laptop gaming`. [Ngày 29](../../../04-sql-in-practice/lessons/29-recursive-queries-window-functions.md) bạn sẽ viết truy vấn đệ quy để máy tự đi theo cây này.
 </details>
 
 **Bài 6.** Xếp mỗi câu lệnh sau vào nhóm DDL, DML, DCL hoặc TCL:
@@ -153,7 +153,7 @@ Referenced by:
     TABLE "payments" CONSTRAINT "payments_order_id_fkey" FOREIGN KEY (order_id) REFERENCES orders(order_id)
 ```
 
-Hai bảng `order_items` và `payments` trỏ tới `orders`. Chỉ `order_items` có `ON DELETE CASCADE`: xóa đơn thì các dòng hàng của đơn bị xóa theo. Ngày 2 giải thích vì sao `payments` không được thiết kế như vậy.
+Hai bảng `order_items` và `payments` trỏ tới `orders`. Chỉ `order_items` có `ON DELETE CASCADE`: xóa đơn thì các dòng hàng của đơn bị xóa theo. [Ngày 2](../../lessons/02-table-structure-and-data-types.md) giải thích vì sao `payments` không được thiết kế như vậy.
 </details>
 
 **Bài 8.** Mở Adminer (<http://localhost:8080>), đăng nhập vào `sql_challenge`, chọn schema `shop` và xem dữ liệu bảng `payments`. Sau đó vào "SQL command", chạy câu lệnh lấy mã đơn, số tiền và phương thức thanh toán của mọi lần thanh toán. So sánh số dòng với bảng tổng quan ở mục [Khám phá DSC Shop](../../lessons/01-intro-to-sql-and-dbms.md#khám-phá-dsc-shop) của bài học.

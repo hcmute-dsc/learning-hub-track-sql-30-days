@@ -69,7 +69,7 @@ SELECT 7 / 2         AS int_int,
 | --- | --- | --- | --- | --- |
 | 3 | 3.5000000000000000 | 3.5000000000000000 | -3 | -1 |
 
-(`7::numeric` là ép kiểu sang `NUMERIC`, xem mục 5. Dấu của phần dư theo dấu của số bị chia: `-7 % 2` là `-1`.)
+(`7::numeric` là ép kiểu sang `NUMERIC`, xem [mục 5](#5-ép-kiểu-và-làm-tròn). Dấu của phần dư theo dấu của số bị chia: `-7 % 2` là `-1`.)
 
 Chia nguyên rất có ích khi đó đúng là điều bạn muốn. Cáp sạc đóng hộp 12 cái, mỗi mã còn được bao nhiêu hộp nguyên và bao nhiêu cái lẻ?
 
@@ -167,7 +167,7 @@ FROM products;
 ERROR:  division by zero
 ```
 
-Chỉ cần một sản phẩm hết hàng (`stock_quantity = 0`) là cả câu truy vấn thất bại. Cách xử lý gọn ở mục 6 (`NULLIF`).
+Chỉ cần một sản phẩm hết hàng (`stock_quantity = 0`) là cả câu truy vấn thất bại. Cách xử lý gọn ở [mục 6](#6-coalesce-và-nullif) (`NULLIF`).
 
 ## 2. NULL trong biểu thức
 
@@ -232,7 +232,7 @@ WHERE customer_id IN (1, 5, 17);
 | Hoàng Thị Em | NULL | Hoàng Thị Em <> |
 | Châu Ngọc Trâm | NULL | Châu Ngọc Trâm <> |
 
-`||` gặp `NULL` thì mất cả chuỗi. `CONCAT` giữ được tên nhưng để lại cặp `<>` trống. Cách đẹp nhất là thay `NULL` bằng một chữ có nghĩa bằng `COALESCE` (mục 6, và Bài tập 2).
+`||` gặp `NULL` thì mất cả chuỗi. `CONCAT` giữ được tên nhưng để lại cặp `<>` trống. Cách đẹp nhất là thay `NULL` bằng một chữ có nghĩa bằng `COALESCE` ([mục 6](#6-coalesce-và-nullif), và [Bài tập 2](../exercises/operators-expressions-exercises/statement.md)).
 
 > **Ghi chú dialect:** Trong MySQL, `||` mặc định là phép **OR logic** chứ không phải nối chuỗi (trừ khi bật chế độ `PIPES_AS_CONCAT`), nên ở MySQL hãy dùng `CONCAT`. SQL Server nối chuỗi bằng `+` hoặc `CONCAT`. `CONCAT` chạy được ở cả ba hệ.
 
@@ -261,7 +261,7 @@ WHERE customer_id IN (3, 8);
 | Đà Nẵng | ĐÀ NẴNG | đà nẵng | Đà Nẵng |
 | đà nẵng | ĐÀ NẴNG | đà nẵng | Đà Nẵng |
 
-Hai cách viết khác nhau, qua `LOWER` hay `INITCAP` thì thành một. Đây là chìa khóa để làm sạch dữ liệu ở mục 7.
+Hai cách viết khác nhau, qua `LOWER` hay `INITCAP` thì thành một. Đây là chìa khóa để làm sạch dữ liệu ở [mục 7](#7-thực-hành-làm-sạch-customerscity).
 
 ```sql
 SELECT '[' || '  Hà Nội  ' || ']'         AS goc,
@@ -601,7 +601,7 @@ WHERE customer_id IN (3, 5, 17);
 | Hoàng Thị Em | 0934567890 | 0934567890 |
 | Châu Ngọc Trâm | chưa có | không liên lạc được |
 
-Các đối số phải cùng kiểu (hoặc đổi được về cùng kiểu). `COALESCE(cost_price, 'chưa có')` sẽ lỗi vì trộn số với chữ; muốn vậy phải ép số sang chuỗi trước (Bài tập 6).
+Các đối số phải cùng kiểu (hoặc đổi được về cùng kiểu). `COALESCE(cost_price, 'chưa có')` sẽ lỗi vì trộn số với chữ; muốn vậy phải ép số sang chuỗi trước ([Bài tập 6](../exercises/operators-expressions-exercises/statement.md)).
 
 **Cẩn thận: thay NULL bằng 0 có thể nói dối.**
 
@@ -635,7 +635,7 @@ SELECT NULLIF(5, 5)     AS bang_nhau,
 | --- | --- | --- |
 | NULL | 5 | NULL |
 
-Quay lại câu bị lỗi `division by zero` ở mục 1:
+Quay lại câu bị lỗi `division by zero` ở [mục 1](#1-toán-tử-số-học):
 
 ```sql
 SELECT sku,
@@ -806,11 +806,11 @@ SELECT sku, stock_quantity * 100.0 / 200 FROM products WHERE category_id = 12;
 
 **6. So sánh và sắp xếp bằng chuỗi ngày đã định dạng.** `TO_CHAR(order_date, 'DD/MM/YYYY')` là chuỗi; sắp theo nó sẽ sai thứ tự. Sắp và lọc trên cột ngày gốc, chỉ `TO_CHAR` khi hiển thị.
 
-**7. Gọi hàm sai thứ tự khi làm sạch chuỗi.** `INITCAP` trước `REPLACE` biến `TP.HCM` thành `Tp.Hcm` rồi `REPLACE` không khớp. Chạy thử từng bước với `SELECT DISTINCT` như mục 7.
+**7. Gọi hàm sai thứ tự khi làm sạch chuỗi.** `INITCAP` trước `REPLACE` biến `TP.HCM` thành `Tp.Hcm` rồi `REPLACE` không khớp. Chạy thử từng bước với `SELECT DISTINCT` như [mục 7](#7-thực-hành-làm-sạch-customerscity).
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Toán tử, biểu thức và hàm thường dùng** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Toán tử, biểu thức và hàm thường dùng**](../exercises/operators-expressions-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

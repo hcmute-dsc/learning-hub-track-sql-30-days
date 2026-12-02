@@ -56,7 +56,7 @@ Lê Thu Hà,,0913333444,Đà Nẵng,
 "Phạm ""Tony"" Tuấn",tony.pham@gmail.com,0935555666,Cần Thơ,1999-12-31
 ```
 
-Các ví dụ dưới đây thêm và sửa dữ liệu trong schema `shop`. Làm xong bài, chạy lại hai file init để đưa dữ liệu về như cũ (mục "Làm lại từ đầu" trong [setup/README.md](../../../setup/README.md)), nếu không kết quả các bài sau sẽ lệch.
+Các ví dụ dưới đây thêm và sửa dữ liệu trong schema `shop`. Làm xong bài, chạy lại hai file init để đưa dữ liệu về như cũ (mục "Làm lại từ đầu" trong [setup/README.md](../../../setup/README.md#làm-lại-từ-đầu)), nếu không kết quả các bài sau sẽ lệch.
 
 ## CSV là gì, và những quy tắc cần nhớ
 
@@ -199,7 +199,7 @@ ACC-004;7490000
 TAB-001;15990000
 ```
 
-File này không chứa sản phẩm mới mà chứa giá mới. Cách làm: nạp vào một bảng tạm (`TEMP TABLE`, tự mất khi đóng phiên), xem trước, rồi `UPDATE ... FROM` (Ngày 6):
+File này không chứa sản phẩm mới mà chứa giá mới. Cách làm: nạp vào một bảng tạm (`TEMP TABLE`, tự mất khi đóng phiên), xem trước, rồi `UPDATE ... FROM` ([Ngày 6](../../01-foundations/lessons/06-insert-update-delete.md)):
 
 ```sql
 CREATE TEMP TABLE price_update (
@@ -390,7 +390,7 @@ FROM stg_supplier_products;
 | --- | --- |
 | 5 | 6 |
 
-**Bước 4: đưa dòng hợp lệ vào bảng thật.** `INSERT ... SELECT` (Ngày 6), JOIN với `categories` để đổi tên danh mục thành `category_id`, ép kiểu từ TEXT sang kiểu thật. Bọc trong transaction để nếu có gì bất ngờ thì không nạp nửa chừng:
+**Bước 4: đưa dòng hợp lệ vào bảng thật.** `INSERT ... SELECT` ([Ngày 6](../../01-foundations/lessons/06-insert-update-delete.md)), JOIN với `categories` để đổi tên danh mục thành `category_id`, ép kiểu từ TEXT sang kiểu thật. Bọc trong transaction để nếu có gì bất ngờ thì không nạp nửa chừng:
 
 ```sql
 BEGIN;
@@ -636,7 +636,7 @@ File dùng chữ khác cho NULL (`NULL`, `N/A`, `\N`) thì khai báo bằng tùy
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Nhập và xuất dữ liệu với CSV** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Nhập và xuất dữ liệu với CSV**](../exercises/import-export-data-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

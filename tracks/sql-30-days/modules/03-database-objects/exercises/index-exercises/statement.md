@@ -225,7 +225,7 @@ Kết quả:
 <details>
 <summary>Đáp án</summary>
 
-`'delivered'` khớp khoảng 85% bảng (849.692/1.000.000 dòng). Đọc cả bảng một lượt rẻ hơn tra index hàng trăm nghìn lần rồi nhảy qua lại trong bảng, nên planner chọn Seq Scan. `'pending'` chỉ khớp khoảng 1% nên tra index rẻ hơn. Planner biết các tỷ lệ này nhờ thống kê của bảng (Ngày 20).
+`'delivered'` khớp khoảng 85% bảng (849.692/1.000.000 dòng). Đọc cả bảng một lượt rẻ hơn tra index hàng trăm nghìn lần rồi nhảy qua lại trong bảng, nên planner chọn Seq Scan. `'pending'` chỉ khớp khoảng 1% nên tra index rẻ hơn. Planner biết các tỷ lệ này nhờ thống kê của bảng ([Ngày 20](../../lessons/20-query-performance.md)).
 
 Với trạng thái hiếm `refunded` hay được tra cứu, hợp lý nhất là partial index, ví dụ `CREATE INDEX ON perf.orders (order_date) WHERE status = 'refunded';`: rất nhỏ, chỉ cập nhật khi có đơn `refunded`, và còn giúp sắp xếp theo ngày. (Bảng hiện không có trạng thái này nên không có kết quả để chạy.)
 

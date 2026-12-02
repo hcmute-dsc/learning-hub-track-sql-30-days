@@ -116,7 +116,7 @@ Quy tắc dễ nhớ: muốn **hiển thị hoặc so sánh** thì dùng `->>`; 
 
 ### So sánh số: phải ép kiểu
 
-`->>` trả về text, nên muốn so sánh số phải ép kiểu (Ngày 5):
+`->>` trả về text, nên muốn so sánh số phải ép kiểu ([Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)):
 
 ```sql
 SELECT sku, name,
@@ -133,7 +133,7 @@ ORDER BY price DESC;
 | LAP-002 | Lenovo Legion 5 | 16 | 1024 |
 | LAP-006 | HP Pavilion 15 | 16 | 512 |
 
-Quên ép kiểu là một lỗi rất hay gặp (xem mục "Lỗi thường gặp").
+Quên ép kiểu là một lỗi rất hay gặp (xem [mục "Lỗi thường gặp"](#lỗi-thường-gặp)).
 
 ### Mảng và đường dẫn lồng nhau
 
@@ -236,7 +236,7 @@ SELECT sku, name FROM products WHERE attributes ?& ARRAY['ram_gb', 'gpu'];
 | LAP-002 | Lenovo Legion 5 |
 | LAP-003 | Acer Nitro V 15 |
 
-Áp lên một phần tử mảng, `?` kiểm tra mảng có chứa chuỗi đó không: `attributes -> 'colors' ? 'Xanh'` (bài tập 3).
+Áp lên một phần tử mảng, `?` kiểm tra mảng có chứa chuỗi đó không: `attributes -> 'colors' ? 'Xanh'` ([bài tập 3](../exercises/sql-json-practice-exercises/statement.md)).
 
 ## Mảng thành dòng: `jsonb_array_elements_text`
 
@@ -439,7 +439,7 @@ ROLLBACK;
 
 ## Tạo JSON từ bảng
 
-Ứng dụng web (Ngày 23) thường cần trả về JSON. PostgreSQL tự dựng được: `jsonb_build_object('khoa', gia_tri, ...)` tạo một object, `jsonb_agg(...)` gom nhiều dòng thành một mảng (là một hàm tổng hợp như `SUM`):
+Ứng dụng web ([Ngày 23](23-sql-connect-apps.md)) thường cần trả về JSON. PostgreSQL tự dựng được: `jsonb_build_object('khoa', gia_tri, ...)` tạo một object, `jsonb_agg(...)` gom nhiều dòng thành một mảng (là một hàm tổng hợp như `SUM`):
 
 ```sql
 SELECT jsonb_build_object(
@@ -543,7 +543,7 @@ WHERE attributes @> '{"shop_id": 777}';
  Execution Time: 46.813 ms
 ```
 
-Index B-tree (Ngày 15) không giúp được `@>`, vì B-tree sắp xếp **cả giá trị JSON** chứ không biết bên trong có khóa nào. **GIN** (Generalized Inverted Index, chỉ mục đảo) thì tách mỗi JSON thành các khóa và giá trị bên trong, rồi ghi lại "khóa/giá trị này xuất hiện ở những dòng nào", giống mục lục cuối sách:
+Index B-tree ([Ngày 15](../../03-database-objects/lessons/15-index.md)) không giúp được `@>`, vì B-tree sắp xếp **cả giá trị JSON** chứ không biết bên trong có khóa nào. **GIN** (Generalized Inverted Index, chỉ mục đảo) thì tách mỗi JSON thành các khóa và giá trị bên trong, rồi ghi lại "khóa/giá trị này xuất hiện ở những dòng nào", giống mục lục cuối sách:
 
 ```sql
 CREATE INDEX idx_listings_attributes ON listings USING GIN (attributes);
@@ -616,7 +616,7 @@ flowchart TD
 | Thông số khác nhau theo loại hàng: `cpu`, `gpu`, `watt` | Giá bán, tồn kho: cần `CHECK (price >= 0)`, cần `SUM`, cần chính xác `NUMERIC` |
 | Dữ liệu chỉ để hiển thị, ít lọc | Khóa ngoại: `category_id` phải trỏ tới danh mục có thật (JSONB không có `REFERENCES`) |
 | Dữ liệu thô nhận từ API bên ngoài, lưu lại để tra cứu | Thứ hay lọc bằng khoảng hoặc sắp xếp: `order_date`, `price` |
-| Cài đặt (settings) của người dùng | Danh sách cần đếm, JOIN, constraint chống trùng: màu sắc tồn kho riêng theo từng màu nên là bảng `product_colors` (bài tập 8) |
+| Cài đặt (settings) của người dùng | Danh sách cần đếm, JOIN, constraint chống trùng: màu sắc tồn kho riêng theo từng màu nên là bảng `product_colors` ([bài tập 8](../exercises/sql-json-practice-exercises/statement.md)) |
 
 Đó cũng là lý do thiết kế của DSC Shop: `price`, `stock_quantity`, `category_id`, `is_active` là cột thường có constraint; chỉ thông số kỹ thuật nằm trong `attributes`. Chủ đề này sẽ được bàn kỹ hơn ở [Ngày 26](26-sql-nosql.md) (SQL và NoSQL) và [Ngày 27](27-database-design-best-practices.md) (thiết kế database).
 
@@ -641,7 +641,7 @@ Kết quả: 0 dòng, dù có 3 laptop 16 GB. Đúng: `(attributes ->> 'ram_gb')
 SELECT sku, name FROM products WHERE NOT attributes ? 'brand';
 ```
 
-Kết quả: 0 dòng. Ba sản phẩm có `attributes` NULL cho `NULL ? 'brand'` là NULL, `NOT NULL` vẫn là NULL, nên bị loại (logic ba trị ở Ngày 3). Muốn tính cả chúng: `WHERE attributes IS NULL OR NOT attributes ? 'brand'`.
+Kết quả: 0 dòng. Ba sản phẩm có `attributes` NULL cho `NULL ? 'brand'` là NULL, `NOT NULL` vẫn là NULL, nên bị loại (logic ba trị ở [Ngày 3](../../01-foundations/lessons/03-select-where.md)). Muốn tính cả chúng: `WHERE attributes IS NULL OR NOT attributes ? 'brand'`.
 
 **4. Gộp `||` vào cột NULL.** `NULL || '{"warranty_months": 12}'` ra NULL, nên câu dưới không thêm được gì cho sản phẩm chưa có `attributes`:
 
@@ -689,7 +689,7 @@ Lệnh báo `UPDATE 1` nhưng JSON không đổi. Phải tạo object cha trư�
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Làm việc với JSON và JSONB** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Làm việc với JSON và JSONB**](../exercises/sql-json-practice-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

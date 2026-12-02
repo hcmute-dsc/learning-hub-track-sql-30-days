@@ -128,7 +128,7 @@ db.customers.aggregate([
 `$project` phải giữ lại `customer_id` thì `$sort` mới sắp được theo nó (giống `ORDER BY so_don DESC, c.customer_id` ở bản SQL).
 
 - Hàng chục nghìn đơn: thiết kế (A) gặp vấn đề. Mảng tăng không giới hạn, document phình to (giới hạn 16 MB), mỗi lần thêm đơn phải ghi lại document lớn.
-- Khách đổi tên: nếu (B) chỉ lưu `customer_id` thì chỉ sửa một chỗ. Vấn đề xảy ra khi đơn hàng chép sẵn tên khách vào trong (như document đơn 12 ở mục 4): phải sửa mọi đơn. Bảng chuẩn hóa của PostgreSQL không gặp cả hai vấn đề.
+- Khách đổi tên: nếu (B) chỉ lưu `customer_id` thì chỉ sửa một chỗ. Vấn đề xảy ra khi đơn hàng chép sẵn tên khách vào trong (như document đơn 12 ở [mục 4](../../lessons/26-sql-nosql.md#4-cùng-một-đơn-hàng-hai-cách-mô-hình-hóa)): phải sửa mọi đơn. Bảng chuẩn hóa của PostgreSQL không gặp cả hai vấn đề.
 </details>
 
 ### Thử thách
@@ -163,7 +163,7 @@ Kết quả:
 | 16 | Chuột Logitech G102 | 18 | Bàn phím cơ Keychron K2 | 2 |
 | 22 | Sạc Anker 65W | 23 | Cáp USB-C to USB-C 1m | 2 |
 
-Gợi ý "mua cùng" một bước chỉ là một SELF JOIN, PostgreSQL làm tốt kể cả với hàng triệu dòng hàng (có thể tính sẵn định kỳ vào một materialized view, Ngày 19). Thêm một hệ database nghĩa là thêm việc vận hành, đồng bộ dữ liệu, sao lưu. Graph database chỉ đáng cân nhắc khi bài toán chính là duyệt quan hệ nhiều bước, sâu và thay đổi liên tục (ví dụ mạng xã hội, phát hiện vòng gian lận).
+Gợi ý "mua cùng" một bước chỉ là một SELF JOIN, PostgreSQL làm tốt kể cả với hàng triệu dòng hàng (có thể tính sẵn định kỳ vào một materialized view, [Ngày 19](../../../03-database-objects/lessons/19-views.md)). Thêm một hệ database nghĩa là thêm việc vận hành, đồng bộ dữ liệu, sao lưu. Graph database chỉ đáng cân nhắc khi bài toán chính là duyệt quan hệ nhiều bước, sâu và thay đổi liên tục (ví dụ mạng xã hội, phát hiện vòng gian lận).
 </details>
 
 **Bài 6.** Thiết kế lưu trữ cho ba tính năng mới của DSC Shop: (a) giỏ hàng của khách chưa đăng nhập, mất sau 7 ngày; (b) lịch sử sản phẩm khách đã xem (rất nhiều lượt ghi, chỉ dùng để gợi ý); (c) đánh giá sản phẩm có ảnh, số sao, và trả lời của cửa hàng. Chọn công nghệ cho mỗi cái và giải thích.
@@ -174,7 +174,7 @@ Gợi ý "mua cùng" một bước chỉ là một SELF JOIN, PostgreSQL làm t�
 Một phương án hợp lý:
 
 - (a) Redis: khóa là mã phiên, giá trị là danh sách sản phẩm, đặt thời gian hết hạn 7 ngày. Mất dữ liệu cũng không nghiêm trọng. Khi khách đặt hàng, đơn được ghi vào PostgreSQL trong một transaction.
-- (b) Ghi vào bảng PostgreSQL partition theo tháng (Ngày 25) là đủ ở quy mô vừa, xóa dữ liệu cũ bằng `DETACH`. Khi lên tới hàng tỷ lượt xem, chuyển sang wide-column (Cassandra) hoặc kho cột.
+- (b) Ghi vào bảng PostgreSQL partition theo tháng ([Ngày 25](../../lessons/25-big-data.md)) là đủ ở quy mô vừa, xóa dữ liệu cũ bằng `DETACH`. Khi lên tới hàng tỷ lượt xem, chuyển sang wide-column (Cassandra) hoặc kho cột.
 - (c) PostgreSQL: bảng `reviews` có khóa ngoại tới `products` và `customers`, `CHECK (rating BETWEEN 1 AND 5)`, bảng con cho ảnh hoặc cột `JSONB` cho danh sách URL ảnh. Đánh giá gắn chặt với sản phẩm, khách, và đơn đã mua, nên cần constraint quan hệ (khóa ngoại, `CHECK`).
 
 Tự chấm: phương án khác vẫn được nếu lập luận nêu đủ các ý sau. (a) dữ liệu tạm, cần tự hết hạn, mất cũng không sao; (b) khối lượng ghi lớn, dữ liệu cũ phải xóa được rẻ, quy mô nào thì cần hệ khác; (c) cần khóa ngoại và `CHECK`, nên giữ trong PostgreSQL.

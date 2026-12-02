@@ -42,7 +42,7 @@ Hàm tổng hợp nhận một tập dòng và trả về một giá trị. Bạ
 | `AVG(cot)` | Trung bình cộng | Có |
 | `MIN(cot)`, `MAX(cot)` | Nhỏ nhất, lớn nhất (số, ngày, chuỗi) | Có |
 
-Câu truy vấn có hàm tổng hợp (và chưa có `GROUP BY`) chạy theo thứ tự: `FROM` lấy bảng, `WHERE` lọc dòng, rồi hàm tổng hợp gom các dòng còn lại thành một dòng kết quả. Ngày 9 sẽ chia dòng thành nhiều nhóm và tính mỗi nhóm một kết quả.
+Câu truy vấn có hàm tổng hợp (và chưa có `GROUP BY`) chạy theo thứ tự: `FROM` lấy bảng, `WHERE` lọc dòng, rồi hàm tổng hợp gom các dòng còn lại thành một dòng kết quả. [Ngày 9](09-group-by-having.md) sẽ chia dòng thành nhiều nhóm và tính mỗi nhóm một kết quả.
 
 ## 2. COUNT: đếm
 
@@ -115,7 +115,7 @@ FROM customers;
 | --- | --- |
 | 16 | 9 |
 
-9 "thành phố" là con số sai: `TP. Hồ Chí Minh`, `Hồ Chí Minh`, `TP.HCM` là một nơi, `Đà Nẵng` và `đà nẵng` cũng vậy. Con số này chỉ đúng sau khi làm sạch cột `city` như Ngày 5 và Ngày 6.
+9 "thành phố" là con số sai: `TP. Hồ Chí Minh`, `Hồ Chí Minh`, `TP.HCM` là một nơi, `Đà Nẵng` và `đà nẵng` cũng vậy. Con số này chỉ đúng sau khi làm sạch cột `city` như [Ngày 5](../../01-foundations/lessons/05-operators-expressions.md) và [Ngày 6](../../01-foundations/lessons/06-insert-update-delete.md).
 
 Thêm một điểm tinh tế: `SELECT DISTINCT city FROM customers` trả về 10 dòng, vì `DISTINCT` coi NULL là một giá trị và in ra một dòng trống. `COUNT(DISTINCT city)` thì bỏ qua NULL nên chỉ ra 9.
 
@@ -166,7 +166,7 @@ FROM products;
 | --- | --- | --- | --- |
 | 150000 | 32990000 | 10832875.000000000000 | 10832875 |
 
-`AVG` trên cột `NUMERIC` trả về `NUMERIC` có rất nhiều chữ số thập phân, nên thường bọc trong `ROUND` (Ngày 5). Với cột số nguyên cũng vậy: `AVG(stock_quantity)` cho `20.6666666666666667`, không bị cắt thành số nguyên như phép chia `INT / INT`.
+`AVG` trên cột `NUMERIC` trả về `NUMERIC` có rất nhiều chữ số thập phân, nên thường bọc trong `ROUND` ([Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)). Với cột số nguyên cũng vậy: `AVG(stock_quantity)` cho `20.6666666666666667`, không bị cắt thành số nguyên như phép chia `INT / INT`.
 
 ## 4. MIN và MAX
 
@@ -196,7 +196,7 @@ FROM customers;
 
 Ba khách không có `birth_date` bị bỏ qua, không làm hỏng kết quả.
 
-`MIN`/`MAX` chỉ trả về giá trị, không cho biết dòng nào đạt giá trị đó. Muốn biết "thanh toán lớn nhất là của đơn nào", dùng `ORDER BY ... LIMIT` (Ngày 4):
+`MIN`/`MAX` chỉ trả về giá trị, không cho biết dòng nào đạt giá trị đó. Muốn biết "thanh toán lớn nhất là của đơn nào", dùng `ORDER BY ... LIMIT` ([Ngày 4](../../01-foundations/lessons/04-order-by-limit.md)):
 
 ```sql
 SELECT order_id, amount, paid_at
@@ -248,7 +248,7 @@ WHERE category_id = 4;
 
 Điểm mấu chốt: `AVG(cost_price)` bằng `SUM(cost_price) / COUNT(cost_price)`, không phải `SUM(cost_price) / COUNT(*)`. Giá nhập trung bình là 19 triệu tính trên 2 máy đã biết giá. Thường đây là điều bạn muốn: giá nhập của HP chưa biết, không có nghĩa là 0 đồng.
 
-Nếu nghiệp vụ thật sự muốn coi NULL là 0, nói rõ bằng `COALESCE` (Ngày 5):
+Nếu nghiệp vụ thật sự muốn coi NULL là 0, nói rõ bằng `COALESCE` ([Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)):
 
 ```sql
 SELECT ROUND(AVG(cost_price))              AS tb_bo_qua_null,
@@ -443,7 +443,7 @@ SELECT SUM(amount) AS tong_thuc_thu FROM payments;
 | --- |
 | 536291000 |
 
-Khớp. Gõ tay danh sách id chỉ ổn khi học; khi dữ liệu thay đổi, danh sách sẽ sai. Ngày 10 và 11 sẽ viết lại thành một câu tự động.
+Khớp. Gõ tay danh sách id chỉ ổn khi học; khi dữ liệu thay đổi, danh sách sẽ sai. [Ngày 10](10-join.md) và [11](11-subquery.md) sẽ viết lại thành một câu tự động.
 
 ## Lỗi thường gặp
 
@@ -458,7 +458,7 @@ SELECT order_id, MAX(amount) FROM payments;
 ERROR:  column "payments.order_id" must appear in the GROUP BY clause or be used in an aggregate function
 ```
 
-`MAX(amount)` gom 37 dòng thành 1, còn `order_id` có 36 giá trị khác nhau: PostgreSQL không biết in giá trị nào. Cách đúng ở thời điểm này là `ORDER BY amount DESC LIMIT 1` (mục 4). `GROUP BY` ở [Ngày 9](09-group-by-having.md) sẽ giải thích thông báo lỗi này.
+`MAX(amount)` gom 37 dòng thành 1, còn `order_id` có 36 giá trị khác nhau: PostgreSQL không biết in giá trị nào. Cách đúng ở thời điểm này là `ORDER BY amount DESC LIMIT 1` ([mục 4](#4-min-và-max)). `GROUP BY` ở [Ngày 9](09-group-by-having.md) sẽ giải thích thông báo lỗi này.
 
 > **Ghi chú dialect:** MySQL khi tắt chế độ `ONLY_FULL_GROUP_BY` (mặc định bật từ MySQL 5.7) chấp nhận câu trên và trả về một `order_id` tùy ý, không nhất thiết là đơn có `MAX(amount)`. PostgreSQL và SQL Server luôn báo lỗi.
 
@@ -494,7 +494,7 @@ SELECT SUM(quantity * unit_price) AS dung FROM order_items WHERE order_id = 13;
 
 Cách sai tính `(2 + 3) * (890000 + 150000)`, ghép số lượng của món này với giá của món khác. Luôn tính tiền từng dòng bên trong `SUM`.
 
-**4. Nhầm "trung bình mỗi dòng" với "trung bình mỗi đơn".** `AVG(quantity * unit_price * (1 - discount))` trên `order_items` là trung bình một dòng hàng, không phải giá trị trung bình một đơn (một đơn có nhiều dòng). Bài tập 9 của bài này làm rõ điểm này.
+**4. Nhầm "trung bình mỗi dòng" với "trung bình mỗi đơn".** `AVG(quantity * unit_price * (1 - discount))` trên `order_items` là trung bình một dòng hàng, không phải giá trị trung bình một đơn (một đơn có nhiều dòng). [Bài tập 9](../exercises/aggregate-functions-exercises/statement.md) của bài này làm rõ điểm này.
 
 **5. Quên rằng SUM của tập rỗng là NULL.** Dùng `COALESCE(SUM(...), 0)` khi kết quả sẽ được hiển thị hoặc đem đi tính tiếp.
 
@@ -502,7 +502,7 @@ Cách sai tính `(2 + 3) * (890000 + 150000)`, ghép số lượng của món n�
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)**](../exercises/aggregate-functions-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

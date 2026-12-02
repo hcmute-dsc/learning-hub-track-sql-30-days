@@ -71,7 +71,7 @@ PostgreSQL có hai họ số thập phân:
 - `NUMERIC(p, s)` (tên khác `DECIMAL`): **chính xác tuyệt đối**. `p` là tổng số chữ số, `s` là số chữ số sau dấu phẩy.
 - `REAL` (4 byte) và `DOUBLE PRECISION` (8 byte, tên khác `FLOAT8`, `FLOAT`): số thực dấu phẩy động theo chuẩn IEEE 754, tính nhanh nhưng **xấp xỉ**.
 
-Thử cộng 0,1 với 0,2 bằng hai kiểu (cú pháp `giá_trị::kiểu` là ép kiểu, sẽ học kỹ ở Ngày 5):
+Thử cộng 0,1 với 0,2 bằng hai kiểu (cú pháp `giá_trị::kiểu` là ép kiểu, sẽ học kỹ ở [Ngày 5](05-operators-expressions.md)):
 
 ```sql
 SELECT 0.1::FLOAT8 + 0.2::FLOAT8   AS tong_float,
@@ -133,7 +133,7 @@ Trong PostgreSQL, `VARCHAR(n)` và `TEXT` được lưu như nhau và nhanh như
 | `TIME` | Chỉ giờ trong ngày | `14:30:00` |
 | `TIMESTAMP` | Ngày + giờ, **không** có múi giờ (tên đầy đủ `timestamp without time zone`) | `2026-10-17 09:00:00` |
 | `TIMESTAMPTZ` | Một **thời điểm** tuyệt đối (tên đầy đủ `timestamp with time zone`) | `2026-10-17 09:00:00+07` |
-| `INTERVAL` | Khoảng thời gian | `3 days`, `2 hours` (Ngày 5) |
+| `INTERVAL` | Khoảng thời gian | `3 days`, `2 hours` ([Ngày 5](05-operators-expressions.md)) |
 
 Khác biệt giữa `TIMESTAMP` và `TIMESTAMPTZ` dễ hiểu nhầm nhất. `TIMESTAMP` chỉ là "con số trên mặt đồng hồ", không biết đó là giờ ở đâu. `TIMESTAMPTZ` là một thời điểm thật: PostgreSQL đổi giá trị nhập vào sang UTC để lưu, và khi hiển thị thì đổi theo múi giờ của phiên (`TimeZone`). Thử ghi cùng một chuỗi vào hai cột:
 
@@ -147,7 +147,7 @@ SHOW TIME ZONE;
 SELECT * FROM thoi_gian;
 ```
 
-`INSERT INTO ... VALUES` thêm một dòng vào bảng; Ngày 6 sẽ học đầy đủ, hôm nay chỉ dùng dạng đơn giản nhất. Kết quả:
+`INSERT INTO ... VALUES` thêm một dòng vào bảng; [Ngày 6](06-insert-update-delete.md) sẽ học đầy đủ, hôm nay chỉ dùng dạng đơn giản nhất. Kết quả:
 
 | TimeZone |
 | --- |
@@ -177,7 +177,7 @@ RESET TIME ZONE;
 
 `BOOLEAN` nhận `TRUE`, `FALSE` hoặc NULL; `psql` hiển thị là `t` và `f`. Ví dụ `products.is_active` cho biết sản phẩm còn kinh doanh hay không.
 
-`JSONB` lưu dữ liệu JSON (đã phân tích sẵn, truy vấn nhanh). `products.attributes` dùng JSONB vì mỗi loại sản phẩm có thông số khác nhau: laptop có `cpu`, `ram_gb`; điện thoại có `colors`. Ngày 22 sẽ học cách truy vấn và khi nào nên dùng JSONB thay vì tách cột.
+`JSONB` lưu dữ liệu JSON (đã phân tích sẵn, truy vấn nhanh). `products.attributes` dùng JSONB vì mỗi loại sản phẩm có thông số khác nhau: laptop có `cpu`, `ram_gb`; điện thoại có `colors`. [Ngày 22](../../04-sql-in-practice/lessons/22-sql-json-practice.md) sẽ học cách truy vấn và khi nào nên dùng JSONB thay vì tách cột.
 
 > **Ghi chú dialect:** MySQL viết `BOOLEAN` nhưng thực chất lưu là `TINYINT(1)` (`TRUE` = 1, `FALSE` = 0). SQL Server dùng `BIT` (1 hoặc 0).
 
@@ -379,7 +379,7 @@ Câu hỏi khó hơn: **xóa dòng cha thì dòng con ra sao?** Đó là việc 
 | `CASCADE` | Xóa luôn các dòng con | Dòng con không có nghĩa nếu thiếu cha: dòng hàng của đơn, món trong giỏ |
 | `SET NULL` | Đặt cột khóa ngoại của dòng con thành NULL | Quan hệ không bắt buộc: voucher bị gỡ thì giỏ vẫn còn, chỉ là không còn voucher |
 
-Lệnh `DELETE FROM bảng WHERE điều_kiện` xóa các dòng thỏa điều kiện (Ngày 3 học `WHERE`, Ngày 6 học `DELETE`). Xóa giỏ 2, món hàng của giỏ 2 bị xóa theo nhờ `CASCADE`:
+Lệnh `DELETE FROM bảng WHERE điều_kiện` xóa các dòng thỏa điều kiện ([Ngày 3](03-select-where.md) học `WHERE`, [Ngày 6](06-insert-update-delete.md) học `DELETE`). Xóa giỏ 2, món hàng của giỏ 2 bị xóa theo nhờ `CASCADE`:
 
 ```sql
 DELETE FROM carts WHERE cart_id = 2;
@@ -475,7 +475,7 @@ Referenced by:
 Đọc từng phần:
 
 - **Các cột**: kiểu, `not null`, giá trị mặc định. `employee_id` cho phép NULL vì đơn online không có nhân viên bán.
-- **Indexes**: khóa chính tự tạo một index tên `orders_pkey`. `orders_customer_id_idx` là index được tạo thêm cho khóa ngoại, vì PostgreSQL **không** tự tạo index cho khóa ngoại (Ngày 15 giải thích vì sao cần).
+- **Indexes**: khóa chính tự tạo một index tên `orders_pkey`. `orders_customer_id_idx` là index được tạo thêm cho khóa ngoại, vì PostgreSQL **không** tự tạo index cho khóa ngoại ([Ngày 15](../../03-database-objects/lessons/15-index.md) giải thích vì sao cần).
 - **Check constraints**: PostgreSQL viết lại `status IN (...)` thành dạng `= ANY (ARRAY[...])`, ý nghĩa như nhau.
 - **Foreign-key constraints**: các khóa ngoại của bảng này trỏ đi đâu.
 - **Referenced by**: bảng nào trỏ tới bảng này, kèm hành vi `ON DELETE`.
@@ -483,7 +483,7 @@ Referenced by:
 
 Vài quyết định thiết kế đáng chú ý của DSC Shop:
 
-- Không có cột tổng tiền trong `orders`. Tổng tiền luôn tính từ `order_items` (Ngày 8), nên không bao giờ bị lệch với các dòng hàng.
+- Không có cột tổng tiền trong `orders`. Tổng tiền luôn tính từ `order_items` ([Ngày 8](../../02-aggregation-and-joins/lessons/08-aggregate-functions.md)), nên không bao giờ bị lệch với các dòng hàng.
 - `order_items.unit_price` lưu giá **lúc mua**, tách khỏi `products.price` hiện tại, vì giá bán thay đổi theo thời gian.
 - `order_items` dùng `ON DELETE CASCADE` vì dòng hàng không có nghĩa nếu không có đơn. `payments` thì không: tiền đã thu là dữ liệu kế toán, không được tự biến mất khi ai đó xóa đơn.
 
@@ -554,7 +554,7 @@ ALTER TABLE vouchers ALTER COLUMN expires_at SET NOT NULL;
 ERROR:  column "expires_at" of relation "vouchers" contains null values
 ```
 
-Muốn làm được, trước hết phải điền giá trị cho các dòng đang NULL (bằng `UPDATE`, Ngày 6), rồi mới thêm `NOT NULL`. Cùng lý do, thêm một cột `NOT NULL` không có `DEFAULT` vào bảng đã có dữ liệu cũng thất bại, vì các dòng cũ sẽ nhận NULL:
+Muốn làm được, trước hết phải điền giá trị cho các dòng đang NULL (bằng `UPDATE`, [Ngày 6](06-insert-update-delete.md)), rồi mới thêm `NOT NULL`. Cùng lý do, thêm một cột `NOT NULL` không có `DEFAULT` vào bảng đã có dữ liệu cũng thất bại, vì các dòng cũ sẽ nhận NULL:
 
 ```sql
 ALTER TABLE vouchers ADD COLUMN channel VARCHAR(10) NOT NULL;
@@ -641,13 +641,13 @@ Từ giờ bạn buộc phải viết `"KhachHang"` (có nháy kép, đúng ch�
 
 **Thêm cột NOT NULL không có DEFAULT vào bảng đã có dữ liệu.** Các dòng cũ nhận NULL nên vi phạm ngay ràng buộc (ví dụ ở mục `ALTER TABLE`). Kèm `DEFAULT`, hoặc thêm cột cho phép NULL, điền dữ liệu rồi mới `SET NOT NULL`.
 
-**Nghĩ rằng CHECK chặn được NULL.** `CHECK` chỉ từ chối dòng làm điều kiện **sai**; nếu điều kiện cho kết quả NULL (không xác định) thì dòng vẫn được nhận. Cột bắt buộc thì phải có `NOT NULL` riêng. Bài tập 7 có ví dụ cụ thể.
+**Nghĩ rằng CHECK chặn được NULL.** `CHECK` chỉ từ chối dòng làm điều kiện **sai**; nếu điều kiện cho kết quả NULL (không xác định) thì dòng vẫn được nhận. Cột bắt buộc thì phải có `NOT NULL` riêng. [Bài tập 7](../exercises/table-structure-and-data-types-exercises/statement.md) có ví dụ cụ thể.
 
 **Dùng CASCADE ở mọi khóa ngoại cho tiện.** `ON DELETE CASCADE` trên khóa ngoại `orders.customer_id` sẽ khiến lệnh xóa một khách hàng âm thầm xóa luôn toàn bộ đơn hàng của họ. Chỉ dùng `CASCADE` khi dòng con thực sự là "một phần" của dòng cha.
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Bảng, kiểu dữ liệu và ràng buộc** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Bảng, kiểu dữ liệu và ràng buộc**](../exercises/table-structure-and-data-types-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 
@@ -664,4 +664,4 @@ Phần bài tập của bài này nằm ở bài tập **Bài tập: Bảng, ki�
 - [PostgreSQL: Data Types](https://www.postgresql.org/docs/16/datatype.html) và [Constraints](https://www.postgresql.org/docs/16/ddl-constraints.html).
 - [Giới thiệu UUID (Universally Unique Identifier) - Định danh duy nhất toàn cầu](https://tiennhm.io.vn/blog/gioi-thieu-uuid-universally-unique-identifier) — UUID là chuẩn định danh 128-bit tạo được ID duy nhất toàn cầu mà không cần cơ quan trung tâm, một lựa chọn khác cho khóa chính bên cạnh `IDENTITY`.
 - [Vì sao NOT IN của bạn trả về 0 dòng? Logic ba trị của SQL và cái bẫy NULL](https://tiennhm.io.vn/blog/sql-null-not-in-three-valued-logic) — Một câu NOT IN trả về đúng 0 dòng trong khi bảng có dữ liệu; cùng một logic ba trị khiến `CHECK` cho NULL đi qua.
-- [Có index rồi mà truy vấn vẫn quét toàn bảng? Sargability và một hàm bọc quanh cột](https://tiennhm.io.vn/blog/sql-index-khong-duoc-dung-sargable) — Đọc trước cho Ngày 15 và 28: cột đã có index, câu WHERE lọc đúng cột đó, nhưng execution plan vẫn là Seq Scan.
+- [Có index rồi mà truy vấn vẫn quét toàn bảng? Sargability và một hàm bọc quanh cột](https://tiennhm.io.vn/blog/sql-index-khong-duoc-dung-sargable) — Đọc trước cho [Ngày 15](../../03-database-objects/lessons/15-index.md) và [28](../../04-sql-in-practice/lessons/28-sql-query-optimization.md): cột đã có index, câu WHERE lọc đúng cột đó, nhưng execution plan vẫn là Seq Scan.

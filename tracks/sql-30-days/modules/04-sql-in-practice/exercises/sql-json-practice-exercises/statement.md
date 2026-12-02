@@ -181,7 +181,7 @@ Kết quả:
 <details>
 <summary>Đáp án</summary>
 
-Nếu JOIN cả `order_items` và `payments` rồi `jsonb_agg`, mỗi dòng hàng bị nhân với mỗi lần thanh toán (2 x 2 = 4 dòng), cả hai mảng đều bị lặp: đúng bẫy nhân dòng khi JOIN ở Ngày 10. Dựng từng mảng bằng một subquery riêng:
+Nếu JOIN cả `order_items` và `payments` rồi `jsonb_agg`, mỗi dòng hàng bị nhân với mỗi lần thanh toán (2 x 2 = 4 dòng), cả hai mảng đều bị lặp: đúng bẫy nhân dòng khi JOIN ở [Ngày 10](../../../02-aggregation-and-joins/lessons/10-join.md). Dựng từng mảng bằng một subquery riêng:
 
 ```sql
 SELECT jsonb_pretty(

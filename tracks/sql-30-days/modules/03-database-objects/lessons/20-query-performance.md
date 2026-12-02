@@ -36,9 +36,9 @@ license: "MIT"
 
 Câu SQL chỉ nói bạn **muốn gì** ("tổng doanh thu theo thành phố"), không nói **làm thế nào**. Bộ lập kế hoạch (planner) của PostgreSQL liệt kê nhiều cách chạy có thể (đọc cả bảng hay dùng index, nối bảng bằng thuật toán nào, theo thứ tự nào), ước lượng chi phí từng cách dựa trên **thống kê** về dữ liệu, rồi chọn cách rẻ nhất. Cách được chọn gọi là **plan**.
 
-Ngày 15 ta đã dùng `EXPLAIN ANALYZE` để xem truy vấn có dùng index không. Hôm nay ta học đọc từng con số trong đó, để tự trả lời câu hỏi "chậm ở đâu, vì sao".
+[Ngày 15](15-index.md) ta đã dùng `EXPLAIN ANALYZE` để xem truy vấn có dùng index không. Hôm nay ta học đọc từng con số trong đó, để tự trả lời câu hỏi "chậm ở đâu, vì sao".
 
-Quy ước giống Ngày 15:
+Quy ước giống [Ngày 15](15-index.md):
 
 - Ví dụ chạy trên schema `perf` (100.000 khách, 1.000.000 đơn, xem [setup/README.md](../../../setup/README.md)), bắt đầu từ trạng thái chỉ có index của khóa chính. Ví dụ nào tạo index thì tự xóa ở cuối.
 - Tắt chạy song song để plan gọn (mục [Chạy song song](#chạy-song-song-gather) giải thích nó):
@@ -409,7 +409,7 @@ LIMIT 10;
  Execution Time: 103.175 ms
 ```
 
-Với `LIMIT 10`, PostgreSQL chỉ giữ 10 giá trị lớn nhất trong lúc đọc (`top-N heapsort`, 25 kB bộ nhớ), không cần sắp cả triệu dòng. Vẫn phải đọc hết bảng; muốn khỏi đọc hết thì cần index trên `total_amount` (bài tập 3 làm điều tương tự với `order_date`).
+Với `LIMIT 10`, PostgreSQL chỉ giữ 10 giá trị lớn nhất trong lúc đọc (`top-N heapsort`, 25 kB bộ nhớ), không cần sắp cả triệu dòng. Vẫn phải đọc hết bảng; muốn khỏi đọc hết thì cần index trên `total_amount` ([bài tập 3](../exercises/query-performance-exercises/statement.md) làm điều tương tự với `order_date`).
 
 Tăng `work_mem` thì Sort chạy trong bộ nhớ:
 
@@ -485,7 +485,7 @@ WHERE schemaname = 'perf' AND tablename = 'orders' AND attname = 'status';
 | --- | --- | --- | --- |
 | status | 5 | {delivered,cancelled,shipped,paid,pending} | {0.84826666,0.0819,0.040466666,0.019733334,0.009633333} |
 
-Nhờ đó planner biết `status = 'delivered'` khớp khoảng 84,8% bảng (đó là lý do ở Ngày 15 nó không dùng index cho giá trị này). Các tần suất là ước lượng từ mẫu, nên hơi khác số đếm thật (849.692 dòng, tức 84,97%).
+Nhờ đó planner biết `status = 'delivered'` khớp khoảng 84,8% bảng (đó là lý do ở [Ngày 15](15-index.md) nó không dùng index cho giá trị này). Các tần suất là ước lượng từ mẫu, nên hơi khác số đếm thật (849.692 dòng, tức 84,97%).
 
 ### Khi thống kê sai
 
@@ -586,7 +586,7 @@ flowchart TD
     D -->|"Không"| F["Seq Scan là hợp lý: giảm lượng dữ liệu cần xử lý"]
 ```
 
-Thấy Seq Scan **không** có nghĩa là phải thêm index. Câu hỏi đúng là: nút nào chiếm thời gian, nó đọc bao nhiêu dòng để giữ lại bao nhiêu, và ước lượng có đúng không. Ngày 28 sẽ dùng plan để tối ưu từng kiểu truy vấn cụ thể.
+Thấy Seq Scan **không** có nghĩa là phải thêm index. Câu hỏi đúng là: nút nào chiếm thời gian, nó đọc bao nhiêu dòng để giữ lại bao nhiêu, và ước lượng có đúng không. [Ngày 28](../../04-sql-in-practice/lessons/28-sql-query-optimization.md) sẽ dùng plan để tối ưu từng kiểu truy vấn cụ thể.
 
 > **Ghi chú dialect:** `EXPLAIN ANALYZE` với định dạng như trên là của PostgreSQL. MySQL có `EXPLAIN` (dạng bảng) và `EXPLAIN ANALYZE` từ bản 8.0.18 (dạng cây, các con số khác). SQL Server không có `EXPLAIN`: dùng "Display Estimated/Actual Execution Plan" trong SSMS, hoặc `SET STATISTICS IO ON; SET STATISTICS TIME ON;` để xem số trang đọc và thời gian. SQLite có `EXPLAIN QUERY PLAN`.
 
@@ -615,7 +615,7 @@ ROLLBACK;
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Đọc kế hoạch thực thi với EXPLAIN** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Đọc kế hoạch thực thi với EXPLAIN**](../exercises/query-performance-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

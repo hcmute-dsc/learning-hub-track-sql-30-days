@@ -36,14 +36,14 @@ terms: [INSERT, UPDATE, DELETE, transaction, COMMIT, ROLLBACK]
 
 Các ví dụ dưới đây thêm, sửa, xóa thật trên các bảng của DSC Shop. Có hai cách để không làm hỏng dữ liệu cho các bài sau:
 
-1. Bọc lệnh trong `BEGIN; ... ROLLBACK;` (giải thích ở mục 4). Mọi thay đổi bị hủy khi gặp `ROLLBACK`. Các ví dụ sửa dữ liệu trong bài đều đã được bọc sẵn như vậy, nên chạy xong dữ liệu shop vẫn như cũ.
-2. Khi đã lỡ sửa, đưa schema `shop` về dữ liệu gốc bằng cách chạy lại hai file init (xem [setup/README.md](../../../setup/README.md), mục "Làm lại từ đầu"):
+1. Bọc lệnh trong `BEGIN; ... ROLLBACK;` (giải thích ở [mục 4](#4-quy-trình-sửaxóa-an-toàn)). Mọi thay đổi bị hủy khi gặp `ROLLBACK`. Các ví dụ sửa dữ liệu trong bài đều đã được bọc sẵn như vậy, nên chạy xong dữ liệu shop vẫn như cũ.
+2. Khi đã lỡ sửa, đưa schema `shop` về dữ liệu gốc bằng cách chạy lại hai file init (xem [setup/README.md](../../../setup/README.md#làm-lại-từ-đầu), mục "Làm lại từ đầu"):
 
 ```sh
 docker compose exec -T db psql -U postgres -d sql_challenge -f /docker-entrypoint-initdb.d/01_schema.sql -f /docker-entrypoint-initdb.d/02_seed.sql
 ```
 
-Mọi kết quả trong bài là kết quả thật khi chạy từng ví dụ trên dữ liệu gốc (vừa chạy lại init). `ROLLBACK` hủy dòng đã thêm nhưng không trả lại số IDENTITY đã cấp (mục 1 giải thích), nên nếu bạn chạy liên tiếp nhiều ví dụ, id sinh ra có thể lớn hơn trong bài.
+Mọi kết quả trong bài là kết quả thật khi chạy từng ví dụ trên dữ liệu gốc (vừa chạy lại init). `ROLLBACK` hủy dòng đã thêm nhưng không trả lại số IDENTITY đã cấp ([mục 1](#1-insert-thêm-dòng-mới) giải thích), nên nếu bạn chạy liên tiếp nhiều ví dụ, id sinh ra có thể lớn hơn trong bài.
 
 ## 1. INSERT: thêm dòng mới
 
@@ -72,7 +72,7 @@ ROLLBACK;
 | --- | --- | --- | --- |
 | 19 | Lâm Thảo Vy | Cần Thơ | t |
 
-- `customer_id` là cột `GENERATED ALWAYS AS IDENTITY` (Ngày 2) nên PostgreSQL tự sinh số tiếp theo: 19.
+- `customer_id` là cột `GENERATED ALWAYS AS IDENTITY` ([Ngày 2](02-table-structure-and-data-types.md)) nên PostgreSQL tự sinh số tiếp theo: 19.
 - `created_at` có `DEFAULT now()` nên tự điền thời điểm hiện tại.
 - Cột không được nhắc tới và không có DEFAULT sẽ nhận `NULL`.
 
@@ -169,11 +169,11 @@ SELECT * FROM call_list;
 | 1 | 5 | Hoàng Thị Em | 0934567890 | Bổ sung thông tin còn thiếu |
 | 2 | 11 | Lý Thanh Mai | 0933444555 | Bổ sung thông tin còn thiếu |
 
-Số cột và kiểu của `SELECT` phải khớp với danh sách cột sau `INSERT INTO`. Khách 13 và 17 cũng thiếu thông tin nhưng không có số điện thoại nên bị loại. Chú ý ngoặc quanh nhóm `OR` (Ngày 3): thiếu ngoặc thì `AND` được ưu tiên trước và kết quả sẽ sai.
+Số cột và kiểu của `SELECT` phải khớp với danh sách cột sau `INSERT INTO`. Khách 13 và 17 cũng thiếu thông tin nhưng không có số điện thoại nên bị loại. Chú ý ngoặc quanh nhóm `OR` ([Ngày 3](03-select-where.md)): thiếu ngoặc thì `AND` được ưu tiên trước và kết quả sẽ sai.
 
 ### Khi INSERT vi phạm ràng buộc
 
-Các ràng buộc học ở Ngày 2 chính là "người gác cổng". Đọc thông báo lỗi là biết dòng dữ liệu sai ở đâu.
+Các ràng buộc học ở [Ngày 2](02-table-structure-and-data-types.md) chính là "người gác cổng". Đọc thông báo lỗi là biết dòng dữ liệu sai ở đâu.
 
 ```sql
 -- Email đã có người dùng (UNIQUE)
@@ -309,7 +309,7 @@ ROLLBACK;
 
 `ROUND(x, -3)` làm tròn tới hàng nghìn (số âm nghĩa là làm tròn về bên trái dấu phẩy): `7990000 * 1.05 = 8389500.00` thành `8390000`. Trong vế phải, `price` là giá trị cũ của chính dòng đó.
 
-Ví dụ làm sạch dữ liệu (nối tiếp Ngày 5): gộp các cách viết khác nhau của TP. Hồ Chí Minh về một dạng.
+Ví dụ làm sạch dữ liệu (nối tiếp [Ngày 5](05-operators-expressions.md)): gộp các cách viết khác nhau của TP. Hồ Chí Minh về một dạng.
 
 ```sql
 BEGIN;
@@ -384,7 +384,7 @@ ROLLBACK;
 
 ### Khóa ngoại chặn xóa (hoặc xóa lan)
 
-Ngày 2 bạn đã học các hành vi `ON DELETE`. Giờ là lúc thấy chúng hoạt động.
+[Ngày 2](02-table-structure-and-data-types.md) bạn đã học các hành vi `ON DELETE`. Giờ là lúc thấy chúng hoạt động.
 
 Khách 1 đã có đơn hàng. Khóa ngoại `orders.customer_id` không khai báo `ON DELETE`, nên mặc định là chặn:
 
@@ -570,7 +570,7 @@ psql báo `INSERT 0 0`: không thêm gì, cũng không lỗi. Bỏ `ON CONFLICT`
 
 ## 6. TRUNCATE: xóa sạch bảng
 
-`TRUNCATE ten_bang` xóa toàn bộ dòng, nhanh hơn `DELETE` không `WHERE` nhiều với bảng lớn vì không duyệt từng dòng. Thử trên bảng nháp `call_list` ở mục 1 (đang có 2 dòng, `call_id` 1 và 2):
+`TRUNCATE ten_bang` xóa toàn bộ dòng, nhanh hơn `DELETE` không `WHERE` nhiều với bảng lớn vì không duyệt từng dòng. Thử trên bảng nháp `call_list` ở [mục 1](#1-insert-thêm-dòng-mới) (đang có 2 dòng, `call_id` 1 và 2):
 
 ```sql
 TRUNCATE call_list;
@@ -664,7 +664,7 @@ WHERE full_name = 'Nguyễn Văn An';
 
 Hai người khác nhau. `UPDATE ... WHERE full_name = 'Nguyễn Văn An'` sẽ sửa cả hai. Đúng: xác định người cần sửa rồi dùng `WHERE customer_id = 15`.
 
-**3. So sánh với NULL bằng `=`.** Như Ngày 3, `= NULL` không bao giờ đúng, nên lệnh sau sửa 0 dòng mà không báo lỗi:
+**3. So sánh với NULL bằng `=`.** Như [Ngày 3](03-select-where.md), `= NULL` không bao giờ đúng, nên lệnh sau sửa 0 dòng mà không báo lỗi:
 
 ```sql
 -- SAI
@@ -692,7 +692,7 @@ Gõ `ROLLBACK;` để thoát, sửa lệnh lỗi rồi làm lại từ `BEGIN`. 
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)**](../exercises/insert-update-delete-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

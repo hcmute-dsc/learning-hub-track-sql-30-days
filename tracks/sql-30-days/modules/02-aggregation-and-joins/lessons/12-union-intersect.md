@@ -33,7 +33,7 @@ license: "MIT"
 
 ## 1. Ghép theo chiều dọc khác gì ghép theo chiều ngang
 
-Ở Ngày 10, `JOIN` đặt dòng của bảng này cạnh dòng của bảng kia: kết quả có **thêm cột**. Phép toán tập hợp làm việc khác: nó chạy hai câu `SELECT` độc lập rồi xếp kết quả của câu sau **bên dưới** kết quả câu trước: kết quả có **thêm dòng**.
+Ở [Ngày 10](10-join.md), `JOIN` đặt dòng của bảng này cạnh dòng của bảng kia: kết quả có **thêm cột**. Phép toán tập hợp làm việc khác: nó chạy hai câu `SELECT` độc lập rồi xếp kết quả của câu sau **bên dưới** kết quả câu trước: kết quả có **thêm dòng**.
 
 ```mermaid
 flowchart LR
@@ -114,11 +114,11 @@ ORDER BY city NULLS FIRST;
 | TP.HCM |
 | TP. Hồ Chí Minh |
 
-Có nhiều khách và nhiều đơn mang `NULL`, nhưng kết quả chỉ còn một dòng `NULL`. Đây là chỗ khác với phép so sánh `=` ở Ngày 3 (`NULL = NULL` không đúng): khi loại trùng, `UNION`, `INTERSECT`, `EXCEPT` và `DISTINCT` đều coi các `NULL` là "giống nhau". Kết quả cũng cho thấy `UNION` không "làm sạch" dữ liệu: `đà nẵng` và `Đà Nẵng` vẫn là hai dòng vì chuỗi khác nhau.
+Có nhiều khách và nhiều đơn mang `NULL`, nhưng kết quả chỉ còn một dòng `NULL`. Đây là chỗ khác với phép so sánh `=` ở [Ngày 3](../../01-foundations/lessons/03-select-where.md) (`NULL = NULL` không đúng): khi loại trùng, `UNION`, `INTERSECT`, `EXCEPT` và `DISTINCT` đều coi các `NULL` là "giống nhau". Kết quả cũng cho thấy `UNION` không "làm sạch" dữ liệu: `đà nẵng` và `Đà Nẵng` vẫn là hai dòng vì chuỗi khác nhau.
 
 ## 4. Bốn phép toán trên cùng một câu hỏi
 
-Để so sánh các phép toán, ta dùng một câu hỏi xuyên suốt: **sản phẩm nào bán qua kênh online, sản phẩm nào bán qua kênh offline?** CTE `ban_hang` (Ngày 11) trả mỗi dòng hàng một dòng, kèm kênh của đơn:
+Để so sánh các phép toán, ta dùng một câu hỏi xuyên suốt: **sản phẩm nào bán qua kênh online, sản phẩm nào bán qua kênh offline?** CTE `ban_hang` ([Ngày 11](11-subquery.md)) trả mỗi dòng hàng một dòng, kèm kênh của đơn:
 
 ```sql
 WITH ban_hang AS (
@@ -329,7 +329,7 @@ SELECT full_name FROM employees;
 ERROR:  UNION types integer and character varying cannot be matched
 ```
 
-Muốn ghép thì đổi kiểu rõ ràng bằng `::` (Ngày 5):
+Muốn ghép thì đổi kiểu rõ ràng bằng `::` ([Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)):
 
 ```sql
 SELECT customer_id::text AS ma FROM customers WHERE customer_id <= 2
@@ -413,7 +413,7 @@ Dùng `UNION ALL` vì một sự kiện đặt đơn và một sự kiện thanh
 
 ## 8. EXCEPT, NOT EXISTS hay LEFT JOIN?
 
-Câu hỏi "khách nào chưa từng đặt đơn" có ít nhất ba cách viết (hai cách sau đã học ở Ngày 10 và 11):
+Câu hỏi "khách nào chưa từng đặt đơn" có ít nhất ba cách viết (hai cách sau đã học ở [Ngày 10](10-join.md) và [11](11-subquery.md)):
 
 ```sql
 SELECT customer_id FROM customers
@@ -439,11 +439,11 @@ ORDER BY c.customer_id;
 | 16 | Tạ Quang Sơn | 2025-11-20 |
 | 17 | Châu Ngọc Trâm | 2026-01-15 |
 
-`EXCEPT` gọn khi bạn chỉ cần so sánh đúng các cột chung của hai bên. Nhưng nó chỉ trả về các cột đem ra so sánh: muốn có thêm tên, ngày đăng ký thì phải JOIN ngược lại `customers`. Nếu đưa luôn `full_name` vào cả hai vế, bạn lại phải JOIN `orders` với `customers` ở vế phải. `NOT EXISTS` linh hoạt hơn vì so sánh theo khóa nhưng vẫn lấy được mọi cột của `customers`. Khác với `NOT IN`, cả `EXCEPT` lẫn `NOT EXISTS` đều không bị bẫy `NULL` của Ngày 11.
+`EXCEPT` gọn khi bạn chỉ cần so sánh đúng các cột chung của hai bên. Nhưng nó chỉ trả về các cột đem ra so sánh: muốn có thêm tên, ngày đăng ký thì phải JOIN ngược lại `customers`. Nếu đưa luôn `full_name` vào cả hai vế, bạn lại phải JOIN `orders` với `customers` ở vế phải. `NOT EXISTS` linh hoạt hơn vì so sánh theo khóa nhưng vẫn lấy được mọi cột của `customers`. Khác với `NOT IN`, cả `EXCEPT` lẫn `NOT EXISTS` đều không bị bẫy `NULL` của [Ngày 11](11-subquery.md).
 
 ## Lỗi thường gặp
 
-**1. Dùng `UNION` làm mất dòng thật.** Như ở mục 3, gộp danh sách tên bằng `UNION` làm hai khách `Nguyễn Văn An` khác nhau nhập làm một.
+**1. Dùng `UNION` làm mất dòng thật.** Như ở [mục 3](#3-union-gộp-và-loại-trùng), gộp danh sách tên bằng `UNION` làm hai khách `Nguyễn Văn An` khác nhau nhập làm một.
 
 ```sql
 -- Sai: 25 dòng, mất một người
@@ -465,15 +465,15 @@ Câu đúng trả 26 dòng.
 
 **3. Đặt cột lệch thứ tự giữa hai vế.** PostgreSQL ghép theo vị trí. Hai cột cùng kiểu chuỗi bị đảo chỗ thì không có lỗi nào, chỉ có dữ liệu sai.
 
-**4. Nghĩ `ORDER BY`/`LIMIT` cuối câu chỉ áp dụng cho vế cuối.** Chúng áp dụng cho cả kết quả gộp. Muốn giới hạn từng vế thì dùng ngoặc như ở mục 6.
+**4. Nghĩ `ORDER BY`/`LIMIT` cuối câu chỉ áp dụng cho vế cuối.** Chúng áp dụng cho cả kết quả gộp. Muốn giới hạn từng vế thì dùng ngoặc như ở [mục 6](#6-quy-tắc-khi-kết-hợp-truy-vấn).
 
 **5. Đảo vế `EXCEPT`.** "Bán online nhưng chưa bán offline" và "bán offline nhưng chưa bán online" là hai câu hỏi khác nhau. Đọc to câu hỏi, vế đứng trước chữ "nhưng không" là vế trái.
 
-**6. Kỳ vọng `UNION` làm sạch dữ liệu.** `UNION` so khớp chính xác từng ký tự, nên `Đà Nẵng` và `đà nẵng` vẫn là hai dòng. Muốn gộp thì chuẩn hóa trước (Ngày 5, và `CASE` ở Ngày 13).
+**6. Kỳ vọng `UNION` làm sạch dữ liệu.** `UNION` so khớp chính xác từng ký tự, nên `Đà Nẵng` và `đà nẵng` vẫn là hai dòng. Muốn gộp thì chuẩn hóa trước ([Ngày 5](../../01-foundations/lessons/05-operators-expressions.md), và `CASE` ở [Ngày 13](13-case-when.md)).
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: UNION, INTERSECT và EXCEPT** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: UNION, INTERSECT và EXCEPT**](../exercises/union-intersect-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

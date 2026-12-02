@@ -40,9 +40,9 @@ license: "MIT"
 docker compose exec -T db psql -U postgres -d sql_challenge -f /docker-entrypoint-initdb.d/01_schema.sql -f /docker-entrypoint-initdb.d/02_seed.sql
 ```
 
-4. Chỉ dùng kiến thức đến Ngày 6: chưa dùng `COUNT`/`SUM` (Ngày 8), `GROUP BY` (Ngày 9) hay JOIN (Ngày 10).
+4. Chỉ dùng kiến thức đến [Ngày 6](06-insert-update-delete.md): chưa dùng `COUNT`/`SUM` ([Ngày 8](../../02-aggregation-and-joins/lessons/08-aggregate-functions.md)), `GROUP BY` ([Ngày 9](../../02-aggregation-and-joins/lessons/09-group-by-having.md)) hay JOIN ([Ngày 10](../../02-aggregation-and-joins/lessons/10-join.md)).
 
-Gợi ý tự chấm: làm đúng 12/16 bài trở lên là sẵn sàng sang chặng 2. Sai bài nào, đọc lại ngày ghi trong ngoặc ở đầu bài đó.
+Gợi ý tự chấm: làm đúng 12/16 bài trở lên là sẵn sàng sang [chặng 2](../../02-aggregation-and-joins/lessons/08-aggregate-functions.md). Sai bài nào, đọc lại ngày ghi trong ngoặc ở đầu bài đó.
 
 ## Ôn nhanh
 
@@ -62,14 +62,14 @@ Gợi ý tự chấm: làm đúng 12/16 bài trở lên là sẵn sàng sang ch�
 | So sánh với NULL bằng `=` | `WHERE phone = NULL` (luôn 0 dòng) | `WHERE phone IS NULL` |
 | Quên rằng `<>` bỏ qua NULL | `WHERE city <> 'Hà Nội'` không trả khách chưa có city | thêm `OR city IS NULL` nếu muốn lấy cả họ (Bài 7) |
 | Trộn `AND`/`OR` không ngoặc | `status = 'paid' OR status = 'shipped' AND ...` | `(status = 'paid' OR status = 'shipped') AND ...` (Bài 8) |
-| Chia nguyên khi cả hai vế là số nguyên | `stock_quantity / 200 * 100` ra 0 với Sạc Anker (40 cái) | `stock_quantity * 100.0 / 200` hoặc ép `::NUMERIC` trước khi chia (Ngày 5) |
+| Chia nguyên khi cả hai vế là số nguyên | `stock_quantity / 200 * 100` ra 0 với Sạc Anker (40 cái) | `stock_quantity * 100.0 / 200` hoặc ép `::NUMERIC` trước khi chia ([Ngày 5](05-operators-expressions.md)) |
 | Phân trang không có thứ tự duy nhất | `ORDER BY price DESC LIMIT 5 OFFSET 5` khi nhiều sản phẩm cùng giá | thêm cột khóa: `ORDER BY price DESC, product_id` (Bài 11) |
 | Dùng `FLOAT` cho tiền | `price FLOAT` | `price NUMERIC(12,0)` |
 | `UPDATE`/`DELETE` không xem trước | sửa theo tên, sửa nhầm hai "Nguyễn Văn An" | SELECT trước, lọc theo khóa chính, chạy trong `BEGIN` |
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Ôn tập 1 (Ngày 1 đến 6)** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Ôn tập 1 (Ngày 1 đến 6)**](../exercises/review-1-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 
@@ -83,4 +83,4 @@ Phần bài tập của bài này nằm ở bài tập **Bài tập: Ôn tập 1
 
 - [PostgreSQL tutorial: The SQL Language](https://www.postgresql.org/docs/16/tutorial-sql.html)
 - [PostgreSQL: Comparison Functions and Operators](https://www.postgresql.org/docs/16/functions-comparison.html) (`IS NULL`, `IS DISTINCT FROM`)
-- [Vì sao NOT IN của bạn trả về 0 dòng? Logic ba trị của SQL và cái bẫy NULL](https://tiennhm.io.vn/blog/sql-null-not-in-three-valued-logic) — đọc trước để chuẩn bị cho Ngày 11.
+- [Vì sao NOT IN của bạn trả về 0 dòng? Logic ba trị của SQL và cái bẫy NULL](https://tiennhm.io.vn/blog/sql-null-not-in-three-valued-logic) — đọc trước để chuẩn bị cho [Ngày 11](../../02-aggregation-and-joins/lessons/11-subquery.md).

@@ -68,7 +68,7 @@ SELECT indexname FROM pg_indexes WHERE schemaname = 'perf';
 Quy ước cho cả bài:
 
 - Mỗi ví dụ bắt đầu từ trạng thái gốc ở trên. Ví dụ nào tạo index thì cuối ví dụ có `DROP INDEX` để trả lại trạng thái cũ. Nếu bạn bỏ qua bước xóa, kết quả của ví dụ sau có thể khác bài.
-- Để plan gọn và dễ so sánh, ta tắt chế độ chạy song song trong phiên làm việc (Ngày 20 sẽ giải thích chạy song song là gì). Lệnh `SET` chỉ có hiệu lực trong phiên hiện tại: trong `psql` chạy một lần là đủ; trong Adminer hãy dán nó cùng ô lệnh với truy vấn.
+- Để plan gọn và dễ so sánh, ta tắt chế độ chạy song song trong phiên làm việc ([Ngày 20](20-query-performance.md) sẽ giải thích chạy song song là gì). Lệnh `SET` chỉ có hiệu lực trong phiên hiện tại: trong `psql` chạy một lần là đủ; trong Adminer hãy dán nó cùng ô lệnh với truy vấn.
 
 ```sql
 SET max_parallel_workers_per_gather = 0;
@@ -127,7 +127,7 @@ SELECT * FROM perf.orders WHERE customer_id = 4242;
  Execution Time: 0.164 ms
 ```
 
-Từ khoảng 100 ms xuống khoảng 0,16 ms. Plan bây giờ có hai tầng: `Bitmap Index Scan on idx_orders_customer_id` tra index để lấy vị trí 9 dòng, rồi `Bitmap Heap Scan` đọc đúng 9 khối dữ liệu đó (`Heap Blocks: exact=9`). Đây là một biến thể của việc dùng index; PostgreSQL có ba cách dùng index (Index Scan, Index Only Scan, Bitmap Scan) và tự chọn cách rẻ nhất, Ngày 20 sẽ so sánh chúng. Điều quan trọng: không còn dòng `Rows Removed by Filter: 999991`.
+Từ khoảng 100 ms xuống khoảng 0,16 ms. Plan bây giờ có hai tầng: `Bitmap Index Scan on idx_orders_customer_id` tra index để lấy vị trí 9 dòng, rồi `Bitmap Heap Scan` đọc đúng 9 khối dữ liệu đó (`Heap Blocks: exact=9`). Đây là một biến thể của việc dùng index; PostgreSQL có ba cách dùng index (Index Scan, Index Only Scan, Bitmap Scan) và tự chọn cách rẻ nhất, [Ngày 20](20-query-performance.md) sẽ so sánh chúng. Điều quan trọng: không còn dòng `Rows Removed by Filter: 999991`.
 
 Để ý: tạo index mất hơn 2 giây, vì PostgreSQL phải đọc cả bảng và sắp xếp 1 triệu giá trị. Trên bảng thật đang phục vụ người dùng, `CREATE INDEX` còn khóa không cho ghi vào bảng trong lúc tạo; khi đó người ta dùng `CREATE INDEX CONCURRENTLY` (chậm hơn nhưng không chặn ghi).
 
@@ -260,7 +260,7 @@ DROP INDEX perf.idx_orders_customer_date;
 **Quy tắc tiền tố trái (leftmost prefix):** index `(a, b, c)` dùng hiệu quả được khi điều kiện lọc bắt đầu từ cột trái nhất: `a`, hoặc `a` và `b`, hoặc `a`, `b` và `c`. Lọc chỉ theo `b` hoặc `c` thì không. Hệ quả khi thiết kế:
 
 - Cột hay lọc bằng `=` đặt trước, cột lọc theo khoảng (`>=`, `BETWEEN`) hoặc dùng để `ORDER BY` đặt sau.
-- Đã có `(customer_id, order_date)` thì index riêng `(customer_id)` gần như thừa (bài tập 6 sẽ kiểm chứng).
+- Đã có `(customer_id, order_date)` thì index riêng `(customer_id)` gần như thừa ([bài tập 6](../exercises/index-exercises/statement.md) sẽ kiểm chứng).
 
 ## Độ chọn lọc: khi index không được dùng
 
@@ -313,7 +313,7 @@ SELECT * FROM perf.orders WHERE status = 'delivered';
  Execution Time: 114.513 ms
 ```
 
-Index có sẵn nhưng với `'delivered'` PostgreSQL vẫn chọn Seq Scan, và đó là lựa chọn **đúng**: 85% số dòng khớp, nên đọc cả bảng một lượt từ đầu tới cuối rẻ hơn là tra index 850.000 lần rồi nhảy lung tung trong bảng. Bộ lập kế hoạch (planner) biết tỷ lệ này nhờ **thống kê** về dữ liệu (sẽ học ở Ngày 20).
+Index có sẵn nhưng với `'delivered'` PostgreSQL vẫn chọn Seq Scan, và đó là lựa chọn **đúng**: 85% số dòng khớp, nên đọc cả bảng một lượt từ đầu tới cuối rẻ hơn là tra index 850.000 lần rồi nhảy lung tung trong bảng. Bộ lập kế hoạch (planner) biết tỷ lệ này nhờ **thống kê** về dữ liệu (sẽ học ở [Ngày 20](20-query-performance.md)).
 
 Ngay cả với `'pending'` (1% số dòng), 9.860 dòng nằm rải trên 5.767 khối dữ liệu, nên vẫn tốn khoảng 38 ms. Index trên cột chỉ có vài giá trị khác nhau như `status`, `is_active`, giới tính... hiếm khi đáng giá; mục tiếp theo có cách tốt hơn.
 
@@ -477,7 +477,7 @@ WHERE email = 'user4242@example.com';
 DROP INDEX perf.idx_customers_email_lower;
 ```
 
-Bài học: index phải khớp với **cách viết điều kiện**. Ngày 28 sẽ học cách viết lại điều kiện để không cần bọc hàm quanh cột (gọi là viết điều kiện *sargable*).
+Bài học: index phải khớp với **cách viết điều kiện**. [Ngày 28](../../04-sql-in-practice/lessons/28-sql-query-optimization.md) sẽ học cách viết lại điều kiện để không cần bọc hàm quanh cột (gọi là viết điều kiện *sargable*).
 
 > **Ghi chú dialect:** MySQL hỗ trợ index trên biểu thức từ bản 8.0.13 (cú pháp hai lớp ngoặc: `CREATE INDEX ... ON customers ((lower(email)));`). SQL Server không index thẳng biểu thức mà tạo cột tính toán (computed column) rồi index cột đó.
 
@@ -520,7 +520,7 @@ DROP TABLE perf.orders_copy;
 | --- | --- |
 | 13 MB | 19 MB |
 
-Chèn chậm đi khoảng 10 lần (tỷ lệ này thay đổi theo máy; bài blog ở mục "Đọc thêm" đo được khoảng 6 lần), và các index còn chiếm nhiều chỗ hơn chính dữ liệu. Vì vậy:
+Chèn chậm đi khoảng 10 lần (tỷ lệ này thay đổi theo máy; bài blog ở [mục "Đọc thêm"](#đọc-thêm) đo được khoảng 6 lần), và các index còn chiếm nhiều chỗ hơn chính dữ liệu. Vì vậy:
 
 - Chỉ tạo index cho truy vấn thật sự chạy thường xuyên và đang chậm, không tạo "cho chắc".
 - Định kỳ xem index nào không ai dùng (cột `idx_scan` trong view `pg_stat_user_indexes` cho biết số lần mỗi index được dùng) rồi xóa.
@@ -599,7 +599,7 @@ DROP INDEX perf.idx_orders_status;
 
 **2. Sai thứ tự cột trong index nhiều cột.** Truy vấn hay chạy là "đơn của một khách, mới nhất trước" mà tạo index `(order_date, customer_id)` thì điều kiện `customer_id = 4242` không phải tiền tố trái. Đúng: `(customer_id, order_date)`.
 
-**3. Bọc hàm quanh cột có index.** `WHERE lower(email) = ...` không dùng index thường trên `email`. Hoặc tạo expression index đúng biểu thức, hoặc viết lại điều kiện (Ngày 28).
+**3. Bọc hàm quanh cột có index.** `WHERE lower(email) = ...` không dùng index thường trên `email`. Hoặc tạo expression index đúng biểu thức, hoặc viết lại điều kiện ([Ngày 28](../../04-sql-in-practice/lessons/28-sql-query-optimization.md)).
 
 **4. Tạo index cho mọi cột "cho chắc".** Mỗi index làm chậm `INSERT`/`UPDATE`/`DELETE` và tốn dung lượng (bảng chép ở trên: 13 MB dữ liệu, 19 MB index).
 
@@ -609,7 +609,7 @@ DROP INDEX perf.idx_orders_status;
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Index** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Index**](../exercises/index-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

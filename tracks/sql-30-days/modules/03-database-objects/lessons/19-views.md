@@ -352,7 +352,7 @@ HINT:  To enable updating the view, provide an INSTEAD OF UPDATE trigger or an u
 
 Điều này hợp lý: một dòng của `order_totals` gộp từ nhiều dòng `order_items`, nên "sửa `total_amount` thành 500" không có nghĩa rõ ràng. Muốn cập nhật trạng thái đơn, hãy `UPDATE orders` trực tiếp. Nếu thật sự cần ghi qua một view phức tạp, bạn viết trigger `INSTEAD OF` (trigger đã học ở [Ngày 18](18-triggers.md)) để tự quyết định ghi vào bảng nào.
 
-Muốn biết nhanh view nào cập nhật được, hỏi `information_schema.views` (xem bài tập 6).
+Muốn biết nhanh view nào cập nhật được, hỏi `information_schema.views` (xem [bài tập 6](../exercises/views-exercises/statement.md)).
 
 > **Ghi chú dialect:** MySQL và SQL Server cho `UPDATE` qua view có JOIN nếu câu lệnh chỉ sửa cột của một bảng gốc. PostgreSQL thì không: view có JOIN không tự cập nhật được, phải dùng trigger `INSTEAD OF`.
 
@@ -656,18 +656,18 @@ Kết quả rỗng (0 dòng). Dùng `LEFT JOIN` và `COALESCE(SUM(...), 0)` như
 
 **6. Quên `REFRESH` materialized view.** Báo cáo hiện số cũ mà không báo lỗi gì. Ghi rõ lịch làm mới, và cân nhắc thêm cột thời điểm tính (ví dụ `now() AS refreshed_at`) vào materialized view để người xem biết số liệu tính lúc nào.
 
-**7. Tưởng view đã bảo vệ dữ liệu.** View che cột chỉ có tác dụng khi người dùng không có quyền đọc bảng gốc. Phân quyền học ở Ngày 30.
+**7. Tưởng view đã bảo vệ dữ liệu.** View che cột chỉ có tác dụng khi người dùng không có quyền đọc bảng gốc. Phân quyền học ở [Ngày 30](../../04-sql-in-practice/lessons/30-database-security.md).
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: View và materialized view** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: View và materialized view**](../exercises/views-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 
 - View là truy vấn được đặt tên. View thường không lưu dữ liệu, mỗi lần đọc PostgreSQL chạy lại truy vấn gốc, nên dữ liệu luôn mới nhưng không nhanh hơn.
 - `CREATE OR REPLACE VIEW` trong PostgreSQL chỉ được thêm cột ở cuối; muốn đổi nhiều hơn thì `DROP VIEW` rồi tạo lại. `DROP VIEW` báo lỗi khi có đối tượng phụ thuộc, `CASCADE` xóa luôn chúng.
 - View một bảng, không GROUP BY/DISTINCT/JOIN thì cập nhật được. `WITH CHECK OPTION` chặn ghi dữ liệu nằm ngoài điều kiện của view. View phức tạp cần trigger `INSTEAD OF`.
-- View giúp che cột nhạy cảm, nhưng chỉ có tác dụng bảo vệ khi đi kèm phân quyền (Ngày 30).
+- View giúp che cột nhạy cảm, nhưng chỉ có tác dụng bảo vệ khi đi kèm phân quyền ([Ngày 30](../../04-sql-in-practice/lessons/30-database-security.md)).
 - Materialized view lưu kết quả ra đĩa: đọc rất nhanh, tạo index được, nhưng phải `REFRESH` (thêm `CONCURRENTLY` và UNIQUE index để không chặn người đọc).
 
 ## Đọc thêm

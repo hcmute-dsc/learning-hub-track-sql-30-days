@@ -35,7 +35,7 @@ Seq Scan; ước lượng 10.133 dòng, thực tế 10.046; loại 89.954 dòng;
 
 **Bài 2.** `EXPLAIN SELECT * FROM perf.customers;` cho cost tổng là bao nhiêu? Tự tính lại con số đó từ `relpages`, `reltuples` của bảng. Vì sao cost ở bài 1 (có `WHERE`) lại cao hơn?
 
-> Gợi ý: `relpages`, `reltuples` nằm trong `pg_class`; các hệ số `seq_page_cost`, `cpu_tuple_cost`, `cpu_operator_cost` xem trong `pg_settings` (Ngày 20, mục "EXPLAIN: plan dự kiến").
+> Gợi ý: `relpages`, `reltuples` nằm trong `pg_class`; các hệ số `seq_page_cost`, `cpu_tuple_cost`, `cpu_operator_cost` xem trong `pg_settings` ([Ngày 20, mục "EXPLAIN: plan dự kiến"](../../lessons/20-query-performance.md#explain-plan-dự-kiến)).
 
 <details>
 <summary>Đáp án</summary>
@@ -142,7 +142,7 @@ Kết quả:
  Execution Time: 238.695 ms
 ```
 
-Ước lượng 333.333 dòng (đúng 1/3 bảng), thực tế 36.473. Planner có thống kê cho cột `total_amount`, nhưng không có thống kê cho biểu thức `total_amount / 1000`, nên dùng tỷ lệ mặc định 1/3 cho phép so sánh `>`. Câu thứ nhất được ước lượng 38.838 dòng, sát hơn nhiều (Ngày 20, mục [EXPLAIN ANALYZE](../../lessons/20-query-performance.md#explain-analyze-chạy-thật-và-đo)). Đây cũng là lý do nên viết điều kiện trên cột "trần", không bọc phép tính quanh cột (Ngày 28).
+Ước lượng 333.333 dòng (đúng 1/3 bảng), thực tế 36.473. Planner có thống kê cho cột `total_amount`, nhưng không có thống kê cho biểu thức `total_amount / 1000`, nên dùng tỷ lệ mặc định 1/3 cho phép so sánh `>`. Câu thứ nhất được ước lượng 38.838 dòng, sát hơn nhiều (Ngày 20, mục [EXPLAIN ANALYZE](../../lessons/20-query-performance.md#explain-analyze-chạy-thật-và-đo)). Đây cũng là lý do nên viết điều kiện trên cột "trần", không bọc phép tính quanh cột ([Ngày 28](../../../04-sql-in-practice/lessons/28-sql-query-optimization.md)).
 
 </details>
 
@@ -236,7 +236,7 @@ Kết quả:
 
 (b) Hash Join: từ khi hai con xong (Seq Scan on orders xong lúc 102,8 ms) tới khi nó xong (299,2 ms) mất khoảng 200 ms để dò bảng băm cho 1.000.000 đơn. Tiếp theo là Seq Scan on orders (khoảng 100 ms) và HashAggregate (khoảng 70 ms).
 
-(c) Bảng băm dựng từ `customers` đã lọc (9.886 khách, 658 kB): planner luôn chọn bên nhỏ hơn để dựng bảng băm cho vừa bộ nhớ, rồi đưa bên lớn (1 triệu đơn) đi dò. Truy vấn cần đơn của khoảng 10% khách, rải đều khắp bảng `orders`, nên đọc cả bảng đơn là hợp lý; Ngày 28 sẽ đo xem index trên `orders.customer_id` có giúp được không.
+(c) Bảng băm dựng từ `customers` đã lọc (9.886 khách, 658 kB): planner luôn chọn bên nhỏ hơn để dựng bảng băm cho vừa bộ nhớ, rồi đưa bên lớn (1 triệu đơn) đi dò. Truy vấn cần đơn của khoảng 10% khách, rải đều khắp bảng `orders`, nên đọc cả bảng đơn là hợp lý; [Ngày 28](../../../04-sql-in-practice/lessons/28-sql-query-optimization.md) sẽ đo xem index trên `orders.customer_id` có giúp được không.
 
 </details>
 
@@ -247,7 +247,7 @@ Kết quả:
 
 - `Execution Time` không gồm thời gian truyền kết quả qua mạng và thời gian ứng dụng đọc, chuyển đổi dữ liệu (ví dụ dựng hàng nghìn đối tượng).
 - Ứng dụng có thể chạy truy vấn đó **nhiều lần** (vấn đề N+1 ở [Ngày 23](../../../04-sql-in-practice/lessons/23-sql-connect-apps.md)): 0,2 ms × hàng nghìn lần cộng thời gian đi về mỗi lần.
-- Thời gian chờ lấy kết nối từ pool, hoặc chờ khóa do transaction khác đang giữ (Ngày 16): `EXPLAIN ANALYZE` chạy lúc không bị chặn nên không thấy.
+- Thời gian chờ lấy kết nối từ pool, hoặc chờ khóa do transaction khác đang giữ ([Ngày 16](../../lessons/16-transactions-acid.md)): `EXPLAIN ANALYZE` chạy lúc không bị chặn nên không thấy.
 - Giá trị tham số thật trong ứng dụng khác giá trị bạn thử (ví dụ `status = 'delivered'` khớp 85% bảng thay vì `'pending'`).
 
 (Câu hỏi tư duy, không có truy vấn để chạy.)

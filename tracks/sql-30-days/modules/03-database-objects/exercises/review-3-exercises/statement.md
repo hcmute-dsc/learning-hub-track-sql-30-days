@@ -1,6 +1,6 @@
 > Làm trên bộ dữ liệu DSC Shop. Tự viết và chạy truy vấn trước, sau đó mới mở **Đáp án** để so kết quả.
 
-> Khác với Ngày 15 và Ngày 20, các plan trong bài ôn tập được đo với cấu hình mặc định, **có** chạy song song (nút `Gather`, `Parallel Seq Scan`). Nếu phiên psql của bạn còn `SET max_parallel_workers_per_gather = 0` từ bài trước, hãy chạy `RESET max_parallel_workers_per_gather;` trước khi làm.
+> Khác với [Ngày 15](../../lessons/15-index.md) và [Ngày 20](../../lessons/20-query-performance.md), các plan trong bài ôn tập được đo với cấu hình mặc định, **có** chạy song song (nút `Gather`, `Parallel Seq Scan`). Nếu phiên psql của bạn còn `SET max_parallel_workers_per_gather = 0` từ bài trước, hãy chạy `RESET max_parallel_workers_per_gather;` trước khi làm.
 
 ## Câu hỏi kiểm tra khái niệm
 
@@ -59,7 +59,7 @@ Function trả về một giá trị (hoặc một bảng với `RETURNS TABLE`)
 <details>
 <summary>Đáp án</summary>
 
-Không nhanh hơn: view thường chỉ là câu `SELECT` được đặt tên, mỗi lần đọc vẫn quét cả triệu đơn. Muốn nhanh thì dùng materialized view (đọc dưới 1 ms trong phép đo ở Ngày 19), đổi lại số liệu chỉ mới tới lần `REFRESH` gần nhất, và mỗi lần `REFRESH` tốn công chạy lại truy vấn gốc.
+Không nhanh hơn: view thường chỉ là câu `SELECT` được đặt tên, mỗi lần đọc vẫn quét cả triệu đơn. Muốn nhanh thì dùng materialized view (đọc dưới 1 ms trong phép đo ở [Ngày 19](../../lessons/19-views.md)), đổi lại số liệu chỉ mới tới lần `REFRESH` gần nhất, và mỗi lần `REFRESH` tốn công chạy lại truy vấn gốc.
 </details>
 
 **Câu 8.** Trong output của `EXPLAIN ANALYZE`, dòng `Parallel Seq Scan on orders (cost=0.00..13405.33 rows=4014 ...) (actual time=... rows=3287 loops=3)` cho bạn biết những gì? Khi `rows` ước lượng lệch rất xa `actual rows`, bạn làm gì đầu tiên?
@@ -423,7 +423,7 @@ ERROR:  Số lượng phải lớn hơn 0 (nhận 0)
 CONTEXT:  PL/pgSQL function place_order(integer,character varying,integer) line 9 at RAISE
 ```
 
-Mỗi lần `RAISE EXCEPTION`, mọi thứ procedure đã làm trong lần gọi đó bị hủy, nên khách 16 vẫn có 0 đơn. `FOR UPDATE` khóa dòng sản phẩm tới khi transaction kết thúc: hai người cùng mua món cuối cùng thì người thứ hai phải chờ, rồi đọc được tồn kho đã bị trừ (Câu 5 trong phần "Câu hỏi kiểm tra khái niệm").
+Mỗi lần `RAISE EXCEPTION`, mọi thứ procedure đã làm trong lần gọi đó bị hủy, nên khách 16 vẫn có 0 đơn. `FOR UPDATE` khóa dòng sản phẩm tới khi transaction kết thúc: hai người cùng mua món cuối cùng thì người thứ hai phải chờ, rồi đọc được tồn kho đã bị trừ (Câu 5 trong [phần "Câu hỏi kiểm tra khái niệm"](#câu-hỏi-kiểm-tra-khái-niệm)).
 </details>
 
 **Bài 7. Trigger và bẫy trừ kho hai lần.** Tạo trigger `AFTER INSERT` trên `order_items` tự trừ `stock_quantity` theo `NEW.quantity`. Sau đó gọi lại `place_order(16, 'ACC-001', 2)` từ bài 6. Tồn kho còn bao nhiêu, đúng không? Sửa thế nào? Cuối bài xóa trigger.

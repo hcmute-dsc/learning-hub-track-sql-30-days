@@ -105,7 +105,7 @@ FROM products;
 Hai điều đáng để ý:
 
 - `AS profit` đặt **bí danh (alias)** cho cột. Không có alias, PostgreSQL đặt tên cột là `?column?`.
-- Sản phẩm `HP Pavilion 15` chưa có giá nhập (`cost_price` là `NULL`), nên `profit` cũng là `NULL`. Phép tính với `NULL` cho ra `NULL`. Mục 4 sẽ nói kỹ.
+- Sản phẩm `HP Pavilion 15` chưa có giá nhập (`cost_price` là `NULL`), nên `profit` cũng là `NULL`. Phép tính với `NULL` cho ra `NULL`. [Mục 4](#4-null-và-logic-ba-trị) sẽ nói kỹ.
 
 Alias có dấu cách, chữ hoa hoặc tiếng Việt có dấu thì bọc trong **nháy kép**:
 
@@ -373,7 +373,7 @@ WHERE category_id NOT IN (3, 4, 5, 7, 8);
 
 (... tổng 9 dòng)
 
-`NOT IN` có một cái bẫy lớn khi danh sách chứa `NULL`, xem mục 4.
+`NOT IN` có một cái bẫy lớn khi danh sách chứa `NULL`, xem [mục 4](#4-null-và-logic-ba-trị).
 
 ### BETWEEN: trong một khoảng, gồm cả hai đầu
 
@@ -783,7 +783,7 @@ LINE 3: WHERE city = "Hà Nội";
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: SELECT và WHERE, truy vấn và lọc dữ liệu** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: SELECT và WHERE, truy vấn và lọc dữ liệu**](../exercises/select-where-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 
@@ -800,5 +800,5 @@ Phần bài tập của bài này nằm ở bài tập **Bài tập: SELECT và 
 ## Đọc thêm
 
 - [Vì sao NOT IN của bạn trả về 0 dòng? Logic ba trị của SQL và cái bẫy NULL](https://tiennhm.io.vn/blog/sql-null-not-in-three-valued-logic) — Một câu NOT IN trả về đúng 0 dòng trong khi bảng có dữ liệu, còn NOT EXISTS cùng ý định lại trả về đủ.
-- [LEFT JOIN của bạn đã thành INNER JOIN mà không ai báo](https://tiennhm.io.vn/blog/left-join-thanh-inner-join) — Thêm một điều kiện WHERE lên cột của bảng bên phải là LEFT JOIN âm thầm biến thành INNER JOIN, và những dòng bạn cố tình giữ lại biến mất (đọc sau khi học JOIN ở Ngày 10).
+- [LEFT JOIN của bạn đã thành INNER JOIN mà không ai báo](https://tiennhm.io.vn/blog/left-join-thanh-inner-join) — Thêm một điều kiện WHERE lên cột của bảng bên phải là LEFT JOIN âm thầm biến thành INNER JOIN, và những dòng bạn cố tình giữ lại biến mất (đọc sau khi học JOIN ở [Ngày 10](../../02-aggregation-and-joins/lessons/10-join.md)).
 - Tài liệu PostgreSQL: [Comparison Functions and Operators](https://www.postgresql.org/docs/16/functions-comparison.html), [Pattern Matching](https://www.postgresql.org/docs/16/functions-matching.html).

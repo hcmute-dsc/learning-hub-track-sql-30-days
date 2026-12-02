@@ -30,7 +30,7 @@ license: "MIT"
 
 **Cần biết trước:** [Ngày 17](17-stored-procedures-functions.md) (PL/pgSQL, `RAISE EXCEPTION`, `FOUND`), [Ngày 16](16-transactions-acid.md) (transaction, khóa dòng).
 
-> Bài này gắn trigger vào các bảng shop và sửa dữ liệu. Muốn gỡ hết và đưa dữ liệu về như cũ, chạy lại hai file init như trong [setup/README.md](../../../setup/README.md) mục "Làm lại từ đầu". Các ví dụ trong bài chạy nối tiếp nhau trên dữ liệu gốc.
+> Bài này gắn trigger vào các bảng shop và sửa dữ liệu. Muốn gỡ hết và đưa dữ liệu về như cũ, chạy lại hai file init như trong [setup/README.md](../../../setup/README.md#làm-lại-từ-đầu) mục "Làm lại từ đầu". Các ví dụ trong bài chạy nối tiếp nhau trên dữ liệu gốc.
 
 ---
 
@@ -115,9 +115,9 @@ Giả sử bảng `order_items` có đủ các loại trigger, và ta chèn hai 
 
 Ba điều rút ra:
 
-- BEFORE ROW chạy **trước** khi kiểm tra `NOT NULL` và `CHECK`, nên nó có thể điền giá trị cho cột `NOT NULL` mà người chèn bỏ trống. Mục 4 dùng đúng điều này.
+- BEFORE ROW chạy **trước** khi kiểm tra `NOT NULL` và `CHECK`, nên nó có thể điền giá trị cho cột `NOT NULL` mà người chèn bỏ trống. [Mục 4](#4-before-row-tự-điền-giá-và-chặn-sản-phẩm-không-hợp-lệ) dùng đúng điều này.
 - AFTER ROW chạy khi mọi dòng của câu lệnh đã được ghi. Khóa ngoại cũng được kiểm tra ở giai đoạn này.
-- Trigger chạy **bên trong** transaction của câu lệnh. Trigger báo lỗi thì cả câu lệnh bị hủy (và transaction bị hủy, như Ngày 16).
+- Trigger chạy **bên trong** transaction của câu lệnh. Trigger báo lỗi thì cả câu lệnh bị hủy (và transaction bị hủy, như [Ngày 16](16-transactions-acid.md)).
 
 Nếu một bảng có nhiều trigger cùng loại (cùng BEFORE ROW chẳng hạn), PostgreSQL chạy chúng theo **thứ tự tên trigger** (bảng chữ cái). Đặt tên có chủ đích nếu thứ tự quan trọng.
 
@@ -199,7 +199,7 @@ ERROR:  Không có sản phẩm 999
 CONTEXT:  PL/pgSQL function order_items_fill_price() line 11 at RAISE
 ```
 
-Chú ý dòng `IF NOT FOUND`: không có nó, sản phẩm 999 làm `v_price` và `v_is_active` thành NULL, `IF NOT v_is_active` thành `IF NULL` và bị coi là sai, trigger cho qua (mục "Lỗi thường gặp").
+Chú ý dòng `IF NOT FOUND`: không có nó, sản phẩm 999 làm `v_price` và `v_is_active` thành NULL, `IF NOT v_is_active` thành `IF NULL` và bị coi là sai, trigger cho qua ([mục "Lỗi thường gặp"](#lỗi-thường-gặp)).
 
 Dọn hai dòng thử nghiệm trước khi sang mục sau:
 
@@ -209,7 +209,7 @@ DELETE FROM order_items WHERE order_id = 40 AND product_id IN (16, 22);
 
 ## 5. AFTER ROW: trừ tồn kho an toàn
 
-Mỗi khi thêm dòng hàng, trừ `products.stock_quantity`. Bài cũ hay viết "đọc tồn kho, so sánh, rồi trừ". Như đã thấy ở Ngày 16, cách đó bán vượt kho khi hai đơn đến cùng lúc. Ta dùng lại đúng mẫu an toàn: **một câu UPDATE có điều kiện**, vừa khóa dòng vừa trừ, rồi kiểm tra `FOUND`.
+Mỗi khi thêm dòng hàng, trừ `products.stock_quantity`. Bài cũ hay viết "đọc tồn kho, so sánh, rồi trừ". Như đã thấy ở [Ngày 16](16-transactions-acid.md), cách đó bán vượt kho khi hai đơn đến cùng lúc. Ta dùng lại đúng mẫu an toàn: **một câu UPDATE có điều kiện**, vừa khóa dòng vừa trừ, rồi kiểm tra `FOUND`.
 
 ```sql
 CREATE OR REPLACE FUNCTION order_items_decrease_stock()
@@ -410,7 +410,7 @@ ORDER BY order_id;
 
 Câu thứ ba định hủy các đơn 37, 38, 39, 40. Chỉ cần đơn 37 vi phạm, cả câu bị hủy, nên đơn 38, 39 vẫn là `paid`.
 
-So với procedure `update_order_status` ở Bài 5 Ngày 17: procedure chỉ bảo vệ khi người ta **chịu gọi nó**. Ai đó gõ thẳng `UPDATE orders SET status = ...` là qua mặt. Trigger thì chạy với mọi câu UPDATE, từ bất kỳ đâu. Đó là lý do chính đáng để dùng trigger.
+So với procedure `update_order_status` ở [Bài 5](../exercises/stored-procedures-functions-exercises/statement.md) của [Ngày 17](17-stored-procedures-functions.md): procedure chỉ bảo vệ khi người ta **chịu gọi nó**. Ai đó gõ thẳng `UPDATE orders SET status = ...` là qua mặt. Trigger thì chạy với mọi câu UPDATE, từ bất kỳ đâu. Đó là lý do chính đáng để dùng trigger.
 
 ## 8. FOR EACH STATEMENT và bảng chuyển tiếp
 
@@ -511,7 +511,7 @@ Thứ tự ưu tiên khi muốn bảo vệ dữ liệu:
 | Giá trị trong một dòng hợp lệ (`price >= 0`, `discount BETWEEN 0 AND 1`) | `CHECK` | CHECK đơn giản, nhanh, ai cũng thấy trong `\d` |
 | Không xóa sản phẩm đã có trong đơn | Khóa ngoại (mặc định `NO ACTION`/`RESTRICT`) | DSC Shop đã có sẵn, xem ví dụ bên dưới |
 | Giá trị mặc định | `DEFAULT` | |
-| Nghiệp vụ nhiều bước mà ứng dụng chủ động gọi | Procedure (Ngày 17) | Rõ ràng, nằm ở một chỗ |
+| Nghiệp vụ nhiều bước mà ứng dụng chủ động gọi | Procedure ([Ngày 17](17-stored-procedures-functions.md)) | Rõ ràng, nằm ở một chỗ |
 | Phải xảy ra với **mọi** thay đổi, kể cả gõ tay; so sánh cũ/mới; ghi log | Trigger | Đây mới là đất của trigger |
 
 Ví dụ: muốn "cấm xóa sản phẩm đã bán", không cần viết trigger, khóa ngoại `order_items.product_id` đã chặn:
@@ -600,17 +600,17 @@ SELECT (SELECT stock_quantity FROM products WHERE product_id = 999) < 2 AS het_h
 | --- |
 | NULL |
 
-Đúng: kiểm tra `IF NOT FOUND` ngay sau `SELECT ... INTO` như mục 4. Thêm nữa, mẫu "đọc rồi so sánh rồi trừ" còn bị race condition; dùng UPDATE có điều kiện như mục 5.
+Đúng: kiểm tra `IF NOT FOUND` ngay sau `SELECT ... INTO` như [mục 4](#4-before-row-tự-điền-giá-và-chặn-sản-phẩm-không-hợp-lệ). Thêm nữa, mẫu "đọc rồi so sánh rồi trừ" còn bị race condition; dùng UPDATE có điều kiện như [mục 5](#5-after-row-trừ-tồn-kho-an-toàn).
 
-**4. Trừ kho hai lần.** Trigger ở mục 5 đã trừ kho. Nếu ứng dụng vẫn gọi procedure `place_order` của Ngày 17 (vốn cũng tự trừ kho), mỗi đơn bị trừ gấp đôi (Bài 7). Mỗi quy tắc nghiệp vụ chỉ nên nằm **một chỗ**: hoặc trigger, hoặc procedure.
+**4. Trừ kho hai lần.** Trigger ở [mục 5](#5-after-row-trừ-tồn-kho-an-toàn) đã trừ kho. Nếu ứng dụng vẫn gọi procedure `place_order` của [Ngày 17](17-stored-procedures-functions.md) (vốn cũng tự trừ kho), mỗi đơn bị trừ gấp đôi (Bài 7). Mỗi quy tắc nghiệp vụ chỉ nên nằm **một chỗ**: hoặc trigger, hoặc procedure.
 
 **5. Sửa `NEW` trong AFTER trigger.** Không có tác dụng, dòng đã được ghi rồi. Muốn sửa giá trị sắp ghi, dùng BEFORE.
 
-**6. Viết trigger cho việc ràng buộc đã làm** (cấm xóa sản phẩm đã bán, cấm giá âm). Xem mục 10.
+**6. Viết trigger cho việc ràng buộc đã làm** (cấm xóa sản phẩm đã bán, cấm giá âm). Xem [mục 10](#10-khi-nào-không-nên-dùng-trigger).
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Trigger** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Trigger**](../exercises/triggers-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

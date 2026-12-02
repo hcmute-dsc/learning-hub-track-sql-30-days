@@ -205,7 +205,7 @@ WHERE total_amount > 29000000;
 
 Nút `Append` ghép kết quả của cả 5 partition: không cắt tỉa được gì, vì PostgreSQL không biết partition nào có đơn trên 29 triệu.
 
-Bẫy hay gặp nhất là bọc cột partition key trong một hàm, giống bẫy sargability của index ở Ngày 15:
+Bẫy hay gặp nhất là bọc cột partition key trong một hàm, giống bẫy sargability của index ở [Ngày 15](../../03-database-objects/lessons/15-index.md):
 
 ```sql
 EXPLAIN (COSTS OFF)
@@ -493,7 +493,7 @@ ALTER TABLE
 Time: 3.244 ms
 ```
 
-Qua nhiều lần chạy trên máy tác giả, `DELETE` mất từ 210 tới 740 ms, còn `DETACH` thường chỉ 3 tới 33 ms (có lần lên 282 ms khi phải chờ khóa). Quan trọng hơn thời gian: `DELETE` để lại 264.867 dòng chết cho `VACUUM` dọn, `DETACH` thì không, và khoảng cách càng lớn khi bảng càng lớn. Sau khi tách, `perf.orders_2023` trở thành một bảng độc lập: bạn có thể sao lưu nó (Ngày 30 học `pg_dump`) rồi `DROP TABLE`, hoặc gắn lại khi cần:
+Qua nhiều lần chạy trên máy tác giả, `DELETE` mất từ 210 tới 740 ms, còn `DETACH` thường chỉ 3 tới 33 ms (có lần lên 282 ms khi phải chờ khóa). Quan trọng hơn thời gian: `DELETE` để lại 264.867 dòng chết cho `VACUUM` dọn, `DETACH` thì không, và khoảng cách càng lớn khi bảng càng lớn. Sau khi tách, `perf.orders_2023` trở thành một bảng độc lập: bạn có thể sao lưu nó ([Ngày 30](30-database-security.md) học `pg_dump`) rồi `DROP TABLE`, hoặc gắn lại khi cần:
 
 ```sql
 SELECT count(*) FROM perf.orders_by_year;   -- 735133: không còn đơn 2023
@@ -686,7 +686,7 @@ DROP TABLE hash_thieu;
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: SQL và dữ liệu lớn** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: SQL và dữ liệu lớn**](../exercises/big-data-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

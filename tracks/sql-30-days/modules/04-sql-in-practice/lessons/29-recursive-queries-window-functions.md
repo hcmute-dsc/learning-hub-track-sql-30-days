@@ -102,9 +102,9 @@ ham(...) OVER (
 - `OVER ()` rỗng: cửa sổ là **toàn bộ kết quả** (sau WHERE).
 - `PARTITION BY`: chia thành nhóm, mỗi dòng chỉ nhìn thấy nhóm của nó. Giống GROUP BY nhưng không gộp dòng.
 - `ORDER BY` trong `OVER`: thứ tự các dòng trong nhóm. Cần cho xếp hạng, lũy kế, LAG/LEAD. Nó không quyết định thứ tự in kết quả, đó vẫn là việc của `ORDER BY` cuối câu.
-- Khung (frame): trong nhóm đã sắp xếp, dòng nào được đưa vào phép tính cho dòng hiện tại. Học kỹ ở mục 5.
+- Khung (frame): trong nhóm đã sắp xếp, dòng nào được đưa vào phép tính cho dòng hiện tại. Học kỹ ở [mục 5](#5-khung-frame-rows-và-range).
 
-Ví dụ tính tỷ trọng mỗi đơn trong tổng chi tiêu của khách. Truy vấn dùng một CTE `order_totals` tính tổng tiền từng đơn (CTE đã học ở Ngày 11):
+Ví dụ tính tỷ trọng mỗi đơn trong tổng chi tiêu của khách. Truy vấn dùng một CTE `order_totals` tính tổng tiền từng đơn (CTE đã học ở [Ngày 11](../../02-aggregation-and-joins/lessons/11-subquery.md)):
 
 ```sql
 WITH order_totals AS (
@@ -148,7 +148,7 @@ Vị trí của window function trong thứ tự thực thi logic (bổ sung cho
 FROM → WHERE → GROUP BY → HAVING → window function → SELECT (đặt alias) → DISTINCT → ORDER BY → LIMIT
 ```
 
-Hệ quả: không dùng window function trong WHERE, GROUP BY, HAVING được (mục 9), nhưng dùng được trong ORDER BY cuối câu.
+Hệ quả: không dùng window function trong WHERE, GROUP BY, HAVING được ([mục 9](#9-top-n-mỗi-nhóm)), nhưng dùng được trong ORDER BY cuối câu.
 
 ### 3. Hàm xếp hạng: ROW_NUMBER, RANK, DENSE_RANK, NTILE
 
@@ -408,7 +408,7 @@ ORDER BY thang;
 | ... | ... | ... | ... | ... |
 | 2025-12 | 49661000 | 40762500 | NULL | 21.8 |
 
-(... tổng 12 dòng.) Tháng 1 không có tháng trước nên `LAG` là NULL, và phép tính tăng trưởng cũng NULL theo (NULL lan truyền như đã học ở Ngày 3). Con số +2971% của tháng 4 là thật: tháng 3 chỉ có một đơn 1,38 triệu. Đây là lý do báo cáo thật thường xem kèm trung bình trượt chứ không chỉ % tăng trưởng.
+(... tổng 12 dòng.) Tháng 1 không có tháng trước nên `LAG` là NULL, và phép tính tăng trưởng cũng NULL theo (NULL lan truyền như đã học ở [Ngày 3](../../01-foundations/lessons/03-select-where.md)). Con số +2971% của tháng 4 là thật: tháng 3 chỉ có một đơn 1,38 triệu. Đây là lý do báo cáo thật thường xem kèm trung bình trượt chứ không chỉ % tăng trưởng.
 
 `LAG` cũng hay dùng kèm `PARTITION BY` để so sánh trong từng nhóm. Số ngày giữa hai lần mua liên tiếp của khách 1 và khách 6:
 
@@ -482,7 +482,7 @@ LINE 5: WHERE ROW_NUMBER() OVER (PARTITION BY category_id ORDER BY p...
               ^
 ```
 
-WHERE chạy **trước** window function (xem thứ tự ở mục 2), nên lúc lọc thì cột `rn` chưa tồn tại. Cách làm đúng: tính số thứ tự trong một CTE (hoặc subquery trong FROM), rồi lọc ở truy vấn bên ngoài.
+WHERE chạy **trước** window function (xem thứ tự ở [mục 2](#2-cú-pháp-over-partition-by-order-by-khung)), nên lúc lọc thì cột `rn` chưa tồn tại. Cách làm đúng: tính số thứ tự trong một CTE (hoặc subquery trong FROM), rồi lọc ở truy vấn bên ngoài.
 
 ```sql
 WITH doanh_thu_sp AS (
@@ -527,7 +527,7 @@ ORDER BY xh.category_id, xh.rn;
 Chọn hàm nào cho top-N?
 
 - `ROW_NUMBER()`: luôn đúng N dòng mỗi nhóm, dòng bằng điểm bị cắt theo cột phụ.
-- `RANK()` hoặc `DENSE_RANK()`: giữ mọi dòng đồng hạng, nên một nhóm có thể ra nhiều hơn N dòng. Bài tập 7 dùng cách này.
+- `RANK()` hoặc `DENSE_RANK()`: giữ mọi dòng đồng hạng, nên một nhóm có thể ra nhiều hơn N dòng. [Bài tập 7](../exercises/recursive-queries-window-functions-exercises/statement.md) dùng cách này.
 
 > **Ghi chú dialect:** Snowflake, BigQuery và DuckDB có mệnh đề `QUALIFY` để lọc kết quả window function mà không cần CTE. PostgreSQL, MySQL và SQL Server không có `QUALIFY`, nên dùng CTE như trên.
 
@@ -565,7 +565,7 @@ ORDER BY hang, p.category_id;
 
 ### 11. Ý tưởng: phần neo, phần đệ quy, điều kiện dừng
 
-CTE thường (Ngày 11) là một truy vấn có tên. CTE đệ quy là một CTE **tham chiếu tới chính nó**, gồm ba phần:
+CTE thường ([Ngày 11](../../02-aggregation-and-joins/lessons/11-subquery.md)) là một truy vấn có tên. CTE đệ quy là một CTE **tham chiếu tới chính nó**, gồm ba phần:
 
 ```text
 WITH RECURSIVE ten_cte AS (
@@ -652,7 +652,7 @@ ORDER BY duong_dan;
 
 Đọc điều kiện JOIN `c.parent_id = cay.category_id` là: "tìm các danh mục **có cha** là một dòng vừa tìm được". Đó là chiều đi **xuống** cây. Sắp xếp theo `duong_dan` giúp con đứng ngay dưới cha.
 
-`name::text` ở phần neo là bắt buộc: cột `name` có kiểu `VARCHAR(100)`, còn phép nối `||` ở phần đệ quy trả về kiểu khác. Thiếu ép kiểu sẽ báo lỗi (xem mục Lỗi thường gặp).
+`name::text` ở phần neo là bắt buộc: cột `name` có kiểu `VARCHAR(100)`, còn phép nối `||` ở phần đệ quy trả về kiểu khác. Thiếu ép kiểu sẽ báo lỗi (xem [mục Lỗi thường gặp](#lỗi-thường-gặp)).
 
 Sơ đồ dưới đây cho thấy truy vấn trên chạy qua từng vòng:
 
@@ -721,7 +721,7 @@ Sản phẩm chỉ gắn vào danh mục lá, nên "Máy tính" và "Laptop" có
 
 ### 13. Cây nhân viên: sơ đồ tổ chức và chuỗi quản lý
 
-Ở Ngày 10 bạn dùng SELF JOIN để ghép nhân viên với quản lý **trực tiếp**. Muốn đi hết mọi cấp, cần đệ quy. Sơ đồ tổ chức, thụt lề theo cấp:
+Ở [Ngày 10](../../02-aggregation-and-joins/lessons/10-join.md) bạn dùng SELF JOIN để ghép nhân viên với quản lý **trực tiếp**. Muốn đi hết mọi cấp, cần đệ quy. Sơ đồ tổ chức, thụt lề theo cấp:
 
 ```sql
 WITH RECURSIVE so_do AS (
@@ -952,7 +952,7 @@ Về `UNION` thay cho `UNION ALL`: `UNION` loại dòng trùng nên đôi khi ch
 
 ## Lỗi thường gặp
 
-**1. Dùng window function trong WHERE.** Báo lỗi `window functions are not allowed in WHERE` (mục 9). Tính trong CTE rồi lọc ở ngoài.
+**1. Dùng window function trong WHERE.** Báo lỗi `window functions are not allowed in WHERE` ([mục 9](#9-top-n-mỗi-nhóm)). Tính trong CTE rồi lọc ở ngoài.
 
 **2. Quên PARTITION BY nên lũy kế "chảy" sang nhóm khác.**
 
@@ -985,11 +985,11 @@ ORDER BY ngay;
 | ... | ... | ... | ... | ... |
 | 1 | 37 | 2026-09-02 | 9640000 | 103692500 |
 
-Đây là lũy kế chung của hai khách, không phải của từng khách. Cách đúng: `OVER (PARTITION BY customer_id ORDER BY ngay)` như mục 4.
+Đây là lũy kế chung của hai khách, không phải của từng khách. Cách đúng: `OVER (PARTITION BY customer_id ORDER BY ngay)` như [mục 4](#4-hàm-tổng-hợp-có-order-by-lũy-kế).
 
-**3. Lũy kế theo khung mặc định khi ORDER BY có giá trị trùng.** Hai đơn cùng ngày nhận cùng một số lũy kế (mục 5). Ghi rõ `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` và thêm cột phụ vào ORDER BY.
+**3. Lũy kế theo khung mặc định khi ORDER BY có giá trị trùng.** Hai đơn cùng ngày nhận cùng một số lũy kế ([mục 5](#5-khung-frame-rows-và-range)). Ghi rõ `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` và thêm cột phụ vào ORDER BY.
 
-**4. `LAST_VALUE` trả về chính dòng hiện tại.** Do khung mặc định dừng ở CURRENT ROW (mục 8). Mở khung tới `UNBOUNDED FOLLOWING` hoặc dùng `FIRST_VALUE` với thứ tự ngược.
+**4. `LAST_VALUE` trả về chính dòng hiện tại.** Do khung mặc định dừng ở CURRENT ROW ([mục 8](#8-firstvalue-lastvalue-và-bẫy-khung)). Mở khung tới `UNBOUNDED FOLLOWING` hoặc dùng `FIRST_VALUE` với thứ tự ngược.
 
 **5. `ROW_NUMBER` cho kết quả khác nhau giữa các lần chạy.** Khi ORDER BY có giá trị bằng nhau, thứ tự giữa chúng không xác định. Luôn thêm cột phụ duy nhất (id, tên) vào cuối ORDER BY.
 
@@ -1034,15 +1034,15 @@ SELECT category_id, name FROM cay_con;
 | --- | --- |
 | 1 | Máy tính |
 
-Chỉ ra đúng một dòng vì "Máy tính" là gốc, không có cha. Không báo lỗi, nên rất dễ bỏ qua. Đối chiếu với bảng chiều JOIN ở mục 13.
+Chỉ ra đúng một dòng vì "Máy tính" là gốc, không có cha. Không báo lỗi, nên rất dễ bỏ qua. Đối chiếu với bảng chiều JOIN ở [mục 13](#13-cây-nhân-viên-sơ-đồ-tổ-chức-và-chuỗi-quản-lý).
 
-**8. Không có điều kiện dừng hoặc không chống vòng lặp.** Với dữ liệu có thể có vòng (đồ thị, dữ liệu nhập tay), luôn dùng mảng đường đi hoặc `CYCLE`, và đặt `statement_timeout` khi thử nghiệm (mục 14).
+**8. Không có điều kiện dừng hoặc không chống vòng lặp.** Với dữ liệu có thể có vòng (đồ thị, dữ liệu nhập tay), luôn dùng mảng đường đi hoặc `CYCLE`, và đặt `statement_timeout` khi thử nghiệm ([mục 14](#14-chống-vòng-lặp-vô-hạn)).
 
 ---
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Window function và truy vấn đệ quy** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Window function và truy vấn đệ quy**](../exercises/recursive-queries-window-functions-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

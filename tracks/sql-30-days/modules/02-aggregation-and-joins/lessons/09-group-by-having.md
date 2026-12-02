@@ -19,7 +19,7 @@ authors:
 license: "MIT"
 ---
 
-> **Tóm tắt:** Ngày 8 bạn đã tính một con số cho cả bảng (tổng số đơn, tổng tiền). Hôm nay bạn chia các dòng thành từng nhóm bằng `GROUP BY` để có một con số cho mỗi nhóm (số đơn của mỗi khách, số đơn mỗi tháng), rồi lọc các nhóm bằng `HAVING`. Cuối bài là thứ tự thực thi logic đầy đủ của câu `SELECT`, chìa khóa để hiểu vì sao WHERE và HAVING khác nhau.
+> **Tóm tắt:** [Ngày 8](08-aggregate-functions.md) bạn đã tính một con số cho cả bảng (tổng số đơn, tổng tiền). Hôm nay bạn chia các dòng thành từng nhóm bằng `GROUP BY` để có một con số cho mỗi nhóm (số đơn của mỗi khách, số đơn mỗi tháng), rồi lọc các nhóm bằng `HAVING`. Cuối bài là thứ tự thực thi logic đầy đủ của câu `SELECT`, chìa khóa để hiểu vì sao WHERE và HAVING khác nhau.
 
 **Sau bài này bạn có thể:**
 
@@ -34,7 +34,7 @@ Mọi ví dụ chạy trên bộ dữ liệu DSC Shop. Nếu chưa dựng môi t
 
 ## 1. Từ một con số đến một con số cho mỗi nhóm
 
-Ở Ngày 8, hàm tổng hợp gom cả bảng thành một dòng:
+Ở [Ngày 8](08-aggregate-functions.md), hàm tổng hợp gom cả bảng thành một dòng:
 
 ```sql
 SELECT COUNT(*) AS so_don
@@ -164,7 +164,7 @@ Chỉ những tổ hợp thật sự xuất hiện trong dữ liệu mới thàn
 
 ## 4. GROUP BY theo biểu thức
 
-Bạn không bắt buộc nhóm theo một cột có sẵn. Nhóm theo một biểu thức cũng được, rất hay dùng với ngày tháng (đã học `EXTRACT`, `DATE_TRUNC` ở Ngày 5).
+Bạn không bắt buộc nhóm theo một cột có sẵn. Nhóm theo một biểu thức cũng được, rất hay dùng với ngày tháng (đã học `EXTRACT`, `DATE_TRUNC` ở [Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)).
 
 Số đơn mỗi năm:
 
@@ -205,7 +205,7 @@ LIMIT 5;
 
 ## 5. NULL tạo thành một nhóm riêng
 
-Ở Ngày 3 bạn biết `NULL = NULL` không cho ra TRUE. Riêng với `GROUP BY`, mọi giá trị NULL được gom chung vào một nhóm. Xem số khách theo thành phố:
+Ở [Ngày 3](../../01-foundations/lessons/03-select-where.md) bạn biết `NULL = NULL` không cho ra TRUE. Riêng với `GROUP BY`, mọi giá trị NULL được gom chung vào một nhóm. Xem số khách theo thành phố:
 
 ```sql
 SELECT city,
@@ -232,9 +232,9 @@ ORDER BY so_khach DESC, city;
 Hai điều rút ra:
 
 - Hai khách không có `city` nằm chung nhóm `NULL`.
-- `GROUP BY` so sánh chính xác từng ký tự. `TP. Hồ Chí Minh`, `Hồ Chí Minh`, `TP.HCM` là ba nhóm khác nhau, `Đà Nẵng` và `đà nẵng` cũng vậy. Dữ liệu bẩn làm báo cáo sai, nên nhóm theo biểu thức đã làm sạch (bạn đã luyện ở Ngày 5) trước khi tin vào con số.
+- `GROUP BY` so sánh chính xác từng ký tự. `TP. Hồ Chí Minh`, `Hồ Chí Minh`, `TP.HCM` là ba nhóm khác nhau, `Đà Nẵng` và `đà nẵng` cũng vậy. Dữ liệu bẩn làm báo cáo sai, nên nhóm theo biểu thức đã làm sạch (bạn đã luyện ở [Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)) trước khi tin vào con số.
 
-Cột `co_sdt` nhắc lại bài Ngày 8: `COUNT(*)` đếm mọi dòng của nhóm, còn `COUNT(phone)` bỏ qua dòng có `phone` là NULL.
+Cột `co_sdt` nhắc lại bài [Ngày 8](08-aggregate-functions.md): `COUNT(*)` đếm mọi dòng của nhóm, còn `COUNT(phone)` bỏ qua dòng có `phone` là NULL.
 
 ## 6. HAVING: lọc nhóm sau khi nhóm
 
@@ -323,11 +323,11 @@ Quy tắc thực hành: điều kiện trên cột thường (`status`, `order_d
 
 ## 8. Thứ tự thực thi logic đầy đủ
 
-Ở Ngày 3 bạn đã biết database xử lý `FROM` → `WHERE` → `SELECT`. Giờ có thêm nhóm, thứ tự đầy đủ là:
+Ở [Ngày 3](../../01-foundations/lessons/03-select-where.md) bạn đã biết database xử lý `FROM` → `WHERE` → `SELECT`. Giờ có thêm nhóm, thứ tự đầy đủ là:
 
 | Bước | Mệnh đề | Làm gì |
 | --- | --- | --- |
-| 1 | `FROM` (và `JOIN`, Ngày 10) | Lấy bảng nguồn |
+| 1 | `FROM` (và `JOIN`, [Ngày 10](10-join.md)) | Lấy bảng nguồn |
 | 2 | `WHERE` | Lọc từng dòng |
 | 3 | `GROUP BY` | Gom dòng thành nhóm |
 | 4 | `HAVING` | Lọc từng nhóm |
@@ -336,9 +336,9 @@ Quy tắc thực hành: điều kiện trên cột thường (`status`, `order_d
 | 7 | `ORDER BY` | Sắp xếp |
 | 8 | `LIMIT` / `OFFSET` | Cắt lấy một phần |
 
-Đây là thứ tự logic, tức là kết quả luôn giống như khi chạy theo thứ tự này. Bên trong, database có thể làm khác đi để chạy nhanh hơn (bạn sẽ thấy ở Ngày 20).
+Đây là thứ tự logic, tức là kết quả luôn giống như khi chạy theo thứ tự này. Bên trong, database có thể làm khác đi để chạy nhanh hơn (bạn sẽ thấy ở [Ngày 20](../../03-database-objects/lessons/20-query-performance.md)).
 
-Sơ đồ dưới đây đi theo truy vấn ở mục 7:
+Sơ đồ dưới đây đi theo truy vấn ở [mục 7](#7-where-và-having-dùng-cùng-nhau):
 
 ![Thứ tự thực thi logic của câu SELECT có GROUP BY, minh họa bằng truy vấn đếm đơn mỗi khách trên bảng orders. Câu lệnh viết theo thứ tự SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, nhưng database xử lý: 1 FROM lấy bảng orders, 40 dòng; 2 WHERE status khác 'cancelled' lọc từng dòng, còn 37 dòng; hai bước này chạy trước khi nhóm. Sau đó 3 GROUP BY customer_id gom thành 16 nhóm; 4 HAVING COUNT(*) >= 3 lọc từng nhóm, còn 4 nhóm; 5 SELECT tính COUNT(*) và đặt tên so_don; 6 ORDER BY so_don DESC sắp xếp. WHERE chạy khi chưa có nhóm nên không lọc được SUM(), COUNT(); HAVING chạy sau GROUP BY nên lọc được theo hàm tổng hợp.](../../../assets/img/thu-tu-thuc-thi.png#gh-light-mode-only)
 ![Thứ tự thực thi logic của câu SELECT có GROUP BY, minh họa bằng truy vấn đếm đơn mỗi khách trên bảng orders. Câu lệnh viết theo thứ tự SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, nhưng database xử lý: 1 FROM lấy bảng orders, 40 dòng; 2 WHERE status khác 'cancelled' lọc từng dòng, còn 37 dòng; hai bước này chạy trước khi nhóm. Sau đó 3 GROUP BY customer_id gom thành 16 nhóm; 4 HAVING COUNT(*) >= 3 lọc từng nhóm, còn 4 nhóm; 5 SELECT tính COUNT(*) và đặt tên so_don; 6 ORDER BY so_don DESC sắp xếp. WHERE chạy khi chưa có nhóm nên không lọc được SUM(), COUNT(); HAVING chạy sau GROUP BY nên lọc được theo hàm tổng hợp.](../../../assets/img/thu-tu-thuc-thi-dark.png#gh-dark-mode-only)
@@ -416,7 +416,7 @@ Dòng có `channel` là NULL chính là dòng tổng của mọi nhóm. Bạn ch
 
 ## Lỗi thường gặp
 
-**1. Chọn cột không nằm trong GROUP BY.** Đã gặp ở mục 2. Hỏi lại bản thân: "mỗi nhóm có đúng một giá trị cho cột này không?". Nếu không, đưa cột đó vào `GROUP BY` hoặc bọc trong hàm tổng hợp.
+**1. Chọn cột không nằm trong GROUP BY.** Đã gặp ở [mục 2](#2-quy-tắc-vàng-cột-trong-select-phải-đại-diện-được-cho-cả-nhóm). Hỏi lại bản thân: "mỗi nhóm có đúng một giá trị cho cột này không?". Nếu không, đưa cột đó vào `GROUP BY` hoặc bọc trong hàm tổng hợp.
 
 **2. Dùng hàm tổng hợp trong WHERE.** `WHERE COUNT(*) >= 3` lỗi `aggregate functions are not allowed in WHERE`. Chuyển điều kiện sang `HAVING`.
 
@@ -453,13 +453,13 @@ GROUP BY status;
 
 Muốn có thứ tự, luôn viết `ORDER BY`.
 
-**5. Dùng alias trong HAVING.** Đã gặp ở mục 8: `HAVING so_don >= 3` lỗi trong PostgreSQL. Viết lại biểu thức `HAVING COUNT(*) >= 3`.
+**5. Dùng alias trong HAVING.** Đã gặp ở [mục 8](#8-thứ-tự-thực-thi-logic-đầy-đủ): `HAVING so_don >= 3` lỗi trong PostgreSQL. Viết lại biểu thức `HAVING COUNT(*) >= 3`.
 
 **6. Đặt điều kiện trên cột thường vào HAVING.** Lọc `status`, `order_date` ở `WHERE` để database nhóm ít dòng hơn và câu lệnh dễ đọc hơn. `HAVING` chỉ dành cho điều kiện trên nhóm.
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Nhóm dữ liệu với GROUP BY và HAVING** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Nhóm dữ liệu với GROUP BY và HAVING**](../exercises/group-by-having-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 
@@ -476,4 +476,4 @@ Phần bài tập của bài này nằm ở bài tập **Bài tập: Nhóm dữ 
 
 - [PostgreSQL: GROUP BY và HAVING](https://www.postgresql.org/docs/16/queries-table-expressions.html#QUERIES-GROUP)
 - [PostgreSQL: GROUPING SETS, CUBE, ROLLUP](https://www.postgresql.org/docs/16/queries-table-expressions.html#QUERIES-GROUPING-SETS)
-- [Luỹ kế của bạn sai ngay dòng đầu: window function, RANGE và cái mặc định ít ai đọc](https://tiennhm.io.vn/blog/window-function-vs-group-by) — GROUP BY gom 200.000 dòng thành 200, window function giữ nguyên cả 200.000 mà vẫn có số tổng của nhóm (window function học ở Ngày 29).
+- [Luỹ kế của bạn sai ngay dòng đầu: window function, RANGE và cái mặc định ít ai đọc](https://tiennhm.io.vn/blog/window-function-vs-group-by) — GROUP BY gom 200.000 dòng thành 200, window function giữ nguyên cả 200.000 mà vẫn có số tổng của nhóm (window function học ở [Ngày 29](../../04-sql-in-practice/lessons/29-recursive-queries-window-functions.md)).

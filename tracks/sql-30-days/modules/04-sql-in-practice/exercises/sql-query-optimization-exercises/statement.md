@@ -73,7 +73,7 @@ Nếu cần thông tin khách, viết `JOIN customers c ON c.customer_id = o.cus
 
 ### Vận dụng
 
-**Bài 3.** Trên DSC Shop, tìm sản phẩm bán chạy nhất (theo tổng số lượng, không tính đơn `cancelled`) **của từng danh mục**. Nếu nhiều sản phẩm đồng hạng thì lấy hết. Không dùng window function (sẽ học ở Ngày 29).
+**Bài 3.** Trên DSC Shop, tìm sản phẩm bán chạy nhất (theo tổng số lượng, không tính đơn `cancelled`) **của từng danh mục**. Nếu nhiều sản phẩm đồng hạng thì lấy hết. Không dùng window function (sẽ học ở [Ngày 29](../../lessons/29-recursive-queries-window-functions.md)).
 
 > Gợi ý: Tổng hợp số lượng theo sản phẩm trong một CTE, rồi so mỗi sản phẩm với `MAX` của danh mục chứa nó.
 
@@ -114,7 +114,7 @@ Kết quả:
 | Tai nghe & Loa | Tai nghe AirPods Pro 2 | 3 |
 | Tai nghe & Loa | Tai nghe Sony WH-1000XM5 | 3 |
 
-Lỗi hay gặp là viết `GROUP BY danh_muc, san_pham ORDER BY so_luong DESC LIMIT 10`: đó là 10 cặp bán chạy nhất **toàn cửa hàng**, không phải sản phẩm đứng đầu **mỗi** danh mục. CTE `ban` được tính một lần, subquery tương quan chỉ chạy trên kết quả nhỏ đã tổng hợp. Ngày 29 sẽ viết gọn hơn bằng `RANK() OVER (PARTITION BY category_id ...)`. Trên dữ liệu lớn, index giúp nhất cho truy vấn này là index trên cột nối `order_items(product_id)` (DSC Shop đã có); partition theo danh mục thì không giúp, vì truy vấn cần mọi danh mục.
+Lỗi hay gặp là viết `GROUP BY danh_muc, san_pham ORDER BY so_luong DESC LIMIT 10`: đó là 10 cặp bán chạy nhất **toàn cửa hàng**, không phải sản phẩm đứng đầu **mỗi** danh mục. CTE `ban` được tính một lần, subquery tương quan chỉ chạy trên kết quả nhỏ đã tổng hợp. [Ngày 29](../../lessons/29-recursive-queries-window-functions.md) sẽ viết gọn hơn bằng `RANK() OVER (PARTITION BY category_id ...)`. Trên dữ liệu lớn, index giúp nhất cho truy vấn này là index trên cột nối `order_items(product_id)` (DSC Shop đã có); partition theo danh mục thì không giúp, vì truy vấn cần mọi danh mục.
 
 </details>
 
@@ -284,7 +284,7 @@ Kết quả (giống câu gốc):
 
 (... tổng 18 dòng)
 
-Với `LEFT JOIN`, khách chưa có đơn vẫn có **một** dòng, các cột của `orders` là `NULL`. `COUNT(*)` đếm dòng nên cho 1; `COUNT(o.order_id)` bỏ qua `NULL` nên cho 0 (Ngày 8). Kiểm chứng với khách 15, 16, 17:
+Với `LEFT JOIN`, khách chưa có đơn vẫn có **một** dòng, các cột của `orders` là `NULL`. `COUNT(*)` đếm dòng nên cho 1; `COUNT(o.order_id)` bỏ qua `NULL` nên cho 0 ([Ngày 8](../../../02-aggregation-and-joins/lessons/08-aggregate-functions.md)). Kiểm chứng với khách 15, 16, 17:
 
 ```sql
 SELECT c.customer_id, c.full_name, COUNT(*) AS so_don

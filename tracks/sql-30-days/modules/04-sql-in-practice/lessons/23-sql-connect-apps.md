@@ -143,7 +143,7 @@ print(row)
 {'customer_id': 2, 'full_name': 'Trần Thị Bình', 'city': 'Hà Nội'}
 ```
 
-Chú ý dấu phẩy trong `("binh.tran@gmail.com",)`: tuple một phần tử phải có dấu phẩy, thiếu là lỗi (xem mục Lỗi thường gặp).
+Chú ý dấu phẩy trong `("binh.tran@gmail.com",)`: tuple một phần tử phải có dấu phẩy, thiếu là lỗi (xem [mục Lỗi thường gặp](#lỗi-thường-gặp)).
 
 ### Node.js với pg
 
@@ -390,7 +390,7 @@ if __name__ == "__main__":
     pool.close()
 ```
 
-Code này COMMIT thật vào `shop`. Kết quả dưới đây chạy trên dữ liệu gốc: trước khi chạy, hãy chạy lại hai file init (mục "Làm lại từ đầu" trong [setup/README.md](../../../setup/README.md)).
+Code này COMMIT thật vào `shop`. Kết quả dưới đây chạy trên dữ liệu gốc: trước khi chạy, hãy chạy lại hai file init (mục "Làm lại từ đầu" trong [setup/README.md](../../../setup/README.md#làm-lại-từ-đầu)).
 
 ```text
 Đơn mới: 41
@@ -410,7 +410,7 @@ Kiểm tra lại trong psql:
 
 Mấu chốt là `cur.rowcount`: số dòng câu lệnh vừa tác động (trong psql chính là con số ở `UPDATE 1` hay `UPDATE 0`). Câu UPDATE có điều kiện không bao giờ báo lỗi khi hết hàng, nó chỉ sửa 0 dòng. Nếu code không kiểm tra `rowcount`, đơn hàng vẫn được tạo dù kho không bị trừ. Đây là việc "tự kiểm tra `UPDATE 0`" mà [Ngày 16](../../03-database-objects/lessons/16-transactions-acid.md) đã hẹn. Node.js dùng `result.rowCount` tương tự.
 
-Điều kiện `stock_quantity >= %s` nằm ngay trong câu UPDATE là có chủ đích. Nếu viết kiểu "SELECT xem tồn kho, rồi if đủ thì UPDATE", hai request đồng thời có thể cùng thấy còn 1 sản phẩm và cùng trừ (lost update, Ngày 16). Một câu UPDATE có điều kiện thì PostgreSQL khóa dòng và kiểm tra lại, không bị lỗi này.
+Điều kiện `stock_quantity >= %s` nằm ngay trong câu UPDATE là có chủ đích. Nếu viết kiểu "SELECT xem tồn kho, rồi if đủ thì UPDATE", hai request đồng thời có thể cùng thấy còn 1 sản phẩm và cùng trừ (lost update, [Ngày 16](../../03-database-objects/lessons/16-transactions-acid.md)). Một câu UPDATE có điều kiện thì PostgreSQL khóa dòng và kiểm tra lại, không bị lỗi này.
 
 ### Node.js
 
@@ -515,7 +515,7 @@ with psycopg.connect(DSN) as conn:
     print("Tồn kho mới:", run_with_retry(conn, restock))
 ```
 
-Chạy trên dữ liệu gốc (chuột G102 còn 60). Nếu bạn vừa chạy `place_order` ở trên thì G102 chỉ còn 58, nên hãy chạy lại hai file init trước (mục "Làm lại từ đầu" trong [setup/README.md](../../../setup/README.md)):
+Chạy trên dữ liệu gốc (chuột G102 còn 60). Nếu bạn vừa chạy `place_order` ở trên thì G102 chỉ còn 58, nên hãy chạy lại hai file init trước (mục "Làm lại từ đầu" trong [setup/README.md](../../../setup/README.md#làm-lại-từ-đầu)):
 
 ```text
 Lần 1: 40001 could not serialize access due to concurrent update
@@ -555,9 +555,9 @@ Kết quả dưới đây chạy trên dữ liệu gốc (chạy lại hai file 
 Lỗi: 23514 Sản phẩm 3 không đủ hàng hoặc đã ngừng bán
 ```
 
-Mã lỗi `23514` chính là `ERRCODE = 'check_violation'` mà procedure tự gắn khi `RAISE EXCEPTION`, nên code bắt đúng lỗi bằng `errors.CheckViolation` thay vì đọc chuỗi thông báo. Node.js tương tự: `const { rows } = await pool.query('CALL place_order($1, $2, $3, NULL)', [16, 16, 2])` trả về `rows[0].o_order_id`. Cần tạo procedure ở Ngày 17 trước khi chạy đoạn này.
+Mã lỗi `23514` chính là `ERRCODE = 'check_violation'` mà procedure tự gắn khi `RAISE EXCEPTION`, nên code bắt đúng lỗi bằng `errors.CheckViolation` thay vì đọc chuỗi thông báo. Node.js tương tự: `const { rows } = await pool.query('CALL place_order($1, $2, $3, NULL)', [16, 16, 2])` trả về `rows[0].o_order_id`. Cần tạo procedure ở [Ngày 17](../../03-database-objects/lessons/17-stored-procedures-functions.md) trước khi chạy đoạn này.
 
-Code ở trên đã ghi dữ liệu vào `shop`. Muốn đưa dữ liệu về như cũ, chạy lại hai file init (mục "Làm lại từ đầu" trong [setup/README.md](../../../setup/README.md)).
+Code ở trên đã ghi dữ liệu vào `shop`. Muốn đưa dữ liệu về như cũ, chạy lại hai file init (mục "Làm lại từ đầu" trong [setup/README.md](../../../setup/README.md#làm-lại-từ-đầu)).
 
 ## Xử lý lỗi
 
@@ -789,7 +789,7 @@ customers = session.scalars(
 ).all()
 ```
 
-Cách phát hiện: bật log SQL của ORM (SQLAlchemy `echo=True`, Prisma `log: ['query']`) và đếm số câu SQL cho một request. Thấy cùng một câu lặp đi lặp lại chỉ khác tham số là N+1. Ngày 28 sẽ bàn thêm về tối ưu truy vấn.
+Cách phát hiện: bật log SQL của ORM (SQLAlchemy `echo=True`, Prisma `log: ['query']`) và đếm số câu SQL cho một request. Thấy cùng một câu lặp đi lặp lại chỉ khác tham số là N+1. [Ngày 28](28-sql-query-optimization.md) sẽ bàn thêm về tối ưu truy vấn.
 
 Một việc nữa ORM và các công cụ như Alembic, Prisma Migrate, Flyway hay làm: quản lý migration, tức mỗi thay đổi schema (thêm cột, thêm index) là một file SQL có số phiên bản, lưu trong git và chạy theo thứ tự trên mọi môi trường. Như vậy không ai phải sửa schema bằng tay trên server.
 
@@ -844,7 +844,7 @@ Dùng `with psycopg.connect(...)` hoặc `with conn.transaction():` để khỏi
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Kết nối SQL từ ứng dụng** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Kết nối SQL từ ứng dụng**](../exercises/sql-connect-apps-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 
