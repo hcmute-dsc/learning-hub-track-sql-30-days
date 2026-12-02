@@ -165,18 +165,21 @@ CONTEXT:  COPY customers, line 1
 
 Cách sửa đơn giản nhất là mở file bằng Excel hoặc VS Code rồi lưu lại dạng "CSV UTF-8". Hoặc chuyển mã bằng `iconv` rồi đẩy thẳng vào `\copy ... FROM STDIN`:
 
-```sh
+```powershell os=windows
+docker compose exec db bash
+# Hai dòng dưới gõ trong shell của container (dấu nhắc đổi thành root@...)
+iconv -f UTF-16 -t UTF-8 /data/customers_utf16.csv | psql -U postgres -d sql_challenge -c "\copy customers (full_name, email, phone, city, birth_date) FROM STDIN WITH (FORMAT csv, HEADER true)"
+exit
+```
+
+```bash os=macos,linux
 docker compose exec -T db sh -c "iconv -f UTF-16 -t UTF-8 /data/customers_utf16.csv | psql -U postgres -d sql_challenge -c \"\\copy customers (full_name, email, phone, city, birth_date) FROM STDIN WITH (FORMAT csv, HEADER true)\""
 ```
 
+PowerShell thoát dấu nháy kép theo cách khác bash, nên trên Windows ta mở shell bên trong container rồi mới chạy `iconv`. Kết quả:
+
 ```text
 COPY 1
-```
-
-Lệnh trên viết cho Git Bash, macOS hoặc Linux; PowerShell thoát dấu nháy kép theo cách khác. Trên PowerShell, cách đơn giản nhất là mở shell bên trong container (`docker compose exec db bash`) rồi chạy:
-
-```sh
-iconv -f UTF-16 -t UTF-8 /data/customers_utf16.csv | psql -U postgres -d sql_challenge -c "\copy customers (full_name, email, phone, city, birth_date) FROM STDIN WITH (FORMAT csv, HEADER true)"
 ```
 
 Với file mã hóa một byte như Windows-1252 hay LATIN1, chỉ cần thêm `ENCODING 'WIN1252'` hoặc `ENCODING 'LATIN1'` vào `WITH (...)`, PostgreSQL tự chuyển sang UTF-8.
