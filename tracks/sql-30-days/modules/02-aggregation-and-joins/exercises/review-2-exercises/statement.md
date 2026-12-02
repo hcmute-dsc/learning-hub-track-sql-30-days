@@ -267,7 +267,7 @@ Kết quả:
 | Đỗ Minh Tuấn | Nhân viên bán hàng | Lê Thị Hạnh | 5 | 63401000 |
 | Kiều Anh Thư | Thực tập sinh bán hàng | Phạm Thị Thu | 1 | 1640000 |
 
-Bảng `employees` xuất hiện hai lần với hai alias khác nhau (`e` là nhân viên, `m` là quản lý): đó là SELF JOIN của Ngày 10. `ILIKE` để không phân biệt hoa thường.
+Bảng `employees` xuất hiện hai lần với hai alias khác nhau (`e` là nhân viên, `m` là quản lý): đó là SELF JOIN của [Ngày 10](../../lessons/10-join.md). `ILIKE` để không phân biệt hoa thường.
 
 </details>
 
@@ -300,7 +300,7 @@ Kết quả (cả hai cách):
 | 16 | Tạ Quang Sơn | 2025-11-20 |
 | 17 | Châu Ngọc Trâm | 2026-01-15 |
 
-Ở cách `LEFT JOIN`, điều kiện `IS NULL` phải đặt trên một cột **không thể** `NULL` khi ghép được, như khóa chính `o.order_id`. Dùng `EXCEPT` (Ngày 12) cũng ra đúng `customer_id` 16 và 17, nhưng chỉ trả về cột đem so sánh.
+Ở cách `LEFT JOIN`, điều kiện `IS NULL` phải đặt trên một cột **không thể** `NULL` khi ghép được, như khóa chính `o.order_id`. Dùng `EXCEPT` ([Ngày 12](../../lessons/12-union-intersect.md)) cũng ra đúng `customer_id` 16 và 17, nhưng chỉ trả về cột đem so sánh.
 
 </details>
 
@@ -350,7 +350,7 @@ Kết quả của cách thứ hai:
 | 11 | Lý Thanh Mai | 1 | 1 |
 | 18 | Mai Đức Uy | 1 | 1 |
 
-Cách `INTERSECT` trả đúng 11 khách này (hai cột đầu). Khách 5 và 12 có cả hai kênh nếu tính cả đơn bị hủy, nhưng đơn online của họ đã hủy nên bị loại. Cách `HAVING COUNT(DISTINCT channel) = 2` chạy được ở mọi hệ quản trị, kể cả MySQL cũ không có `INTERSECT`. Hai cột đếm dùng `SUM(CASE ...)` thay cho `COUNT(*) FILTER (...)` vì MySQL và SQL Server không có `FILTER` (Ngày 13); trên PostgreSQL viết bằng `FILTER` cũng được.
+Cách `INTERSECT` trả đúng 11 khách này (hai cột đầu). Khách 5 và 12 có cả hai kênh nếu tính cả đơn bị hủy, nhưng đơn online của họ đã hủy nên bị loại. Cách `HAVING COUNT(DISTINCT channel) = 2` chạy được ở mọi hệ quản trị, kể cả MySQL cũ không có `INTERSECT`. Hai cột đếm dùng `SUM(CASE ...)` thay cho `COUNT(*) FILTER (...)` vì MySQL và SQL Server không có `FILTER` ([Ngày 13](../../lessons/13-case-when.md)); trên PostgreSQL viết bằng `FILTER` cũng được.
 
 </details>
 
@@ -453,7 +453,7 @@ ORDER BY o.order_id;
 <details>
 <summary>Đáp án</summary>
 
-Đây là lỗi **nhân dòng khi JOIN rồi SUM** (Ngày 10). Đơn 4 có 2 dòng hàng và 1 lần thanh toán: JOIN ra 2 × 1 = 2 dòng, nên khoản thanh toán bị cộng 2 lần. Đơn 12 có 2 dòng hàng và 2 lần trả góp: JOIN ra 2 × 2 = 4 dòng, mỗi dòng hàng và mỗi lần trả đều bị cộng 2 lần, nên hai con số sai giống nhau và lỗi bị che. Cách sửa: tổng hợp **từng bảng riêng** về mức đơn hàng trước, rồi mới JOIN.
+Đây là lỗi **nhân dòng khi JOIN rồi SUM** ([Ngày 10](../../lessons/10-join.md)). Đơn 4 có 2 dòng hàng và 1 lần thanh toán: JOIN ra 2 × 1 = 2 dòng, nên khoản thanh toán bị cộng 2 lần. Đơn 12 có 2 dòng hàng và 2 lần trả góp: JOIN ra 2 × 2 = 4 dòng, mỗi dòng hàng và mỗi lần trả đều bị cộng 2 lần, nên hai con số sai giống nhau và lỗi bị che. Cách sửa: tổng hợp **từng bảng riêng** về mức đơn hàng trước, rồi mới JOIN.
 
 ```sql
 WITH tien_hang AS (
@@ -546,7 +546,7 @@ Kết quả:
 <details>
 <summary>Đáp án</summary>
 
-Ý tưởng: tính số lượng bán mỗi sản phẩm trong CTE, rồi giữ sản phẩm có số lượng bằng `MAX` của **chính danh mục đó** (subquery tương quan, Ngày 11).
+Ý tưởng: tính số lượng bán mỗi sản phẩm trong CTE, rồi giữ sản phẩm có số lượng bằng `MAX` của **chính danh mục đó** (subquery tương quan, [Ngày 11](../../lessons/11-subquery.md)).
 
 ```sql
 WITH ban_theo_sp AS (
@@ -740,7 +740,7 @@ ORDER BY c.customer_id;
 | 16 | Tạ Quang Sơn | 0 |
 | 17 | Châu Ngọc Trâm | 0 |
 
-**(b)** Kết quả: 0 dòng, dù rõ ràng giám đốc chưa bán đơn nào. Cột `orders.employee_id` có `NULL` (mọi đơn online). `x NOT IN (..., NULL)` không bao giờ đúng (chỉ sai hoặc `NULL`), nên mọi nhân viên bị loại. Đây là bẫy `NOT IN` của Ngày 11. Sửa bằng `NOT EXISTS`:
+**(b)** Kết quả: 0 dòng, dù rõ ràng giám đốc chưa bán đơn nào. Cột `orders.employee_id` có `NULL` (mọi đơn online). `x NOT IN (..., NULL)` không bao giờ đúng (chỉ sai hoặc `NULL`), nên mọi nhân viên bị loại. Đây là bẫy `NOT IN` của [Ngày 11](../../lessons/11-subquery.md). Sửa bằng `NOT EXISTS`:
 
 ```sql
 SELECT e.employee_id, e.full_name, e.title
@@ -788,8 +788,8 @@ Kết quả có thêm khách 4 so với Bài C4: truy vấn này đếm cả đ�
 
 Có 17 bài (A1-A2, B1-B5, C1-C4, D1-D2, E1-E4). Tự chấm mỗi bài 1 điểm nếu kết quả của bạn khớp từng con số, không cần giống từng chữ trong câu lệnh.
 
-- **Từ 14 điểm:** sẵn sàng sang chặng 3 (index, transaction, function, trigger, view).
+- **Từ 14 điểm:** sẵn sàng sang [chặng 3](../../../03-database-objects/lessons/15-index.md) (index, transaction, function, trigger, view).
 - **10 đến 13 điểm:** ôn lại các ngày ứng với bài làm sai trước khi đi tiếp.
-- **Dưới 10 điểm:** làm lại phần bài tập của Ngày 9, 10, 11 rồi quay lại bài này.
+- **Dưới 10 điểm:** làm lại phần bài tập của [Ngày 9](../../lessons/09-group-by-having.md), [10](../../lessons/10-join.md), [11](../../lessons/11-subquery.md) rồi quay lại bài này.
 
 Nếu chỉ chọn một thói quen để mang theo: **trước khi `SUM` trên kết quả JOIN, hãy tự hỏi mỗi dòng đang đại diện cho cái gì** (một đơn? một dòng hàng? một lần thanh toán?). Phần lớn báo cáo sai trong thực tế bắt đầu từ câu hỏi này.

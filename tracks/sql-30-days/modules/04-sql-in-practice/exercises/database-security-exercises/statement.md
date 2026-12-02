@@ -168,7 +168,7 @@ SELECT check_login('binh', 'matkhau123')  AS dung,
 
 Tham số của function là giá trị, không phải đoạn code, nên `binh' --` chỉ là một tên đăng nhập lạ. Nếu ứng dụng ghép chuỗi kiểu `"... WHERE username = '" + u + "' AND password_hash = crypt('" + p + "', password_hash)"` thì với `u = "binh' --"`, phần kiểm tra mật khẩu bị biến thành chú thích và kẻ tấn công đăng nhập được tài khoản `binh` mà không cần mật khẩu.
 
-Lưu ý: `check_login` chỉ đúng với hash có prefix `$2a$` (do pgcrypto sinh). Hash `$2b$` mà thư viện bcrypt của Python/Node sinh mặc định thì `crypt()` không đọc được và hàm luôn trả `false` (xem Ngày 30, mục Cách 2).
+Lưu ý: `check_login` chỉ đúng với hash có prefix `$2a$` (do pgcrypto sinh). Hash `$2b$` mà thư viện bcrypt của Python/Node sinh mặc định thì `crypt()` không đọc được và hàm luôn trả `false` (xem [Ngày 30](../../lessons/30-database-security.md), mục Cách 2).
 
 Dọn dẹp:
 

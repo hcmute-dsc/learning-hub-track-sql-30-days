@@ -102,7 +102,7 @@ WHERE price = (SELECT price FROM products WHERE category_id = 3);
 ERROR:  more than one row returned by a subquery used as an expression
 ```
 
-Danh mục 3 có 3 sản phẩm, nên subquery trả về 3 giá. "Bằng ba giá" là vô nghĩa. Bạn phải chọn: muốn "bằng một trong các giá" thì dùng `IN` (mục 3), muốn "bằng giá cao nhất" thì dùng `MAX(price)` để subquery chỉ còn một giá trị.
+Danh mục 3 có 3 sản phẩm, nên subquery trả về 3 giá. "Bằng ba giá" là vô nghĩa. Bạn phải chọn: muốn "bằng một trong các giá" thì dùng `IN` ([mục 3](#3-subquery-trả-về-danh-sách-in-any-all)), muốn "bằng giá cao nhất" thì dùng `MAX(price)` để subquery chỉ còn một giá trị.
 
 Ngược lại, nếu subquery vô hướng không trả về dòng nào, kết quả của nó là NULL (không báo lỗi).
 
@@ -128,7 +128,7 @@ ORDER BY customer_id;
 
 (... tổng 13 dòng)
 
-So với `JOIN` ở Ngày 10: viết bằng `JOIN customers c ... JOIN orders o ... WHERE o.channel = 'offline'` ra 15 dòng, vì khách 1 và khách 2 mỗi người có 2 đơn offline nên tên bị lặp. `IN` chỉ hỏi "có hay không", mỗi khách xuất hiện tối đa một lần. Khi bạn chỉ cần lọc theo bảng khác mà không cần lấy cột của nó, `IN` hoặc `EXISTS` (mục 5) diễn đạt đúng ý hơn `JOIN`.
+So với `JOIN` ở [Ngày 10](10-join.md): viết bằng `JOIN customers c ... JOIN orders o ... WHERE o.channel = 'offline'` ra 15 dòng, vì khách 1 và khách 2 mỗi người có 2 đơn offline nên tên bị lặp. `IN` chỉ hỏi "có hay không", mỗi khách xuất hiện tối đa một lần. Khi bạn chỉ cần lọc theo bảng khác mà không cần lấy cột của nó, `IN` hoặc `EXISTS` ([mục 5](#5-exists-và-not-exists)) diễn đạt đúng ý hơn `JOIN`.
 
 `ANY` và `ALL` đi kèm toán tử so sánh:
 
@@ -217,7 +217,7 @@ ORDER BY c.customer_id;
 | 17 | Châu Ngọc Trâm | 0 | NULL |
 | 18 | Mai Đức Uy | 2 | 2026-08-08 |
 
-Khác với `LEFT JOIN` + `GROUP BY` ở Ngày 10, ở đây `COUNT(*)` ra đúng 0 cho khách chưa mua, vì subquery đếm các đơn khớp, mà không có đơn nào khớp.
+Khác với `LEFT JOIN` + `GROUP BY` ở [Ngày 10](10-join.md), ở đây `COUNT(*)` ra đúng 0 cho khách chưa mua, vì subquery đếm các đơn khớp, mà không có đơn nào khớp.
 
 ## 5. EXISTS và NOT EXISTS
 
@@ -260,7 +260,7 @@ ORDER BY c.customer_id;
 | 16 | Tạ Quang Sơn |
 | 17 | Châu Ngọc Trâm |
 
-Kết quả giống anti-join `LEFT JOIN ... WHERE o.order_id IS NULL` ở Ngày 10. Hai cách đều đúng; `NOT EXISTS` đọc gần với câu hỏi tiếng Việt hơn và không có bẫy NULL như `NOT IN` ở mục tiếp theo.
+Kết quả giống anti-join `LEFT JOIN ... WHERE o.order_id IS NULL` ở [Ngày 10](10-join.md). Hai cách đều đúng; `NOT EXISTS` đọc gần với câu hỏi tiếng Việt hơn và không có bẫy NULL như `NOT IN` ở mục tiếp theo.
 
 ## 6. Bẫy NOT IN gặp NULL
 
@@ -285,7 +285,7 @@ Không lỗi, nhưng 0 dòng. Trong khi rõ ràng giám đốc chưa bán đơn 
 TRUE    AND  UNKNOWN    AND  TRUE    AND ...   →  UNKNOWN
 ```
 
-`1 <> NULL` không phải TRUE mà là UNKNOWN (logic ba trị, Ngày 3). `TRUE AND UNKNOWN` là UNKNOWN, và `WHERE` chỉ giữ dòng có điều kiện TRUE. Chỉ cần danh sách có một NULL, `NOT IN` không bao giờ ra TRUE, mọi dòng đều bị loại.
+`1 <> NULL` không phải TRUE mà là UNKNOWN (logic ba trị, [Ngày 3](../../01-foundations/lessons/03-select-where.md)). `TRUE AND UNKNOWN` là UNKNOWN, và `WHERE` chỉ giữ dòng có điều kiện TRUE. Chỉ cần danh sách có một NULL, `NOT IN` không bao giờ ra TRUE, mọi dòng đều bị loại.
 
 Hai cách sửa:
 
@@ -316,7 +316,7 @@ Cách 2 đúng hôm nay nhưng dễ quên khi viết câu mới. Hãy tập thó
 
 ## 7. Subquery trong FROM: derived table
 
-Subquery trả về một bảng thì đặt được vào `FROM`, như một bảng bình thường. Nó được gọi là derived table (bảng dẫn xuất). Cách này dùng khi cần tổng hợp hai lần, việc mà một câu `GROUP BY` không làm được (bạn đã gặp ở Bài tập 9 của [Ngày 9](09-group-by-having.md)).
+Subquery trả về một bảng thì đặt được vào `FROM`, như một bảng bình thường. Nó được gọi là derived table (bảng dẫn xuất). Cách này dùng khi cần tổng hợp hai lần, việc mà một câu `GROUP BY` không làm được (bạn đã gặp ở [Bài tập 9](../exercises/group-by-having-exercises/statement.md) của [Ngày 9](09-group-by-having.md)).
 
 Trung bình mỗi khách (đã mua) có bao nhiêu đơn? Bước 1 đếm đơn của từng khách, bước 2 lấy trung bình của các con số đó:
 
@@ -332,7 +332,7 @@ FROM (SELECT customer_id, COUNT(*) AS so_don
 | --- | --- |
 | 2.50 | 5 |
 
-`AS t` đặt tên cho derived table. Truy vấn ngoài dùng các cột của nó (`so_don`) như cột của một bảng thật. Bạn cũng có thể JOIN derived table với bảng khác, như cách sửa lỗi nhân dòng ở mục 10 của Ngày 10.
+`AS t` đặt tên cho derived table. Truy vấn ngoài dùng các cột của nó (`so_don`) như cột của một bảng thật. Bạn cũng có thể JOIN derived table với bảng khác, như cách sửa lỗi nhân dòng ở [mục 10 của Ngày 10](10-join.md#10-bẫy-2-join-hai-bảng-con-rồi-sum-bị-nhân-dòng).
 
 > **Ghi chú dialect:** PostgreSQL từ bản 16 cho phép bỏ alias của subquery trong `FROM`. MySQL, SQL Server và PostgreSQL bản cũ hơn bắt buộc phải có alias (MySQL báo lỗi `Every derived table must have its own alias`). Luôn đặt alias để câu lệnh chạy được ở mọi nơi và dễ đọc.
 
@@ -396,7 +396,7 @@ ORDER BY ct.tong_chi DESC;
 Hai điểm đáng chú ý:
 
 - `chi_tieu` được dùng hai lần: một lần trong `FROM`, một lần trong subquery vô hướng `(SELECT AVG(tong_chi) FROM chi_tieu)`. Viết bằng subquery trong `FROM` thì bạn phải chép nguyên đoạn tính chi tiêu hai lần.
-- `tien_don` tổng hợp `order_items` về mỗi đơn một dòng trước khi JOIN, đúng nguyên tắc tránh nhân dòng của Ngày 10.
+- `tien_don` tổng hợp `order_items` về mỗi đơn một dòng trước khi JOIN, đúng nguyên tắc tránh nhân dòng của [Ngày 10](10-join.md).
 
 Cách đọc và gỡ lỗi CTE: chạy từng bước. Thay truy vấn chính bằng `SELECT * FROM tien_don` để xem bước 1 đã đúng chưa, rồi mới sang bước 2.
 
@@ -413,7 +413,7 @@ Cùng một câu hỏi thường viết được bằng nhiều cách. Gợi ý 
 | Lọc theo "không tồn tại ở bảng khác" | `NOT EXISTS` (tránh `NOT IN`) |
 | Cần lấy cột của bảng khác để hiển thị | `JOIN` |
 | Tổng hợp hai lần, hoặc nhiều bước | CTE `WITH` (hoặc subquery trong `FROM`) |
-| So sánh mỗi dòng với nhóm của chính nó | Subquery tương quan (sau này: window function, Ngày 29) |
+| So sánh mỗi dòng với nhóm của chính nó | Subquery tương quan (sau này: window function, [Ngày 29](../../04-sql-in-practice/lessons/29-recursive-queries-window-functions.md)) |
 
 Về tốc độ: PostgreSQL thường tự viết lại `IN`, `EXISTS` thành phép JOIN tương đương, nên đừng chọn cách viết vì lời đồn "cái này nhanh hơn". Viết cho đúng và dễ đọc trước, đo bằng `EXPLAIN ANALYZE` khi cần ([Ngày 20](../../03-database-objects/lessons/20-query-performance.md), [Ngày 28](../../04-sql-in-practice/lessons/28-sql-query-optimization.md)).
 
@@ -421,7 +421,7 @@ Về tốc độ: PostgreSQL thường tự viết lại `IN`, `EXISTS` thành p
 
 **1. Subquery vô hướng trả về nhiều dòng.** `WHERE price = (SELECT price FROM products WHERE category_id = 3)` lỗi `more than one row returned by a subquery used as an expression`. Dùng `IN` nếu muốn so với cả danh sách, hoặc dùng hàm tổng hợp (`MAX`, `AVG`) để còn một giá trị.
 
-**2. NOT IN với danh sách có NULL.** Trả về 0 dòng mà không báo lỗi (mục 6). Dùng `NOT EXISTS`.
+**2. NOT IN với danh sách có NULL.** Trả về 0 dòng mà không báo lỗi ([mục 6](#6-bẫy-not-in-gặp-null)). Dùng `NOT EXISTS`.
 
 **3. Quên điều kiện tương quan trong EXISTS.** Thiếu `o.customer_id = c.customer_id`, subquery trở thành "có đơn nào từ tháng 7/2026 trở đi không?", câu trả lời luôn là có, và mọi khách đều được chọn:
 
@@ -435,7 +435,7 @@ WHERE EXISTS (SELECT 1 FROM orders o WHERE o.order_date >= '2026-07-01');
 | --- |
 | 18 |
 
-Đúng phải là 6 khách (mục 5). Mỗi khi viết `EXISTS`, kiểm tra subquery có nhắc tới alias của truy vấn ngoài chưa.
+Đúng phải là 6 khách ([mục 5](#5-exists-và-not-exists)). Mỗi khi viết `EXISTS`, kiểm tra subquery có nhắc tới alias của truy vấn ngoài chưa.
 
 **4. Nhầm cột của truy vấn ngoài và truy vấn trong.** Trong subquery tương quan, cả hai đều có bảng `products`. Nếu viết `WHERE category_id = category_id` (không có alias), cả hai `category_id` đều được hiểu là của bảng gần nhất (bên trong), điều kiện luôn đúng với dòng có danh mục, và subquery trở thành trung bình của cả cửa hàng. Luôn đặt alias khác nhau (`p`, `p2`) và ghi rõ.
 
@@ -443,7 +443,7 @@ WHERE EXISTS (SELECT 1 FROM orders o WHERE o.order_date >= '2026-07-01');
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Truy vấn con (subquery) và CTE** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Truy vấn con (subquery) và CTE**](../exercises/subquery-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

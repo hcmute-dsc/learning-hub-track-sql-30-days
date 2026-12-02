@@ -4,7 +4,7 @@
 
 ### Cơ bản
 
-**Bài 1 (Ngày 1, 2).** Không đọc file schema, dùng lệnh psql để xem cấu trúc bảng `order_items`. Trả lời: khóa chính gồm những cột nào? Cột `discount` có kiểu gì, mặc định bao nhiêu, bị ràng buộc gì? Xóa một đơn hàng thì các dòng của nó trong `order_items` ra sao?
+**Bài 1 ([Ngày 1](../../lessons/01-intro-to-sql-and-dbms.md), [2](../../lessons/02-table-structure-and-data-types.md)).** Không đọc file schema, dùng lệnh psql để xem cấu trúc bảng `order_items`. Trả lời: khóa chính gồm những cột nào? Cột `discount` có kiểu gì, mặc định bao nhiêu, bị ràng buộc gì? Xóa một đơn hàng thì các dòng của nó trong `order_items` ra sao?
 
 <details>
 <summary>Đáp án</summary>
@@ -41,7 +41,7 @@ Foreign-key constraints:
 - `ON DELETE CASCADE`: xóa đơn thì các dòng hàng của đơn bị xóa theo.
 </details>
 
-**Bài 2 (Ngày 3, 4).** Liệt kê `sku`, `name`, `price` của các sản phẩm có giá từ 5 triệu đến 10 triệu (tính cả hai đầu), giá cao xếp trước.
+**Bài 2 ([Ngày 3](../../lessons/03-select-where.md), [4](../../lessons/04-order-by-limit.md)).** Liệt kê `sku`, `name`, `price` của các sản phẩm có giá từ 5 triệu đến 10 triệu (tính cả hai đầu), giá cao xếp trước.
 
 <details>
 <summary>Đáp án</summary>
@@ -64,7 +64,7 @@ Kết quả:
 | ACC-005 | Tai nghe AirPods Pro 2 | 5990000 |
 </details>
 
-**Bài 3 (Ngày 3).** Bộ phận chăm sóc khách chỉ gọi những khách thiếu **ít nhất hai** trong ba thông tin `email`, `phone`, `birth_date`. Liệt kê `customer_id`, `full_name`, `email`, `phone`, `birth_date`, sắp theo `customer_id`.
+**Bài 3 ([Ngày 3](../../lessons/03-select-where.md)).** Bộ phận chăm sóc khách chỉ gọi những khách thiếu **ít nhất hai** trong ba thông tin `email`, `phone`, `birth_date`. Liệt kê `customer_id`, `full_name`, `email`, `phone`, `birth_date`, sắp theo `customer_id`.
 
 > Gợi ý: "ít nhất hai trong ba" nghĩa là một trong ba cặp (email, phone), (email, birth_date), (phone, birth_date) cùng NULL.
 
@@ -91,7 +91,7 @@ Kết quả:
 Khách 3 và 7 chỉ thiếu số điện thoại nên không có mặt. Ngoặc quanh từng cặp `AND` là bắt buộc để đọc đúng ý, dù `AND` vốn được tính trước `OR`.
 </details>
 
-**Bài 4 (Ngày 3, 4).** 5 sản phẩm đắt nhất đang kinh doanh (`is_active = TRUE`).
+**Bài 4 ([Ngày 3](../../lessons/03-select-where.md), [4](../../lessons/04-order-by-limit.md)).** 5 sản phẩm đắt nhất đang kinh doanh (`is_active = TRUE`).
 
 <details>
 <summary>Đáp án</summary>
@@ -115,7 +115,7 @@ Kết quả:
 | PHN-001 | iPhone 15 128GB | 19990000 |
 </details>
 
-**Bài 5 (Ngày 3).** Bộ phận marketing muốn gửi ưu đãi riêng cho khách **không** dùng Gmail và cũng **không** dùng email sinh viên HCMUTE (`@student.hcmute.edu.vn`), tính cả khách chưa có email (để nhắc họ bổ sung). Liệt kê `customer_id`, `full_name`, `email`, sắp theo `customer_id`.
+**Bài 5 ([Ngày 3](../../lessons/03-select-where.md)).** Bộ phận marketing muốn gửi ưu đãi riêng cho khách **không** dùng Gmail và cũng **không** dùng email sinh viên HCMUTE (`@student.hcmute.edu.vn`), tính cả khách chưa có email (để nhắc họ bổ sung). Liệt kê `customer_id`, `full_name`, `email`, sắp theo `customer_id`.
 
 > Gợi ý: `NOT LIKE` gặp `email` NULL thì cho `UNKNOWN`.
 
@@ -143,7 +143,7 @@ Kết quả:
 Thiếu vế `email IS NULL` thì chỉ còn 3 dòng (3, 8, 13): khách 5 và 17 biến mất vì `NULL NOT LIKE ...` là `UNKNOWN`.
 </details>
 
-**Bài 6 (Ngày 3, 4).** Tìm sản phẩm của Logitech hoặc Samsung dựa vào tên, không phân biệt hoa thường (người dùng có thể gõ `logitech`). Sắp theo giá tăng dần.
+**Bài 6 ([Ngày 3](../../lessons/03-select-where.md), [4](../../lessons/04-order-by-limit.md)).** Tìm sản phẩm của Logitech hoặc Samsung dựa vào tên, không phân biệt hoa thường (người dùng có thể gõ `logitech`). Sắp theo giá tăng dần.
 
 <details>
 <summary>Đáp án</summary>
@@ -170,7 +170,7 @@ Kết quả:
 
 ### Vận dụng
 
-**Bài 7 (Ngày 3, logic ba trị).** Viết truy vấn "khách không ở Hà Nội" bằng `WHERE city <> 'Hà Nội'`. So với số khách thực tế (18 khách, 4 người ở Hà Nội), kết quả thiếu ai? Sửa lại để lấy cả những người đó.
+**Bài 7 ([Ngày 3](../../lessons/03-select-where.md), logic ba trị).** Viết truy vấn "khách không ở Hà Nội" bằng `WHERE city <> 'Hà Nội'`. So với số khách thực tế (18 khách, 4 người ở Hà Nội), kết quả thiếu ai? Sửa lại để lấy cả những người đó.
 
 <details>
 <summary>Đáp án</summary>
@@ -211,7 +211,7 @@ ORDER BY customer_id;
 (14 dòng.) Câu hỏi nghiệp vụ quyết định có lấy khách NULL hay không; điều quan trọng là bạn chọn có chủ đích.
 </details>
 
-**Bài 8 (Ngày 3, thứ tự ưu tiên).** Tìm các đơn đang xử lý (trạng thái `paid` hoặc `shipped`) giao tới `TP. Hồ Chí Minh`. Viết thử không có ngoặc và có ngoặc, giải thích vì sao kết quả khác nhau.
+**Bài 8 ([Ngày 3](../../lessons/03-select-where.md), thứ tự ưu tiên).** Tìm các đơn đang xử lý (trạng thái `paid` hoặc `shipped`) giao tới `TP. Hồ Chí Minh`. Viết thử không có ngoặc và có ngoặc, giải thích vì sao kết quả khác nhau.
 
 <details>
 <summary>Đáp án</summary>
@@ -250,7 +250,7 @@ ORDER BY order_id;
 Gọn hơn: `WHERE status IN ('paid', 'shipped') AND shipping_city = 'TP. Hồ Chí Minh'`.
 </details>
 
-**Bài 9 (Ngày 4, 5).** Với mỗi sản phẩm, tính tiền lãi `price - cost_price` và tỷ lệ lãi trên giá bán (%, làm tròn 1 chữ số). Lấy 5 sản phẩm có tỷ lệ lãi cao nhất; sản phẩm chưa có giá nhập phải nằm cuối, không được chiếm chỗ đầu bảng.
+**Bài 9 ([Ngày 4](../../lessons/04-order-by-limit.md), [5](../../lessons/05-operators-expressions.md)).** Với mỗi sản phẩm, tính tiền lãi `price - cost_price` và tỷ lệ lãi trên giá bán (%, làm tròn 1 chữ số). Lấy 5 sản phẩm có tỷ lệ lãi cao nhất; sản phẩm chưa có giá nhập phải nằm cuối, không được chiếm chỗ đầu bảng.
 
 <details>
 <summary>Đáp án</summary>
@@ -277,7 +277,7 @@ Kết quả:
 Hai điểm cần chú ý: với `DESC`, PostgreSQL mặc định đặt NULL lên đầu, nên phải ghi `NULLS LAST`. `price` và `cost_price` là `NUMERIC` nên phép chia đã ra số thập phân; viết `100.0` chỉ là thói quen an toàn, cần thiết khi cả hai vế là số nguyên (như `stock_quantity`). `ORDER BY` dùng được alias `ti_le_lai` vì nó chạy sau `SELECT`.
 </details>
 
-**Bài 10 (Ngày 4, 5).** Cửa hàng chuẩn bị quà sinh nhật quý 4: liệt kê khách có sinh nhật từ tháng 10 đến tháng 12, gồm `full_name`, ngày sinh nhật dạng `DD/MM` (`sinh_nhat`) và số tuổi tròn trong năm 2026 (`tuoi_tron_2026`). Sắp theo thứ tự sinh nhật trong năm (tháng rồi ngày), không theo năm sinh.
+**Bài 10 ([Ngày 4](../../lessons/04-order-by-limit.md), [5](../../lessons/05-operators-expressions.md)).** Cửa hàng chuẩn bị quà sinh nhật quý 4: liệt kê khách có sinh nhật từ tháng 10 đến tháng 12, gồm `full_name`, ngày sinh nhật dạng `DD/MM` (`sinh_nhat`) và số tuổi tròn trong năm 2026 (`tuoi_tron_2026`). Sắp theo thứ tự sinh nhật trong năm (tháng rồi ngày), không theo năm sinh.
 
 > Gợi ý: `EXTRACT(MONTH FROM ...)` và `EXTRACT(DAY FROM ...)` dùng được cả trong `WHERE` lẫn `ORDER BY`.
 
@@ -305,7 +305,7 @@ Kết quả:
 Sắp theo `birth_date` sẽ ra thứ tự năm sinh (Nam 1990 trước Lan 1995), không phải thứ tự sinh nhật. Sắp theo chuỗi `sinh_nhat` cũng sai (`02/11` đứng trước `10/10`). Khách chưa có ngày sinh tự bị loại vì `EXTRACT(MONTH FROM NULL)` là NULL. `BETWEEN` an toàn ở đây vì so trên số tháng, không phải cột ngày giờ.
 </details>
 
-**Bài 11 (Ngày 4).** Trang sản phẩm hiển thị 5 sản phẩm mỗi trang, sắp giá giảm dần. Viết truy vấn lấy trang 2. Vì sao cần thêm `product_id` vào `ORDER BY`?
+**Bài 11 ([Ngày 4](../../lessons/04-order-by-limit.md)).** Trang sản phẩm hiển thị 5 sản phẩm mỗi trang, sắp giá giảm dần. Viết truy vấn lấy trang 2. Vì sao cần thêm `product_id` vào `ORDER BY`?
 
 <details>
 <summary>Đáp án</summary>
@@ -330,7 +330,7 @@ Kết quả:
 `HP Pavilion 15` và `iPad Air M2 11 inch` cùng giá 16.990.000. Nếu chỉ `ORDER BY price DESC`, thứ tự giữa chúng không được đảm bảo, và khi chúng nằm ở ranh giới trang, một sản phẩm có thể hiện ở cả hai trang hoặc biến mất. Thêm cột khóa chính làm thứ tự xác định duy nhất. Trang `n` dùng `OFFSET (n - 1) * 5`.
 </details>
 
-**Bài 12 (Ngày 5).** Tạo danh bạ khách ở `Hà Nội` dạng một cột `Tên - Số điện thoại`; ai chưa có số thì ghi `chưa có SĐT`. Sắp theo tên.
+**Bài 12 ([Ngày 5](../../lessons/05-operators-expressions.md)).** Tạo danh bạ khách ở `Hà Nội` dạng một cột `Tên - Số điện thoại`; ai chưa có số thì ghi `chưa có SĐT`. Sắp theo tên.
 
 <details>
 <summary>Đáp án</summary>
@@ -355,7 +355,7 @@ Kết quả:
 Không có `COALESCE`, `full_name || ' - ' || NULL` cho ra NULL cả chuỗi: khách 7 và 13 sẽ có danh bạ trống. (`CONCAT` thì bỏ qua NULL, nhưng khi đó dòng kết thúc bằng `' - '` lơ lửng.)
 </details>
 
-**Bài 13 (Ngày 5).** Liệt kê 5 dòng hàng có giảm giá mang lại thành tiền lớn nhất: `order_id`, `product_id`, `quantity`, `unit_price`, mức giảm dạng chữ như `5%`, và thành tiền `quantity * unit_price * (1 - discount)` làm tròn đến đồng.
+**Bài 13 ([Ngày 5](../../lessons/05-operators-expressions.md)).** Liệt kê 5 dòng hàng có giảm giá mang lại thành tiền lớn nhất: `order_id`, `product_id`, `quantity`, `unit_price`, mức giảm dạng chữ như `5%`, và thành tiền `quantity * unit_price * (1 - discount)` làm tròn đến đồng.
 
 > Gợi ý: ép `discount * 100` sang `INT` trước khi nối `'%'`; `ROUND(x)` làm tròn đến đồng.
 
@@ -385,7 +385,7 @@ Kết quả:
 `discount * 100` là `5.00`; ép `::INT` để thành `5` trước khi nối chuỗi.
 </details>
 
-**Bài 14 (Ngày 5).** Liệt kê các đơn đặt trong tháng 11/2025: `order_id`, ngày đặt (chỉ phần ngày), giờ đặt (chỉ phần giờ) và ghi chú. Lọc bằng điều kiện khoảng trên `order_date`.
+**Bài 14 ([Ngày 5](../../lessons/05-operators-expressions.md)).** Liệt kê các đơn đặt trong tháng 11/2025: `order_id`, ngày đặt (chỉ phần ngày), giờ đặt (chỉ phần giờ) và ghi chú. Lọc bằng điều kiện khoảng trên `order_date`.
 
 <details>
 <summary>Đáp án</summary>
@@ -414,7 +414,7 @@ Kết quả:
 
 ### Thử thách
 
-**Bài 15 (Ngày 2, 6).** Cửa hàng muốn thử tính năng mã giảm giá. Trên một bảng nháp `review_vouchers`:
+**Bài 15 ([Ngày 2](../../lessons/02-table-structure-and-data-types.md), [6](../../lessons/06-insert-update-delete.md)).** Cửa hàng muốn thử tính năng mã giảm giá. Trên một bảng nháp `review_vouchers`:
 
 1. Tạo bảng với các cột: `voucher_id` (khóa chính tự sinh), `code` (tối đa 20 ký tự, bắt buộc, không trùng), `discount_percent` (số nguyên, bắt buộc, từ 1 đến 50), `min_order` (tiền, mặc định 0, không âm), `valid_until` (ngày, bắt buộc), `is_used` (mặc định chưa dùng).
 2. Thêm 3 mã trong một lệnh và trả về id: `DSC10` giảm 10%, không có đơn tối thiểu, hạn 31/12/2026; `SINHVIEN15` giảm 15%, đơn tối thiểu 2 triệu, hạn 30/11/2026; `BLACKFRIDAY` giảm 30%, đơn tối thiểu 10 triệu, hạn 28/11/2026.
@@ -505,7 +505,7 @@ Xem trước và kết quả `RETURNING` đều là 2 mã:
 (Thứ tự dòng của `RETURNING` theo thứ tự dòng được xóa, không theo `ORDER BY` nào.)
 </details>
 
-**Bài 16 (Ngày 6).** Sếp muốn tăng 3% giá (làm tròn đến nghìn) cho mọi sản phẩm thuộc danh mục `Chuột & Bàn phím`, chỉ biết tên danh mục. Làm đủ quy trình an toàn: xem trước, chạy `UPDATE ... FROM` trong transaction với `RETURNING`, kiểm tra số dòng. Ở bài ôn tập này, kết thúc bằng `ROLLBACK`.
+**Bài 16 ([Ngày 6](../../lessons/06-insert-update-delete.md)).** Sếp muốn tăng 3% giá (làm tròn đến nghìn) cho mọi sản phẩm thuộc danh mục `Chuột & Bàn phím`, chỉ biết tên danh mục. Làm đủ quy trình an toàn: xem trước, chạy `UPDATE ... FROM` trong transaction với `RETURNING`, kiểm tra số dòng. Ở bài ôn tập này, kết thúc bằng `ROLLBACK`.
 
 <details>
 <summary>Đáp án</summary>

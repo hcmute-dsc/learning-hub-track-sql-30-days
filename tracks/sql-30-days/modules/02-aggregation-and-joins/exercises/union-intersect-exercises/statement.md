@@ -197,7 +197,7 @@ Kết quả:
 | online | 324642500 |
 | TỔNG CỘNG | 536291000 |
 
-Không có `ORDER BY`, PostgreSQL không hứa thứ tự dòng, kể cả dòng tổng. Vì vậy mỗi vế có thêm cột thứ tự `thu_tu` (`0` cho các kênh, `1` cho dòng tổng), rồi truy vấn ngoài `ORDER BY thu_tu, kenh` và chỉ in hai cột cần xem. PostgreSQL có sẵn `GROUP BY ROLLUP` để làm việc này gọn hơn (đã nhắc ở Ngày 9).
+Không có `ORDER BY`, PostgreSQL không hứa thứ tự dòng, kể cả dòng tổng. Vì vậy mỗi vế có thêm cột thứ tự `thu_tu` (`0` cho các kênh, `1` cho dòng tổng), rồi truy vấn ngoài `ORDER BY thu_tu, kenh` và chỉ in hai cột cần xem. PostgreSQL có sẵn `GROUP BY ROLLUP` để làm việc này gọn hơn (đã nhắc ở [Ngày 9](../../lessons/09-group-by-having.md)).
 
 </details>
 

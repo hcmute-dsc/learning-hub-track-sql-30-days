@@ -1,4 +1,4 @@
-Làm các bước dưới đây **một lần**, trước Ngày 1. Mất khoảng 20–40 phút, lâu nhất là lần đầu cài Docker trên Windows. Track này không cần Git hay GitHub, trừ dự án cuối khóa (nộp bằng repo GitHub).
+Làm các bước dưới đây **một lần**, trước [Ngày 1](../modules/01-foundations/lessons/01-intro-to-sql-and-dbms.md). Mất khoảng 20–40 phút, lâu nhất là lần đầu cài Docker trên Windows. Track này không cần Git hay GitHub, trừ [dự án cuối khóa](../modules/04-sql-in-practice/exercises/final-project/statement.md) (nộp bằng repo GitHub).
 
 ## 1. Chuẩn bị chung
 
@@ -8,7 +8,7 @@ Làm các bước dưới đây **một lần**, trước Ngày 1. Mất khoản
 
 ## 2. Tải bộ file cài đặt
 
-Trên tab Cài đặt này có thẻ **"Bộ file cài đặt: Docker Compose và dữ liệu DSC Shop"**. Bấm **Tải .zip**, rồi giải nén. Bạn có thư mục `sql-30-days` chứa `docker-compose.yml` và thư mục `setup/`.
+Trên tab **Chuẩn bị máy** này có thẻ **"Bộ file cài đặt: Docker Compose và dữ liệu DSC Shop"**. Bấm **Tải .zip**, rồi giải nén. Bạn có thư mục `sql-30-days` chứa `docker-compose.yml` và thư mục `setup/`.
 
 Mọi lệnh `docker compose ...` và mọi đường dẫn `setup/...` trong khóa học đều chạy từ thư mục `sql-30-days` này: mở terminal trong thư mục đó trước khi gõ lệnh.
 
@@ -29,7 +29,7 @@ Lần đầu Docker tải image nên mất vài phút. Xong, bạn có:
 
 **Cách 2: cài PostgreSQL trực tiếp**, khi máy không chạy được Docker. Các bước nằm trong file [setup/README.md](../setup/README.md) của bộ file cài đặt.
 
-File [setup/README.md](../setup/README.md) còn có: nạp dữ liệu lớn cho các bài hiệu năng (cần từ Ngày 4, chậm nhất trước Ngày 15), cách đưa dữ liệu về trạng thái gốc khi lỡ sửa hỏng, và mô tả các bảng của DSC Shop.
+File [setup/README.md](../setup/README.md) còn có: nạp dữ liệu lớn cho các bài hiệu năng (cần từ [Ngày 4](../modules/01-foundations/lessons/04-order-by-limit.md), chậm nhất trước [Ngày 15](../modules/03-database-objects/lessons/15-index.md)), cách đưa dữ liệu về trạng thái gốc khi lỡ sửa hỏng, và mô tả các bảng của DSC Shop.
 
 ## 4. Tự kiểm tra
 
@@ -37,7 +37,7 @@ File [setup/README.md](../setup/README.md) còn có: nạp dữ liệu lớn cho
 docker compose exec db psql -U postgres -d sql_challenge -c "SELECT version();"
 ```
 
-Thấy dòng bắt đầu bằng `PostgreSQL 16` là xong. Ngày 1 sẽ giải thích từng công cụ.
+Thấy dòng bắt đầu bằng `PostgreSQL 16` là xong. [Ngày 1](../modules/01-foundations/lessons/01-intro-to-sql-and-dbms.md) sẽ giải thích từng công cụ.
 
 ## 5. Khi bị lỗi
 
@@ -46,7 +46,7 @@ Thấy dòng bắt đầu bằng `PostgreSQL 16` là xong. Ngày 1 sẽ giải t
 | `Cannot connect to the Docker daemon` / `error during connect` | Docker chưa chạy. Mở Docker Desktop và chờ báo **Engine running** |
 | `no configuration file provided: not found` | Terminal chưa ở thư mục `sql-30-days`. Mở terminal trong thư mục có `docker-compose.yml` |
 | `Bind for 0.0.0.0:5432 failed: port is already allocated` | Máy đã có PostgreSQL khác chạy ở cổng 5432. Tắt nó, hoặc dùng luôn bản đó theo Cách 2 |
-| Lỗi khác, hoặc chưa hiểu vì sao | Hỏi mentor theo mục 6 bên dưới, công khai hay **nhắn riêng** đều được |
+| Lỗi khác, hoặc chưa hiểu vì sao | Hỏi mentor theo [mục 6](#6-hỏi-ở-đâu) bên dưới, công khai hay **nhắn riêng** đều được |
 
 ## 6. Hỏi ở đâu
 

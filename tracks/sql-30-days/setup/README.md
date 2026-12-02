@@ -6,7 +6,7 @@ Cả khóa học dùng **PostgreSQL 16** và một bộ dữ liệu chung: cửa
 
 ### Tải bộ file cài đặt
 
-Vào [tab Cài đặt](https://learn.hcmute-dsc.io.vn/tracks/sql-30-days/setup) của lộ trình trên Learning Hub, bấm **Tải .zip** ở thẻ "Bộ file cài đặt" (cần đăng nhập), rồi giải nén. Bạn có thư mục `sql-30-days` chứa `docker-compose.yml` và thư mục `setup/`. Muốn xem hoặc chép riêng một file thì bấm vào tên file trong thẻ đó.
+Vào [tab Chuẩn bị máy](https://learn.hcmute-dsc.io.vn/tracks/sql-30-days/setup) của lộ trình trên Learning Hub, bấm **Tải .zip** ở thẻ "Bộ file cài đặt" (cần đăng nhập), rồi giải nén. Bạn có thư mục `sql-30-days` chứa `docker-compose.yml` và thư mục `setup/`. Muốn xem hoặc chép riêng một file thì bấm vào tên file trong thẻ đó.
 
 Mọi lệnh `docker compose ...` và mọi đường dẫn `setup/...` trong khóa học đều chạy từ thư mục `sql-30-days` này.
 

@@ -43,12 +43,12 @@ SQL được dùng ở hầu hết mọi nơi có dữ liệu: backend web và m
 
 **Database quan hệ** (relational database, cơ sở dữ liệu quan hệ) lưu dữ liệu thành các **bảng** (table). Mỗi bảng có các **cột** (column) cố định, mỗi **dòng** (row) là một bản ghi. Các bảng liên kết với nhau qua giá trị chung: dòng trong bảng `orders` ghi `customer_id = 1` nghĩa là đơn đó của khách có mã 1 trong bảng `customers`.
 
-Hai khái niệm cốt lõi (Ngày 2 học kỹ):
+Hai khái niệm cốt lõi ([Ngày 2](02-table-structure-and-data-types.md) học kỹ):
 
 - **Khóa chính** (primary key): cột xác định duy nhất mỗi dòng, ví dụ `customers.customer_id`.
 - **Khóa ngoại** (foreign key): cột trỏ tới khóa chính của bảng khác, ví dụ `orders.customer_id`.
 
-**RDBMS** là phần mềm quản lý database quan hệ. Khi bạn gửi một câu SQL, RDBMS phân tích câu lệnh, chọn cách thực hiện mà nó ước lượng là rẻ nhất (Ngày 20 học cách đọc query plan), rồi đọc/ghi dữ liệu trên đĩa:
+**RDBMS** là phần mềm quản lý database quan hệ. Khi bạn gửi một câu SQL, RDBMS phân tích câu lệnh, chọn cách thực hiện mà nó ước lượng là rẻ nhất ([Ngày 20](../../03-database-objects/lessons/20-query-performance.md) học cách đọc query plan), rồi đọc/ghi dữ liệu trên đĩa:
 
 ```mermaid
 flowchart LR
@@ -80,7 +80,7 @@ Hướng dẫn đầy đủ (kể cả xử lý sự cố, nạp dữ liệu l�
 Docker chạy PostgreSQL trong một "container" tách biệt, không đụng tới máy bạn, và dữ liệu mẫu được nạp tự động.
 
 1. Cài [Docker Desktop](https://www.docker.com/products/docker-desktop/) và mở nó lên.
-2. Vào [tab Cài đặt](https://learn.hcmute-dsc.io.vn/tracks/sql-30-days/setup) của lộ trình, bấm **Tải .zip** ở thẻ "Bộ file cài đặt", giải nén, rồi mở terminal trong thư mục `sql-30-days` vừa giải nén (nơi có file `docker-compose.yml`). Không cần Git.
+2. Vào [tab Chuẩn bị máy](../../../docs/setup.md#2-tải-bộ-file-cài-đặt) của lộ trình, bấm **Tải .zip** ở thẻ "Bộ file cài đặt", giải nén, rồi mở terminal trong thư mục `sql-30-days` vừa giải nén (nơi có file `docker-compose.yml`). Không cần Git.
 
 Mọi lệnh `docker compose ...` và đường dẫn `setup/...` trong khóa học đều chạy từ thư mục này.
 
@@ -224,7 +224,7 @@ Referenced by:
     TABLE "orders" CONSTRAINT "orders_customer_id_fkey" FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
 ```
 
-Đọc nhanh: mỗi cột có một kiểu dữ liệu (`integer`, `character varying(100)` tức `VARCHAR(100)`, `date`, ...). Cột `Nullable` ghi `not null` nghĩa là bắt buộc có giá trị. `customer_id` là khóa chính và tự sinh số; `email` không được trùng; bảng `orders` trỏ tới bảng này qua `customer_id`. Ngày 2 sẽ giải thích từng chi tiết.
+Đọc nhanh: mỗi cột có một kiểu dữ liệu (`integer`, `character varying(100)` tức `VARCHAR(100)`, `date`, ...). Cột `Nullable` ghi `not null` nghĩa là bắt buộc có giá trị. `customer_id` là khóa chính và tự sinh số; `email` không được trùng; bảng `orders` trỏ tới bảng này qua `customer_id`. [Ngày 2](02-table-structure-and-data-types.md) sẽ giải thích từng chi tiết.
 
 ### Câu SELECT đầu tiên
 
@@ -250,7 +250,7 @@ SELECT * FROM categories;
 | 12 | Sạc & Cáp | 9 |
 | 13 | Thiết bị mạng | NULL |
 
-Ô `NULL` ở `parent_id` nghĩa là "không có giá trị": danh mục gốc thì không có cha. `psql` mặc định in NULL thành ô trống, rất dễ nhầm với chuỗi rỗng; khóa học luôn ghi rõ chữ `NULL` trong bảng kết quả, và bạn gõ `\pset null 'NULL'` để `psql` hiển thị giống vậy. NULL rất quan trọng và sẽ được học kỹ ở Ngày 3.
+Ô `NULL` ở `parent_id` nghĩa là "không có giá trị": danh mục gốc thì không có cha. `psql` mặc định in NULL thành ô trống, rất dễ nhầm với chuỗi rỗng; khóa học luôn ghi rõ chữ `NULL` trong bảng kết quả, và bạn gõ `\pset null 'NULL'` để `psql` hiển thị giống vậy. NULL rất quan trọng và sẽ được học kỹ ở [Ngày 3](03-select-where.md).
 
 Chỉ lấy vài cột thì liệt kê tên cột, cách nhau bởi dấu phẩy:
 
@@ -272,7 +272,7 @@ SELECT full_name, email, city FROM customers;
 
 Để ý: cùng là TP. Hồ Chí Minh nhưng có dòng ghi `TP. Hồ Chí Minh`, có dòng ghi `Hồ Chí Minh`; có khách không có email. Dữ liệu thật thường "bẩn" như vậy, và DSC Shop cố ý giữ những điểm này để bạn luyện cách xử lý ở các bài sau.
 
-> Khi không có `ORDER BY` (Ngày 4), PostgreSQL không hứa trả về các dòng theo thứ tự nào. Trên dữ liệu gốc, bạn thường thấy thứ tự như trên, nhưng đừng dựa vào điều đó.
+> Khi không có `ORDER BY` ([Ngày 4](04-order-by-limit.md)), PostgreSQL không hứa trả về các dòng theo thứ tự nào. Trên dữ liệu gốc, bạn thường thấy thứ tự như trên, nhưng đừng dựa vào điều đó.
 
 ## Các nhóm lệnh SQL
 
@@ -280,10 +280,10 @@ Câu lệnh SQL chia thành bốn nhóm theo việc chúng làm:
 
 | Nhóm | Viết tắt của | Làm gì | Lệnh tiêu biểu | Học ở |
 | --- | --- | --- | --- | --- |
-| DDL | Data Definition Language | Định nghĩa cấu trúc: tạo, sửa, xóa bảng và các đối tượng khác | `CREATE`, `ALTER`, `DROP`, `TRUNCATE` | Ngày 2, 6 |
+| DDL | Data Definition Language | Định nghĩa cấu trúc: tạo, sửa, xóa bảng và các đối tượng khác | `CREATE`, `ALTER`, `DROP`, `TRUNCATE` | [Ngày 2](02-table-structure-and-data-types.md), [6](06-insert-update-delete.md) |
 | DML | Data Manipulation Language | Đọc và thay đổi dữ liệu trong bảng | `SELECT`, `INSERT`, `UPDATE`, `DELETE` | Ngày 3-14 |
-| DCL | Data Control Language | Cấp và thu hồi quyền | `GRANT`, `REVOKE` | Ngày 30 |
-| TCL | Transaction Control Language | Gom nhiều lệnh thành một transaction (giao dịch): hoặc tất cả thành công, hoặc không gì cả | `BEGIN`, `COMMIT`, `ROLLBACK`, `SAVEPOINT` | Ngày 6, 16 |
+| DCL | Data Control Language | Cấp và thu hồi quyền | `GRANT`, `REVOKE` | [Ngày 30](../../04-sql-in-practice/lessons/30-database-security.md) |
+| TCL | Transaction Control Language | Gom nhiều lệnh thành một transaction (giao dịch): hoặc tất cả thành công, hoặc không gì cả | `BEGIN`, `COMMIT`, `ROLLBACK`, `SAVEPOINT` | [Ngày 6](06-insert-update-delete.md), [16](../../03-database-objects/lessons/16-transactions-acid.md) |
 
 Nhiều tài liệu tách `SELECT` ra một nhóm riêng là **DQL** (Data Query Language), vì nó chỉ đọc chứ không thay đổi dữ liệu. Hai cách chia đều gặp, bạn chỉ cần biết cả hai.
 
@@ -315,7 +315,7 @@ LINE 1: SELECT * FROM thu_nghiem;
                       ^
 ```
 
-PostgreSQL cho phép hủy cả lệnh tạo bảng trong transaction, điều mà không phải RDBMS nào cũng làm được (MySQL tự động commit khi gặp `CREATE TABLE`). Mẹo `BEGIN ... ROLLBACK` này sẽ giúp bạn thử nghiệm an toàn ở Ngày 6.
+PostgreSQL cho phép hủy cả lệnh tạo bảng trong transaction, điều mà không phải RDBMS nào cũng làm được (MySQL tự động commit khi gặp `CREATE TABLE`). Mẹo `BEGIN ... ROLLBACK` này sẽ giúp bạn thử nghiệm an toàn ở [Ngày 6](06-insert-update-delete.md).
 
 `--` bắt đầu một **chú thích** (comment): phần còn lại của dòng bị bỏ qua khi chạy.
 
@@ -366,13 +366,13 @@ Kiểm tra bằng `\conninfo`, chuyển database bằng `\c sql_challenge`, ho�
 RESET search_path;
 ```
 
-**Tên database, bảng có chữ hoa.** PostgreSQL tự đổi tên không nằm trong nháy kép thành chữ thường: `CREATE DATABASE ShopDB;` tạo ra database tên `shopdb`. Nhưng `\c ShopDB` của `psql` dùng đúng chuỗi bạn gõ, nên báo database "ShopDB" không tồn tại. Cách tránh đơn giản nhất: luôn đặt tên bằng chữ thường, nối các từ bằng dấu gạch dưới (`snake_case`), như mọi bảng trong DSC Shop. Ngày 2 có ví dụ chi tiết.
+**Tên database, bảng có chữ hoa.** PostgreSQL tự đổi tên không nằm trong nháy kép thành chữ thường: `CREATE DATABASE ShopDB;` tạo ra database tên `shopdb`. Nhưng `\c ShopDB` của `psql` dùng đúng chuỗi bạn gõ, nên báo database "ShopDB" không tồn tại. Cách tránh đơn giản nhất: luôn đặt tên bằng chữ thường, nối các từ bằng dấu gạch dưới (`snake_case`), như mọi bảng trong DSC Shop. [Ngày 2](02-table-structure-and-data-types.md) có ví dụ chi tiết.
 
 **Cổng 5432 đã bị chiếm.** Nếu máy đã cài sẵn PostgreSQL, `docker compose up -d` có thể báo lỗi cổng 5432 đang dùng. Tắt dịch vụ PostgreSQL cài sẵn, hoặc đổi dòng `"5432:5432"` trong `docker-compose.yml` thành `"5433:5432"` và kết nối công cụ đồ họa qua cổng 5433 (lệnh `docker compose exec db psql ...` không bị ảnh hưởng).
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Giới thiệu SQL, RDBMS và môi trường thực hành** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Giới thiệu SQL, RDBMS và môi trường thực hành**](../exercises/intro-to-sql-and-dbms-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

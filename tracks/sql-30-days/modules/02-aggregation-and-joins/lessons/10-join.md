@@ -49,7 +49,7 @@ LIMIT 3;
 | 2 | 2 | 4 | delivered |
 | 3 | 3 | NULL | delivered |
 
-Bảng `orders` chỉ lưu `customer_id`, tức là một con số trỏ sang bảng `customers` (khóa ngoại, Ngày 2). Tên, email, thành phố của khách nằm ở bảng `customers`. Thiết kế như vậy để mỗi thông tin chỉ lưu một chỗ: khách đổi số điện thoại thì sửa một dòng, không phải sửa mọi đơn hàng của họ (bạn sẽ học kỹ lý do ở [Ngày 27](../../04-sql-in-practice/lessons/27-database-design-best-practices.md)).
+Bảng `orders` chỉ lưu `customer_id`, tức là một con số trỏ sang bảng `customers` (khóa ngoại, [Ngày 2](../../01-foundations/lessons/02-table-structure-and-data-types.md)). Tên, email, thành phố của khách nằm ở bảng `customers`. Thiết kế như vậy để mỗi thông tin chỉ lưu một chỗ: khách đổi số điện thoại thì sửa một dòng, không phải sửa mọi đơn hàng của họ (bạn sẽ học kỹ lý do ở [Ngày 27](../../04-sql-in-practice/lessons/27-database-design-best-practices.md)).
 
 Cái giá phải trả: muốn in "đơn 1 của Nguyễn Văn An", bạn phải ghép hai bảng. Đó là việc của `JOIN`.
 
@@ -90,7 +90,7 @@ LIMIT 5;
 
 Đọc câu lệnh:
 
-- `FROM orders o`: chữ `o` là alias bảng (tên ngắn). Từ đây `o.order_id` nghĩa là cột `order_id` của bảng `orders`. Alias bảng giúp câu lệnh ngắn hơn. Khi hai bảng có cột trùng tên (cả hai bảng đều có `customer_id`), bạn bắt buộc ghi rõ cột của bảng nào: `o.customer_id` hoặc `orders.customer_id`. Alias chỉ thật sự bắt buộc khi một bảng xuất hiện hai lần trong câu (SELF JOIN, mục 6). Có thể viết `FROM orders AS o`, ý nghĩa như nhau.
+- `FROM orders o`: chữ `o` là alias bảng (tên ngắn). Từ đây `o.order_id` nghĩa là cột `order_id` của bảng `orders`. Alias bảng giúp câu lệnh ngắn hơn. Khi hai bảng có cột trùng tên (cả hai bảng đều có `customer_id`), bạn bắt buộc ghi rõ cột của bảng nào: `o.customer_id` hoặc `orders.customer_id`. Alias chỉ thật sự bắt buộc khi một bảng xuất hiện hai lần trong câu (SELF JOIN, [mục 6](#6-self-join-ghép-một-bảng-với-chính-nó)). Có thể viết `FROM orders AS o`, ý nghĩa như nhau.
 - `ON c.customer_id = o.customer_id`: điều kiện ghép. Với mỗi đơn hàng, database tìm khách có `customer_id` bằng `customer_id` của đơn.
 - `INNER JOIN` chỉ giữ những cặp tìm được nhau. Viết `JOIN` không có chữ nào phía trước cũng chính là `INNER JOIN`.
 
@@ -117,9 +117,9 @@ ORDER BY c.customer_id, o.order_id;
 | 18 | Mai Đức Uy | 23 | delivered |
 | 18 | Mai Đức Uy | 36 | delivered |
 
-Không có `WHERE`, câu này trả về 42 dòng: 40 dòng ghép được và 2 dòng của khách 16, 17. `WHERE c.customer_id >= 15` ở đây chỉ để in cho gọn, và nó lọc trên cột của bảng bên trái nên không ảnh hưởng tới việc giữ dòng (xem bẫy ở mục 9 để thấy khi nào `WHERE` gây hại).
+Không có `WHERE`, câu này trả về 42 dòng: 40 dòng ghép được và 2 dòng của khách 16, 17. `WHERE c.customer_id >= 15` ở đây chỉ để in cho gọn, và nó lọc trên cột của bảng bên trái nên không ảnh hưởng tới việc giữ dòng (xem bẫy ở [mục 9](#9-bẫy-1-điều-kiện-ở-where-biến-left-join-thành-inner-join) để thấy khi nào `WHERE` gây hại).
 
-Kết hợp với `GROUP BY` (Ngày 9) để đếm số đơn của mọi khách, kể cả người chưa mua:
+Kết hợp với `GROUP BY` ([Ngày 9](09-group-by-having.md)) để đếm số đơn của mọi khách, kể cả người chưa mua:
 
 ```sql
 SELECT c.customer_id, c.full_name, COUNT(o.order_id) AS so_don
@@ -341,7 +341,7 @@ WHERE oi.product_id IS NULL;
 | --- | --- |
 | ACC-009 | Lót chuột DSC XXL |
 
-Hãy kiểm tra `IS NULL` trên một cột không bao giờ NULL khi đã ghép được (khóa chính hoặc cột trong `ON`), như `o.order_id`. Nếu kiểm tra một cột vốn có thể NULL, như `o.note`, bạn sẽ lẫn cả các đơn có thật nhưng không ghi chú. Ngày 11 sẽ học cách viết khác cho cùng câu hỏi: `NOT EXISTS`.
+Hãy kiểm tra `IS NULL` trên một cột không bao giờ NULL khi đã ghép được (khóa chính hoặc cột trong `ON`), như `o.order_id`. Nếu kiểm tra một cột vốn có thể NULL, như `o.note`, bạn sẽ lẫn cả các đơn có thật nhưng không ghi chú. [Ngày 11](11-subquery.md) sẽ học cách viết khác cho cùng câu hỏi: `NOT EXISTS`.
 
 ## 9. Bẫy 1: điều kiện ở WHERE biến LEFT JOIN thành INNER JOIN
 
@@ -358,7 +358,7 @@ ORDER BY c.customer_id;
 
 Kết quả chỉ có 15 dòng, không có dòng nào bằng 0. Khách 9 (chỉ mua năm 2025), khách 16 và 17 (chưa mua) biến mất.
 
-Lý do nằm ở thứ tự thực thi (Ngày 9): `FROM ... LEFT JOIN` chạy trước, tạo ra dòng của khách 16 với `o.order_date` là NULL. Sau đó `WHERE` chạy: `NULL >= '2026-01-01'` không phải TRUE, nên dòng bị loại. Mọi dòng mà LEFT JOIN cố công giữ lại đều bị `WHERE` bỏ đi, kết quả giống hệt INNER JOIN.
+Lý do nằm ở thứ tự thực thi ([Ngày 9](09-group-by-having.md)): `FROM ... LEFT JOIN` chạy trước, tạo ra dòng của khách 16 với `o.order_date` là NULL. Sau đó `WHERE` chạy: `NULL >= '2026-01-01'` không phải TRUE, nên dòng bị loại. Mọi dòng mà LEFT JOIN cố công giữ lại đều bị `WHERE` bỏ đi, kết quả giống hệt INNER JOIN.
 
 Cách đúng: đưa điều kiện trên bảng bên phải vào `ON`. Khi đó điều kiện là một phần của việc "tìm cặp", không phải bộ lọc sau cùng:
 
@@ -390,7 +390,7 @@ ORDER BY c.customer_id;
 Quy tắc với `LEFT JOIN`:
 
 - Điều kiện trên bảng bên trái (bảng phải giữ hết): đặt ở `WHERE`.
-- Điều kiện trên bảng bên phải: đặt ở `ON`. Ngoại lệ duy nhất là `WHERE cot_ben_phai IS NULL` của anti-join (mục 8), vì đó chính là ý định lọc.
+- Điều kiện trên bảng bên phải: đặt ở `ON`. Ngoại lệ duy nhất là `WHERE cot_ben_phai IS NULL` của anti-join ([mục 8](#8-anti-join-tìm-cái-không-có)), vì đó chính là ý định lọc.
 
 Với `INNER JOIN`, đặt điều kiện ở `ON` hay `WHERE` cho cùng kết quả.
 
@@ -513,17 +513,17 @@ ORDER BY c.customer_id;
 | 16 | Tạ Quang Sơn | 1 | 0 |
 | 17 | Châu Ngọc Trâm | 1 | 0 |
 
-Tương tự, `SUM` của khách chưa mua ra NULL; dùng `COALESCE(SUM(...), 0)` (Ngày 5) nếu muốn hiện 0.
+Tương tự, `SUM` của khách chưa mua ra NULL; dùng `COALESCE(SUM(...), 0)` ([Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)) nếu muốn hiện 0.
 
-**4. WHERE trên bảng bên phải của LEFT JOIN.** Xem mục 9.
+**4. WHERE trên bảng bên phải của LEFT JOIN.** Xem [mục 9](#9-bẫy-1-điều-kiện-ở-where-biến-left-join-thành-inner-join).
 
-**5. JOIN hai bảng con rồi SUM.** Xem mục 10.
+**5. JOIN hai bảng con rồi SUM.** Xem [mục 10](#10-bẫy-2-join-hai-bảng-con-rồi-sum-bị-nhân-dòng).
 
 **6. Nhóm theo tên thay vì khóa.** `GROUP BY c.full_name` gộp hai khách `Nguyễn Văn An` làm một. Nhóm theo `c.customer_id`.
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Kết hợp nhiều bảng với JOIN** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Kết hợp nhiều bảng với JOIN**](../exercises/join-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

@@ -63,7 +63,7 @@ Cách đọc: `#` là khóa chính, `→` là khóa ngoại. Số ở hai đầu
 
 ### 3.1. Một nhiều (1-n): khóa ngoại nằm ở phía "nhiều"
 
-Một khách có nhiều đơn, mỗi đơn thuộc đúng một khách. Cột `orders.customer_id` trỏ về `customers`. Không bao giờ đặt danh sách đơn vào bảng khách (một cột `order_ids` chứa `"1,4,13"` vi phạm 1NF, xem mục 5).
+Một khách có nhiều đơn, mỗi đơn thuộc đúng một khách. Cột `orders.customer_id` trỏ về `customers`. Không bao giờ đặt danh sách đơn vào bảng khách (một cột `order_ids` chứa `"1,4,13"` vi phạm 1NF, xem [mục 5](#5-chuẩn-hóa-từng-bước)).
 
 ```sql
 SELECT c.customer_id, c.full_name, count(o.order_id) AS so_don
@@ -520,7 +520,7 @@ HAVING count(*) > 1;
 | --- | --- | --- |
 | 1 | Laptop | 2 |
 
-Muốn giữ quy tắc này phải dùng trigger (Ngày 18). Đây là lý do thực tế thường dừng ở 3NF: tách lên BCNF đôi khi làm mất khả năng kiểm tra một phụ thuộc bằng ràng buộc đơn giản. Hãy cân nhắc từng trường hợp.
+Muốn giữ quy tắc này phải dùng trigger ([Ngày 18](../../03-database-objects/lessons/18-triggers.md)). Đây là lý do thực tế thường dừng ở 3NF: tách lên BCNF đôi khi làm mất khả năng kiểm tra một phụ thuộc bằng ràng buộc đơn giản. Hãy cân nhắc từng trường hợp.
 
 ## 6. Khi nào phi chuẩn hóa?
 
@@ -548,9 +548,9 @@ Ngược lại, bảng `perf.orders` có sẵn cột `total_amount`: đọc nhan
 | Cách | Khi nào | Cái giá |
 | --- | --- | --- |
 | Tính lúc đọc (JOIN, SUM) | Mặc định, dữ liệu vừa phải | Tốn CPU mỗi lần đọc |
-| Materialized view (Ngày 19) | Báo cáo chấp nhận số liệu cũ vài phút | Phải `REFRESH` định kỳ |
-| Cột lưu sẵn + trigger (Ngày 18) | Đọc cực nhiều, cần số mới ngay | Ghi chậm hơn, logic đồng bộ phức tạp |
-| Bảng/kho riêng cho phân tích (OLAP) | Báo cáo nặng trên dữ liệu lớn (Ngày 25) | Hệ thống thứ hai phải đồng bộ |
+| Materialized view ([Ngày 19](../../03-database-objects/lessons/19-views.md)) | Báo cáo chấp nhận số liệu cũ vài phút | Phải `REFRESH` định kỳ |
+| Cột lưu sẵn + trigger ([Ngày 18](../../03-database-objects/lessons/18-triggers.md)) | Đọc cực nhiều, cần số mới ngay | Ghi chậm hơn, logic đồng bộ phức tạp |
+| Bảng/kho riêng cho phân tích (OLAP) | Báo cáo nặng trên dữ liệu lớn ([Ngày 25](25-big-data.md)) | Hệ thống thứ hai phải đồng bộ |
 
 Nguyên tắc chung: hệ thống OLTP (xử lý transaction hằng ngày) giữ chuẩn hóa, phần báo cáo (OLAP) có thể phi chuẩn hóa.
 
@@ -559,18 +559,18 @@ Nguyên tắc chung: hệ thống OLTP (xử lý transaction hằng ngày) giữ
 | Quyết định | Lý do |
 | --- | --- |
 | `order_items` có khóa chính `(order_id, product_id)` | Bảng trung gian của quan hệ n-n; một sản phẩm chỉ xuất hiện một lần mỗi đơn |
-| `order_items.unit_price` tách khỏi `products.price` | Giá lúc mua là sự thật lịch sử (mục 5.5) |
+| `order_items.unit_price` tách khỏi `products.price` | Giá lúc mua là sự thật lịch sử ([mục 5.5](#55-3nf-bỏ-phụ-thuộc-bắc-cầu)) |
 | Không có cột tổng tiền trong `orders` | Dữ liệu dẫn xuất, tính được từ `order_items`, tránh lệch |
 | `payments` là bảng riêng, không phải cột trong `orders` | Một đơn có thể trả nhiều lần (đơn 12 trả góp), hoặc chưa trả (đơn `pending`) |
 | `orders.employee_id` cho phép NULL | Đơn online không có nhân viên bán: quan hệ `0..1` |
 | `orders.shipping_city` tách khỏi `customers.city` | Hai sự thật khác nhau: nơi khách ở và nơi giao đơn này. `customer_id ↛ shipping_city` |
 | `categories.parent_id`, `employees.manager_id` | Cây nhiều cấp bằng quan hệ tự tham chiếu, thay vì cố định số cột cấp 1, cấp 2 |
-| Khóa thay thế `INT IDENTITY` + `UNIQUE` trên `sku`, `email` | Khóa chính ổn định, khóa tự nhiên vẫn không trùng (mục 4.1) |
-| `products.attributes` là `JSONB` | Thông số mỗi loại sản phẩm mỗi khác (laptop có CPU, cáp thì không). Cột đa trị này là ngoại lệ có chủ đích với 1NF, chỉ dùng cho dữ liệu không cần ràng buộc chặt (Ngày 22) |
-| `NUMERIC(12,0)` cho tiền, `TIMESTAMPTZ` cho thời điểm | Không sai số làm tròn; thời điểm không phụ thuộc múi giờ máy chủ (Ngày 2) |
-| Index trên các khóa ngoại hay JOIN hoặc có dòng cha bị xóa: `orders.customer_id`, `order_items.product_id`, `payments.order_id`, `products.category_id` (`order_items.order_id` đã nằm đầu khóa chính ghép) | PostgreSQL không tự tạo index cho khóa ngoại; JOIN và xóa dòng cha cần nó (Ngày 15). Ba khóa ngoại `categories.parent_id`, `employees.manager_id`, `orders.employee_id` **chưa có** index: các bảng này chỉ vài chục dòng nên quét toàn bảng vẫn rẻ. Với dữ liệu thật lớn nên thêm, đây là một bài luyện tốt |
+| Khóa thay thế `INT IDENTITY` + `UNIQUE` trên `sku`, `email` | Khóa chính ổn định, khóa tự nhiên vẫn không trùng ([mục 4.1](#41-các-loại-khóa)) |
+| `products.attributes` là `JSONB` | Thông số mỗi loại sản phẩm mỗi khác (laptop có CPU, cáp thì không). Cột đa trị này là ngoại lệ có chủ đích với 1NF, chỉ dùng cho dữ liệu không cần ràng buộc chặt ([Ngày 22](22-sql-json-practice.md)) |
+| `NUMERIC(12,0)` cho tiền, `TIMESTAMPTZ` cho thời điểm | Không sai số làm tròn; thời điểm không phụ thuộc múi giờ máy chủ ([Ngày 2](../../01-foundations/lessons/02-table-structure-and-data-types.md)) |
+| Index trên các khóa ngoại hay JOIN hoặc có dòng cha bị xóa: `orders.customer_id`, `order_items.product_id`, `payments.order_id`, `products.category_id` (`order_items.order_id` đã nằm đầu khóa chính ghép) | PostgreSQL không tự tạo index cho khóa ngoại; JOIN và xóa dòng cha cần nó ([Ngày 15](../../03-database-objects/lessons/15-index.md)). Ba khóa ngoại `categories.parent_id`, `employees.manager_id`, `orders.employee_id` **chưa có** index: các bảng này chỉ vài chục dòng nên quét toàn bảng vẫn rẻ. Với dữ liệu thật lớn nên thêm, đây là một bài luyện tốt |
 
-Điểm chưa tốt (cố ý để luyện tập): `customers.city` là chữ nhập tay nên có `TP. Hồ Chí Minh`, `TP.HCM`, `đà nẵng`. Đây là vấn đề chất lượng dữ liệu chứ không phải vi phạm dạng chuẩn. Nếu cần báo cáo theo thành phố chính xác, thêm bảng `cities` và cho `customers.city_id` trỏ tới, hoặc ít nhất làm sạch trước khi lưu (Ngày 5).
+Điểm chưa tốt (cố ý để luyện tập): `customers.city` là chữ nhập tay nên có `TP. Hồ Chí Minh`, `TP.HCM`, `đà nẵng`. Đây là vấn đề chất lượng dữ liệu chứ không phải vi phạm dạng chuẩn. Nếu cần báo cáo theo thành phố chính xác, thêm bảng `cities` và cho `customers.city_id` trỏ tới, hoặc ít nhất làm sạch trước khi lưu ([Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)).
 
 ## 8. Thực hành tốt
 
@@ -578,11 +578,11 @@ Nguyên tắc chung: hệ thống OLTP (xử lý transaction hằng ngày) giữ
 
 **Chọn kiểu dữ liệu theo ý nghĩa.** Tiền dùng `NUMERIC`, không dùng `FLOAT`. Thời điểm dùng `TIMESTAMPTZ`. Không lưu dữ liệu dẫn xuất dễ cũ: lưu `birth_date`, tính tuổi khi cần bằng `AGE()`, đừng lưu cột `age`.
 
-**Dùng NULL đúng nghĩa.** `NOT NULL` cho cột bắt buộc (tên khách, ngày đặt); cho phép NULL khi giá trị có thể thực sự chưa biết (email, ngày sinh). **Đừng thay NULL bằng giá trị giả** như `0`, `''`, `'1900-01-01'`: `MIN(birth_date)` (ra "khách sinh năm 1900") hay `COUNT(email)` sẽ tính cả giá trị giả và cho kết quả sai. NULL không làm truy vấn chậm, B-tree của PostgreSQL vẫn index được NULL; cái cần nhớ là các bẫy logic của NULL (`= NULL`, `NOT IN` khi có NULL, Ngày 3 và 11). `DEFAULT` dành cho giá trị mặc định có thật (`status DEFAULT 'pending'`, `created_at DEFAULT now()`).
+**Dùng NULL đúng nghĩa.** `NOT NULL` cho cột bắt buộc (tên khách, ngày đặt); cho phép NULL khi giá trị có thể thực sự chưa biết (email, ngày sinh). **Đừng thay NULL bằng giá trị giả** như `0`, `''`, `'1900-01-01'`: `MIN(birth_date)` (ra "khách sinh năm 1900") hay `COUNT(email)` sẽ tính cả giá trị giả và cho kết quả sai. NULL không làm truy vấn chậm, B-tree của PostgreSQL vẫn index được NULL; cái cần nhớ là các bẫy logic của NULL (`= NULL`, `NOT IN` khi có NULL, [Ngày 3](../../01-foundations/lessons/03-select-where.md) và [11](../../02-aggregation-and-joins/lessons/11-subquery.md)). `DEFAULT` dành cho giá trị mặc định có thật (`status DEFAULT 'pending'`, `created_at DEFAULT now()`).
 
 **Để database giữ quy tắc.** Khóa ngoại, `UNIQUE`, `CHECK`, `NOT NULL` chặn dữ liệu sai bất kể ứng dụng nào ghi vào. Kiểm tra ở ứng dụng là thêm, không phải thay thế.
 
-**Index có chủ đích.** Index các cột khóa ngoại và cột hay lọc, sắp xếp; mỗi index làm chậm `INSERT`, `UPDATE` (Ngày 15). Bảng rất lớn theo thời gian thì cân nhắc partition (Ngày 25).
+**Index có chủ đích.** Index các cột khóa ngoại và cột hay lọc, sắp xếp; mỗi index làm chậm `INSERT`, `UPDATE` ([Ngày 15](../../03-database-objects/lessons/15-index.md)). Bảng rất lớn theo thời gian thì cân nhắc partition ([Ngày 25](25-big-data.md)).
 
 ## Lỗi thường gặp
 
@@ -594,13 +594,13 @@ Nguyên tắc chung: hệ thống OLTP (xử lý transaction hằng ngày) giữ
 
 **4. Chép giá trị hiện tại thay vì lưu sự thật lịch sử, hoặc ngược lại.** Dòng hàng phải có giá lúc mua (`unit_price`); nhưng thông tin khách (tên, thành phố hiện tại) thì không chép vào đơn.
 
-**5. Lưu tổng, tuổi, số lượng đếm được mà không có cơ chế đồng bộ.** Nếu thật sự cần, đi kèm trigger, transaction hoặc materialized view (mục 6).
+**5. Lưu tổng, tuổi, số lượng đếm được mà không có cơ chế đồng bộ.** Nếu thật sự cần, đi kèm trigger, transaction hoặc materialized view ([mục 6](#6-khi-nào-phi-chuẩn-hóa)).
 
-**6. Chuẩn hóa quá mức.** Tách mỗi cột ra một bảng, hoặc tách bảng 1-1 không có lý do (mục 3.2), làm mọi truy vấn phải JOIN 6, 7 bảng. Chuẩn hóa để loại dư thừa, không phải để có nhiều bảng.
+**6. Chuẩn hóa quá mức.** Tách mỗi cột ra một bảng, hoặc tách bảng 1-1 không có lý do ([mục 3.2](#32-một-một-1-1-khóa-ngoại-kiêm-khóa-chính-hoặc-unique)), làm mọi truy vấn phải JOIN 6, 7 bảng. Chuẩn hóa để loại dư thừa, không phải để có nhiều bảng.
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Thiết kế cơ sở dữ liệu** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Thiết kế cơ sở dữ liệu**](../exercises/database-design-best-practices-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 
@@ -619,4 +619,4 @@ Phần bài tập của bài này nằm ở bài tập **Bài tập: Thiết k�
 - [Thêm 4 index làm INSERT chậm 6 lần: cái giá không ai nhắc khi bảo bạn đánh index](https://tiennhm.io.vn/blog/chi-phi-ghi-cua-index) — Mọi hướng dẫn tối ưu đều bảo thêm index, rất ít bài nói về hoá đơn.
 - [Hai giao dịch cùng cộng 100, số dư chỉ tăng 100: isolation level qua thí nghiệm thật](https://tiennhm.io.vn/blog/sql-isolation-level-lost-update-phantom-read) — Hai phiên cùng đọc số dư 1000 rồi cùng ghi 1100.
 - [Có index rồi mà truy vấn vẫn quét toàn bảng? Sargability và một hàm bọc quanh cột](https://tiennhm.io.vn/blog/sql-index-khong-duoc-dung-sargable) — Cột đã có index, câu WHERE lọc đúng cột đó, nhưng execution plan vẫn là Seq Scan.
-- [Vì sao NOT IN của bạn trả về 0 dòng? Logic ba trị của SQL và cái bẫy NULL](https://tiennhm.io.vn/blog/sql-null-not-in-three-valued-logic) — các bẫy NULL nhắc ở mục 8.
+- [Vì sao NOT IN của bạn trả về 0 dòng? Logic ba trị của SQL và cái bẫy NULL](https://tiennhm.io.vn/blog/sql-null-not-in-three-valued-logic) — các bẫy NULL nhắc ở [mục 8](#8-thực-hành-tốt).

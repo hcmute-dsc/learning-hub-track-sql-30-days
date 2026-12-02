@@ -117,7 +117,7 @@ Kết quả:
 | 3 | Trần Quốc Bảo | 0 | 0 |
 | 7 | Lâm Gia Huy | 0 | 0 |
 
-Ba điểm: điều kiện `status` đặt ở `ON` để không mất nhân viên chưa bán (mục 9 của [Ngày 10](../../lessons/10-join.md)); JOIN thứ hai cũng phải là `LEFT JOIN`, nếu không các dòng NULL từ JOIN thứ nhất sẽ bị loại; `COUNT(DISTINCT o.order_id)` vì mỗi đơn có thể có nhiều dòng hàng. Ở đây chỉ JOIN một bảng con (`order_items`) nên không bị nhân dòng như mục 10 của Ngày 10.
+Ba điểm: điều kiện `status` đặt ở `ON` để không mất nhân viên chưa bán ([mục 9](../../lessons/10-join.md#9-bẫy-1-điều-kiện-ở-where-biến-left-join-thành-inner-join) của [Ngày 10](../../lessons/10-join.md)); JOIN thứ hai cũng phải là `LEFT JOIN`, nếu không các dòng NULL từ JOIN thứ nhất sẽ bị loại; `COUNT(DISTINCT o.order_id)` vì mỗi đơn có thể có nhiều dòng hàng. Ở đây chỉ JOIN một bảng con (`order_items`) nên không bị nhân dòng như [mục 10 của Ngày 10](../../lessons/10-join.md#10-bẫy-2-join-hai-bảng-con-rồi-sum-bị-nhân-dòng).
 </details>
 
 **Bài 5.** Với mỗi người có cấp dưới, cho biết họ quản lý trực tiếp bao nhiêu người.
@@ -212,7 +212,7 @@ Kết quả:
 | 1 | Nguyễn Văn An | 10 | Dương Minh Khoa | TP. Hồ Chí Minh |
 | 4 | Phạm Minh Duy | 10 | Dương Minh Khoa | TP. Hồ Chí Minh |
 
-Có `customer_id` nên phân biệt được hai khách `Nguyễn Văn An` (1 ở TP. Hồ Chí Minh, 15 ở Hà Nội). `a.customer_id < b.customer_id` vừa loại cặp (A, A) vừa chỉ giữ một trong hai chiều (A, B) và (B, A). Khách có `city` NULL không ghép với ai (`NULL = NULL` không phải TRUE). Dữ liệu bẩn làm sót cặp: `TP.HCM`, `Hồ Chí Minh`, `đà nẵng` không khớp với cách viết chuẩn. Muốn ghép đúng phải làm sạch `city` trước (Ngày 5).
+Có `customer_id` nên phân biệt được hai khách `Nguyễn Văn An` (1 ở TP. Hồ Chí Minh, 15 ở Hà Nội). `a.customer_id < b.customer_id` vừa loại cặp (A, A) vừa chỉ giữ một trong hai chiều (A, B) và (B, A). Khách có `city` NULL không ghép với ai (`NULL = NULL` không phải TRUE). Dữ liệu bẩn làm sót cặp: `TP.HCM`, `Hồ Chí Minh`, `đà nẵng` không khớp với cách viết chuẩn. Muốn ghép đúng phải làm sạch `city` trước ([Ngày 5](../../../01-foundations/lessons/05-operators-expressions.md)).
 </details>
 
 **Bài 8.** Tính doanh thu (đơn có `status NOT IN ('pending', 'cancelled')`) theo danh mục cha trực tiếp của danh mục sản phẩm. Ví dụ sản phẩm thuộc `Điện thoại` thì tính vào `Điện thoại & Tablet`.
@@ -244,5 +244,5 @@ Kết quả:
 | Phụ kiện | 65657000 |
 | Máy tính | 42330000 |
 
-Đây là JOIN 5 bảng, trong đó `categories` xuất hiện hai lần với hai vai (`con`, `cha`). Lưu ý `Laptop` lại là con của `Máy tính`: muốn cộng dồn đến danh mục gốc, bạn phải đi lên nhiều cấp, việc của CTE đệ quy ở Ngày 29.
+Đây là JOIN 5 bảng, trong đó `categories` xuất hiện hai lần với hai vai (`con`, `cha`). Lưu ý `Laptop` lại là con của `Máy tính`: muốn cộng dồn đến danh mục gốc, bạn phải đi lên nhiều cấp, việc của CTE đệ quy ở [Ngày 29](../../../04-sql-in-practice/lessons/29-recursive-queries-window-functions.md).
 </details>

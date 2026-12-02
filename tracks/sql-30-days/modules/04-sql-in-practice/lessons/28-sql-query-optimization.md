@@ -21,7 +21,7 @@ authors:
 license: "MIT"
 ---
 
-> **Tóm tắt:** Ngày 15 học tạo index, Ngày 20 học đọc plan. Bài này ghép hai kỹ năng đó để sửa truy vấn chậm: viết điều kiện sao cho index dùng được (sargable), viết lại subquery, chọn giữa `EXISTS`, `IN` và `JOIN`, chỉ lấy cột cần, phân trang keyset, tránh N+1. Các kết luận về tốc độ đều được đo bằng `EXPLAIN ANALYZE` trên schema `perf`.
+> **Tóm tắt:** [Ngày 15](../../03-database-objects/lessons/15-index.md) học tạo index, [Ngày 20](../../03-database-objects/lessons/20-query-performance.md) học đọc plan. Bài này ghép hai kỹ năng đó để sửa truy vấn chậm: viết điều kiện sao cho index dùng được (sargable), viết lại subquery, chọn giữa `EXISTS`, `IN` và `JOIN`, chỉ lấy cột cần, phân trang keyset, tránh N+1. Các kết luận về tốc độ đều được đo bằng `EXPLAIN ANALYZE` trên schema `perf`.
 
 **Sau bài này bạn có thể:**
 
@@ -49,7 +49,7 @@ flowchart TD
     F --> G
 ```
 
-Quy ước giống Ngày 15 và 20: ví dụ chạy trên schema `perf` (xem [setup/README.md](../../../setup/README.md)), bắt đầu từ trạng thái chỉ có index của khóa chính; ví dụ nào tạo index thì tự `DROP INDEX` ở cuối; tắt chạy song song để plan gọn:
+Quy ước giống [Ngày 15](../../03-database-objects/lessons/15-index.md) và [20](../../03-database-objects/lessons/20-query-performance.md): ví dụ chạy trên schema `perf` (xem [setup/README.md](../../../setup/README.md)), bắt đầu từ trạng thái chỉ có index của khóa chính; ví dụ nào tạo index thì tự `DROP INDEX` ở cuối; tắt chạy song song để plan gọn:
 
 ```sql
 SET max_parallel_workers_per_gather = 0;
@@ -260,7 +260,7 @@ SELECT customer_id, email FROM perf.customers WHERE email LIKE 'user4242%' ORDER
 | `EXTRACT(YEAR FROM order_date) = 2025` | `order_date >= '2025-01-01' AND order_date < '2026-01-01'` |
 | `order_date::date = '2026-09-15'` | `order_date >= '2026-09-15' AND order_date < '2026-09-16'` |
 | `total_amount * 1.1 > 33000000` | `total_amount > 33000000 / 1.1` |
-| `lower(email) = 'x@y.com'` | Lưu email đã chuẩn hóa chữ thường, hoặc expression index `lower(email)` (Ngày 15) |
+| `lower(email) = 'x@y.com'` | Lưu email đã chuẩn hóa chữ thường, hoặc expression index `lower(email)` ([Ngày 15](../../03-database-objects/lessons/15-index.md)) |
 | `email LIKE '%abc'` | Không viết lại được bằng B-tree; xem lại yêu cầu tìm kiếm |
 
 ## Viết lại truy vấn
@@ -291,7 +291,7 @@ Cả hai cho:
          ->  Seq Scan on customers c  (cost=0.00..10.70 rows=70 width=222)
 ```
 
-(`rows=200`, `rows=70` khác xa 40 và 18 dòng thật vì các bảng `shop` chưa được `ANALYZE`, xem Ngày 20.)
+(`rows=200`, `rows=70` khác xa 40 và 18 dòng thật vì các bảng `shop` chưa được `ANALYZE`, xem [Ngày 20](../../03-database-objects/lessons/20-query-performance.md).)
 
 Tích Descartes chỉ xảy ra khi **quên điều kiện nối**:
 
@@ -309,7 +309,7 @@ SELECT COUNT(*) FROM customers c, orders o WHERE c.customer_id = o.customer_id; 
 
 ### Subquery tương quan trong SELECT
 
-Tính tổng chi tiêu của mỗi khách ở Huế bằng subquery tương quan (chạy lại một lần cho mỗi dòng khách, Ngày 11). Khi `perf.orders.customer_id` **chưa có index**, chỉ cần xem plan dự kiến:
+Tính tổng chi tiêu của mỗi khách ở Huế bằng subquery tương quan (chạy lại một lần cho mỗi dòng khách, [Ngày 11](../../02-aggregation-and-joins/lessons/11-subquery.md)). Khi `perf.orders.customer_id` **chưa có index**, chỉ cần xem plan dự kiến:
 
 ```sql
 EXPLAIN
@@ -547,7 +547,7 @@ RESET statement_timeout;
 ERROR:  canceling statement due to statement timeout
 ```
 
-PostgreSQL không đổi được `NOT IN` thành Anti Join vì ngữ nghĩa của nó khác khi có `NULL`: nếu subquery trả về dù chỉ một `NULL`, `NOT IN` cho kết quả rỗng (bẫy đã học ở Ngày 11). Planner phải tôn trọng ngữ nghĩa đó, nên chỉ còn cách chạy subplan. (Khi danh sách đủ nhỏ để vừa `work_mem`, PostgreSQL dùng một bảng băm, gọi là "hashed SubPlan", và nhanh hơn nhiều; ở đây 1 triệu giá trị không vừa 4MB mặc định.) Vậy cả về đúng đắn lẫn tốc độ: **dùng `NOT EXISTS` thay cho `NOT IN (subquery)`**.
+PostgreSQL không đổi được `NOT IN` thành Anti Join vì ngữ nghĩa của nó khác khi có `NULL`: nếu subquery trả về dù chỉ một `NULL`, `NOT IN` cho kết quả rỗng (bẫy đã học ở [Ngày 11](../../02-aggregation-and-joins/lessons/11-subquery.md)). Planner phải tôn trọng ngữ nghĩa đó, nên chỉ còn cách chạy subplan. (Khi danh sách đủ nhỏ để vừa `work_mem`, PostgreSQL dùng một bảng băm, gọi là "hashed SubPlan", và nhanh hơn nhiều; ở đây 1 triệu giá trị không vừa 4MB mặc định.) Vậy cả về đúng đắn lẫn tốc độ: **dùng `NOT EXISTS` thay cho `NOT IN (subquery)`**.
 
 ## Chỉ lấy cột cần: covering index
 
@@ -625,7 +625,7 @@ DROP INDEX perf.idx_orders_date_incl;
  Execution Time: 12.732 ms
 ```
 
-Lại phải đọc 7.652 trang bảng, vì `status` và `customer_id` không có trong index. (Thời gian lần này thấp hơn lần đầu vì các trang đã nằm sẵn trong bộ nhớ: `hit=7738`, không còn `read`. Đây là lý do Ngày 20 khuyên nhìn `Buffers` chứ không chỉ nhìn thời gian.)
+Lại phải đọc 7.652 trang bảng, vì `status` và `customer_id` không có trong index. (Thời gian lần này thấp hơn lần đầu vì các trang đã nằm sẵn trong bộ nhớ: `hit=7738`, không còn `read`. Đây là lý do [Ngày 20](../../03-database-objects/lessons/20-query-performance.md) khuyên nhìn `Buffers` chứ không chỉ nhìn thời gian.)
 
 Index Only Scan còn phụ thuộc `VACUUM`: `Heap Fetches` là số lần vẫn phải mở bảng vì trang chưa được đánh dấu "mọi dòng đều nhìn thấy được". Bảng vừa bị sửa nhiều thì con số này tăng; autovacuum sẽ dọn dần, hoặc bạn chạy `VACUUM perf.orders;`.
 
@@ -633,7 +633,7 @@ Index Only Scan còn phụ thuộc `VACUUM`: `Heap Fetches` là số lần vẫn
 
 ## Phân trang keyset thay cho OFFSET
 
-Ngày 4 đã nhắc: `OFFSET n` vẫn phải đọc rồi bỏ đi `n` dòng. Phân trang đơn hàng theo thời gian, có index `(order_date, order_id)` (thêm `order_id` để thứ tự là duy nhất khi hai đơn trùng giờ):
+[Ngày 4](../../01-foundations/lessons/04-order-by-limit.md) đã nhắc: `OFFSET n` vẫn phải đọc rồi bỏ đi `n` dòng. Phân trang đơn hàng theo thời gian, có index `(order_date, order_id)` (thêm `order_id` để thứ tự là duy nhất khi hai đơn trùng giờ):
 
 ```sql
 CREATE INDEX idx_orders_date_id ON perf.orders (order_date, order_id);
@@ -731,7 +731,7 @@ DROP INDEX perf.idx_orders_date_id;
 
 ## Vấn đề N+1
 
-N+1 không nằm trong một câu SQL nào, mà nằm ở **cách ứng dụng gọi SQL**. Ví dụ trang "đơn hàng mới nhất" viết bằng Python (psycopg, Ngày 23):
+N+1 không nằm trong một câu SQL nào, mà nằm ở **cách ứng dụng gọi SQL**. Ví dụ trang "đơn hàng mới nhất" viết bằng Python (psycopg, [Ngày 23](23-sql-connect-apps.md)):
 
 ```python
 # Sai: 1 truy vấn lấy đơn + N truy vấn lấy tên khách
@@ -769,7 +769,7 @@ Với ORM, dùng tính năng tải kèm (eager loading, ví dụ `joinedload`/`s
 
 ## Báo cáo lặp lại: tổng hợp sẵn
 
-Có những truy vấn đã tối ưu hết mức mà vẫn phải đọc phần lớn bảng, ví dụ doanh thu từng tháng của mọi đơn đã giao. Nếu báo cáo được mở hàng trăm lần mỗi ngày còn dữ liệu cũ không đổi, hãy **tính sẵn** bằng materialized view (Ngày 19) và làm mới định kỳ. Bài tập 6 đo cụ thể. Hai điều cần nhớ:
+Có những truy vấn đã tối ưu hết mức mà vẫn phải đọc phần lớn bảng, ví dụ doanh thu từng tháng của mọi đơn đã giao. Nếu báo cáo được mở hàng trăm lần mỗi ngày còn dữ liệu cũ không đổi, hãy **tính sẵn** bằng materialized view ([Ngày 19](../../03-database-objects/lessons/19-views.md)) và làm mới định kỳ. [Bài tập 6](../exercises/sql-query-optimization-exercises/statement.md) đo cụ thể. Hai điều cần nhớ:
 
 - Materialized view **không tự cập nhật**. Phải chạy `REFRESH MATERIALIZED VIEW ...` (theo lịch, hoặc sau mỗi lần nạp dữ liệu). Giữa hai lần làm mới, báo cáo trả số liệu cũ.
 - Khi bảng lớn tới mức chính việc quét cũng quá tốn, cách tổ chức dữ liệu như partition (chia bảng theo tháng, chỉ đọc phần cần) là chủ đề của [Ngày 25](25-big-data.md).
@@ -790,13 +790,13 @@ Có những truy vấn đã tối ưu hết mức mà vẫn phải đọc phần
 
 **6. `OFFSET` lớn cho trang sâu.** Dùng keyset khi giao diện cho phép.
 
-**7. Sửa nhiều thứ cùng lúc.** Tạo ba index và viết lại câu cùng một lượt thì không biết thay đổi nào có tác dụng, và giữ lại cả những index vô dụng (mỗi index làm chậm ghi, Ngày 15). Sửa từng thứ, đo sau mỗi thay đổi, xóa index không giúp gì.
+**7. Sửa nhiều thứ cùng lúc.** Tạo ba index và viết lại câu cùng một lượt thì không biết thay đổi nào có tác dụng, và giữ lại cả những index vô dụng (mỗi index làm chậm ghi, [Ngày 15](../../03-database-objects/lessons/15-index.md)). Sửa từng thứ, đo sau mỗi thay đổi, xóa index không giúp gì.
 
 > **Ghi chú dialect:** Các nguyên tắc trong bài (sargability, tránh `NOT IN`, keyset, N+1) đúng với mọi hệ quản trị, nhưng cách xem plan khác nhau: MySQL dùng `EXPLAIN` / `EXPLAIN ANALYZE` (từ 8.0.18), SQL Server dùng Actual Execution Plan hoặc `SET STATISTICS IO, TIME ON`. Kết quả "IN và EXISTS cùng plan" là của PostgreSQL; hệ quản trị khác có thể xử lý khác, nên vẫn phải đo.
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Tối ưu truy vấn** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Tối ưu truy vấn**](../exercises/sql-query-optimization-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

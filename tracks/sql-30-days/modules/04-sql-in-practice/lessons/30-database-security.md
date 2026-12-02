@@ -31,7 +31,7 @@ license: "MIT"
 
 **Cần biết trước:** [Ngày 19](../../03-database-objects/lessons/19-views.md) (view), [Ngày 17](../../03-database-objects/lessons/17-stored-procedures-functions.md) (PL/pgSQL), [Ngày 23](23-sql-connect-apps.md) (kết nối từ ứng dụng, truy vấn tham số hóa).
 
-Bài này tạo role (cấp cluster, dùng chung cho mọi database trên server) và sửa quyền của database `sql_challenge`. Cuối bài có mục dọn dẹp. Muốn đưa dữ liệu `shop` về như cũ, chạy lại hai file init (mục "Làm lại từ đầu" trong [setup/README.md](../../../setup/README.md)).
+Bài này tạo role (cấp cluster, dùng chung cho mọi database trên server) và sửa quyền của database `sql_challenge`. Cuối bài có mục dọn dẹp. Muốn đưa dữ liệu `shop` về như cũ, chạy lại hai file init (mục "Làm lại từ đầu" trong [setup/README.md](../../../setup/README.md#làm-lại-từ-đầu)).
 
 ## Role: user và nhóm quyền
 
@@ -228,7 +228,7 @@ Lệnh này áp dụng cho bảng do chính role chạy lệnh (ở đây là `p
 
 ## Chỉ cho xem một số cột
 
-Nhân viên chăm sóc khách hàng cần gọi điện cho khách, nhưng không cần email hay ngày sinh. Có hai cách: quyền mức cột, hoặc một view chỉ chứa các cột được phép (Ngày 19) rồi cấp quyền trên view.
+Nhân viên chăm sóc khách hàng cần gọi điện cho khách, nhưng không cần email hay ngày sinh. Có hai cách: quyền mức cột, hoặc một view chỉ chứa các cột được phép ([Ngày 19](../../03-database-objects/lessons/19-views.md)) rồi cấp quyền trên view.
 
 ```sql
 CREATE ROLE support_staff NOLOGIN;
@@ -330,7 +330,7 @@ DROP POLICY sales_own_orders ON orders;
 ALTER TABLE orders DISABLE ROW LEVEL SECURITY;
 ```
 
-RLS thường dùng cho ứng dụng nhiều khách hàng (multi-tenant) chung một bảng. Tìm hiểu thêm ở mục Đọc thêm.
+RLS thường dùng cho ứng dụng nhiều khách hàng (multi-tenant) chung một bảng. Tìm hiểu thêm ở [mục Đọc thêm](#đọc-thêm).
 
 ## SQL injection
 
@@ -727,7 +727,7 @@ DROP EXTENSION IF EXISTS pgcrypto;
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Bảo mật cơ sở dữ liệu** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Bảo mật cơ sở dữ liệu**](../exercises/database-security-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

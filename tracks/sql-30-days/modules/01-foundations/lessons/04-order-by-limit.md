@@ -144,7 +144,7 @@ ORDER BY profit DESC;
 
 (... tổng 24 dòng)
 
-Hai sản phẩm chưa có giá nhập (lãi là `NULL`) lại nằm đầu bảng. Mục 2 giải thích và sửa chuyện này.
+Hai sản phẩm chưa có giá nhập (lãi là `NULL`) lại nằm đầu bảng. [Mục 2](#2-null-khi-sắp-xếp-nulls-first-nulls-last) giải thích và sửa chuyện này.
 
 Có thể sắp theo cột không xuất hiện trong `SELECT`. Khách ở Hà Nội, ai đăng ký gần đây nhất đứng đầu:
 
@@ -534,7 +534,7 @@ Thời gian đo trên máy tác giả, mỗi câu chạy 3 lần (máy bạn s�
 
 <small>File gốc: [nền sáng](../../../assets/diagrams/order-by-limit/offset-va-keyset.html) · [nền tối](../../../assets/diagrams/order-by-limit/offset-va-keyset-dark.html)</small>
 
-Câu keyset nhanh vì `order_id` là khóa chính, đã có sẵn một **index** (Ngày 2 đã thấy nó trong `\d`), giống mục lục của cuốn sách: PostgreSQL tra thẳng tới chỗ `order_id > 900000` thay vì đọc từ đầu. Index học kỹ ở [Ngày 15](../../03-database-objects/lessons/15-index.md).
+Câu keyset nhanh vì `order_id` là khóa chính, đã có sẵn một **index** ([Ngày 2](02-table-structure-and-data-types.md) đã thấy nó trong `\d`), giống mục lục của cuốn sách: PostgreSQL tra thẳng tới chỗ `order_id > 900000` thay vì đọc từ đầu. Index học kỹ ở [Ngày 15](../../03-database-objects/lessons/15-index.md).
 
 Đổi lại, keyset có giới hạn: chỉ đi được "trang tiếp theo"/"trang trước", không nhảy thẳng tới trang 537 được; ứng dụng phải nhớ giá trị cuối của trang trước. Vì vậy:
 
@@ -554,7 +554,7 @@ SELECT order_id FROM orders LIMIT 5;
 SELECT order_id FROM orders ORDER BY order_date DESC LIMIT 5;
 ```
 
-**2. Phân trang không có cột phá hòa.** Dòng bị lặp ở hai trang hoặc biến mất (ví dụ khách id 7 và 13 ở mục 4). Luôn thêm khóa chính vào cuối `ORDER BY` khi phân trang.
+**2. Phân trang không có cột phá hòa.** Dòng bị lặp ở hai trang hoặc biến mất (ví dụ khách id 7 và 13 ở [mục 4](#4-offset-bỏ-qua-n-dòng-phân-trang)). Luôn thêm khóa chính vào cuối `ORDER BY` khi phân trang.
 
 **3. Quên NULL khi sắp giảm dần.** `ORDER BY profit DESC` đưa sản phẩm chưa có giá nhập lên đầu bảng xếp hạng lãi. Viết `DESC NULLS LAST`.
 
@@ -566,7 +566,7 @@ SELECT order_id FROM orders ORDER BY order_date DESC LIMIT 5;
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: ORDER BY và LIMIT, sắp xếp và phân trang** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: ORDER BY và LIMIT, sắp xếp và phân trang**](../exercises/order-by-limit-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

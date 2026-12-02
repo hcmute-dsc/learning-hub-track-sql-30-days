@@ -43,7 +43,7 @@ NoSQL thường được hiểu là "Not only SQL": các database không tổ ch
 | Wide-column | Dòng được nhóm theo partition key, mỗi partition chứa rất nhiều dòng sắp theo một khóa | Apache Cassandra, ScyllaDB, HBase | Ghi cực nhiều theo thời gian: log, dữ liệu cảm biến IoT, tin nhắn |
 | Graph | Đỉnh và cạnh có thuộc tính | Neo4j, Amazon Neptune | Quan hệ nhiều tầng: mạng bạn bè, gợi ý, phát hiện gian lận |
 
-Nhiều hệ ngày nay thuộc nhiều loại cùng lúc (DynamoDB vừa key-value vừa document). Ngược lại, PostgreSQL với kiểu `JSONB` (Ngày 22) cũng làm được phần lớn việc của một document store.
+Nhiều hệ ngày nay thuộc nhiều loại cùng lúc (DynamoDB vừa key-value vừa document). Ngược lại, PostgreSQL với kiểu `JSONB` ([Ngày 22](22-sql-json-practice.md)) cũng làm được phần lớn việc của một document store.
 
 ## 2. So sánh SQL và NoSQL
 
@@ -64,11 +64,11 @@ Mỗi hệ NoSQL có ngôn ngữ truy vấn riêng; Cassandra có CQL trông gi�
 Hai điểm hay bị nói sai:
 
 - "NoSQL không có transaction": sai với MongoDB 4.0 trở đi, và với nhiều hệ khác. Đúng hơn là: mức hỗ trợ transaction tùy từng hệ, và nhiều hệ khuyến khích thiết kế để mỗi thao tác chỉ chạm một bản ghi.
-- "SQL không mở rộng ngang được": SQL mở rộng ngang khó hơn, nhưng làm được (replica, sharding ở Ngày 25). Có cả một nhóm hệ gọi là NewSQL (CockroachDB, Google Spanner, TiDB, YugabyteDB) giữ SQL và transaction ACID nhưng tự chia dữ liệu ra nhiều máy.
+- "SQL không mở rộng ngang được": SQL mở rộng ngang khó hơn, nhưng làm được (replica, sharding ở [Ngày 25](25-big-data.md)). Có cả một nhóm hệ gọi là NewSQL (CockroachDB, Google Spanner, TiDB, YugabyteDB) giữ SQL và transaction ACID nhưng tự chia dữ liệu ra nhiều máy.
 
 ## 3. ACID và CAP là hai chuyện khác nhau
 
-**ACID** (Ngày 16) là tính chất của **transaction**: Atomicity, Consistency, Isolation, Durability. Chữ C ở đây nghĩa là transaction đưa dữ liệu từ trạng thái hợp lệ sang trạng thái hợp lệ (không vi phạm constraint).
+**ACID** ([Ngày 16](../../03-database-objects/lessons/16-transactions-acid.md)) là tính chất của **transaction**: Atomicity, Consistency, Isolation, Durability. Chữ C ở đây nghĩa là transaction đưa dữ liệu từ trạng thái hợp lệ sang trạng thái hợp lệ (không vi phạm constraint).
 
 **CAP** là định lý về **hệ phân tán** (dữ liệu nằm trên nhiều máy nối qua mạng). Ba tính chất:
 
@@ -76,7 +76,7 @@ Hai điểm hay bị nói sai:
 - **A**vailability: mọi yêu cầu tới máy còn sống đều được trả lời.
 - **P**artition tolerance: hệ vẫn chạy khi mạng giữa các máy bị đứt.
 
-Mạng đứt là chuyện chắc chắn sẽ xảy ra, nên khi nó xảy ra, hệ phải chọn: **từ chối phục vụ để giữ nhất quán (CP)** hay **vẫn phục vụ nhưng có thể trả dữ liệu cũ (AP)**. CAP áp dụng cho mọi hệ phân tán, kể cả PostgreSQL có replica (Ngày 25: đọc từ replica có thể thấy dữ liệu cũ). Chữ C của CAP cũng khác chữ C của ACID.
+Mạng đứt là chuyện chắc chắn sẽ xảy ra, nên khi nó xảy ra, hệ phải chọn: **từ chối phục vụ để giữ nhất quán (CP)** hay **vẫn phục vụ nhưng có thể trả dữ liệu cũ (AP)**. CAP áp dụng cho mọi hệ phân tán, kể cả PostgreSQL có replica ([Ngày 25](25-big-data.md): đọc từ replica có thể thấy dữ liệu cũ). Chữ C của CAP cũng khác chữ C của ACID.
 
 Nhiều hệ AP mô tả mình bằng **BASE** (Basically Available, Soft state, Eventually consistent): luôn phục vụ, dữ liệu giữa các máy có thể lệch tạm thời và sẽ khớp lại sau (nhất quán cuối cùng, eventual consistency). Nhiều hệ cho chỉnh mức nhất quán theo từng truy vấn (Cassandra, MongoDB đều có), nên CAP là một lựa chọn cấu hình hơn là một nhãn cố định của sản phẩm.
 
@@ -84,7 +84,7 @@ Nhiều hệ AP mô tả mình bằng **BASE** (Basically Available, Soft state,
 
 Đơn 12 của DSC Shop trong PostgreSQL nằm rải ở bốn bảng: `orders`, `customers`, `order_items`, `products`. Muốn xem trọn đơn phải JOIN. Trong MongoDB, cách thường gặp là lưu cả đơn thành **một document**, lồng (embed) thông tin khách và danh sách sản phẩm vào trong.
 
-PostgreSQL có thể dựng đúng document đó từ các bảng. `jsonb_build_object` tạo một đối tượng JSON từ các cặp khóa, giá trị; `jsonb_agg` là hàm tổng hợp như `SUM` (Ngày 8), nhưng gom nhiều dòng thành một mảng JSON:
+PostgreSQL có thể dựng đúng document đó từ các bảng. `jsonb_build_object` tạo một đối tượng JSON từ các cặp khóa, giá trị; `jsonb_agg` là hàm tổng hợp như `SUM` ([Ngày 8](../../02-aggregation-and-joins/lessons/08-aggregate-functions.md)), nhưng gom nhiều dòng thành một mảng JSON:
 
 ```sql
 SELECT jsonb_pretty(
@@ -154,7 +154,7 @@ db.orders.find({ "items.sku": "LAP-002" }, { order_id: 1, status: 1 });
 
 | Dữ liệu được lồng | Hệ quả |
 | --- | --- |
-| `customer.full_name`, `city` | Lặp lại trong mọi đơn của khách. Khách đổi tên hay chuyển nhà thì phải sửa nhiều document, sót một cái là dữ liệu mâu thuẫn. Đây đúng là dị thường cập nhật mà chuẩn hóa (Ngày 27) loại bỏ |
+| `customer.full_name`, `city` | Lặp lại trong mọi đơn của khách. Khách đổi tên hay chuyển nhà thì phải sửa nhiều document, sót một cái là dữ liệu mâu thuẫn. Đây đúng là dị thường cập nhật mà chuẩn hóa ([Ngày 27](27-database-design-best-practices.md)) loại bỏ |
 | `items[].name`, `unit_price` | Đây lại là điều **nên** làm: tên và giá tại lúc mua là sự thật lịch sử của đơn. PostgreSQL cũng lưu `unit_price` trong `order_items` vì lý do này |
 | Muốn hỏi "tổng doanh thu theo danh mục" | Danh mục không nằm trong document đơn; phải `$lookup` sang collection sản phẩm, hoặc chép thêm danh mục vào mỗi item |
 
@@ -189,19 +189,19 @@ Hệ thống thật thường dùng **nhiều loại cùng lúc** (polyglot pers
 
 ## Lỗi thường gặp
 
-**1. "Chọn MongoDB vì dữ liệu của tôi là JSON."** API trả JSON không có nghĩa dữ liệu nên lưu dạng document. Dữ liệu của DSC Shop vẫn có quan hệ chặt dù ứng dụng nhận JSON; PostgreSQL dựng JSON được ngay (mục 4) và có `JSONB` cho phần thật sự linh hoạt.
+**1. "Chọn MongoDB vì dữ liệu của tôi là JSON."** API trả JSON không có nghĩa dữ liệu nên lưu dạng document. Dữ liệu của DSC Shop vẫn có quan hệ chặt dù ứng dụng nhận JSON; PostgreSQL dựng JSON được ngay ([mục 4](#4-cùng-một-đơn-hàng-hai-cách-mô-hình-hóa)) và có `JSONB` cho phần thật sự linh hoạt.
 
 **2. "NoSQL không có schema."** Schema vẫn tồn tại, chỉ là chuyển từ database sang code ứng dụng (schema-on-read). Ba phiên bản ứng dụng ghi ba dạng document khác nhau thì code đọc phải xử lý cả ba.
 
 **3. "NoSQL nhanh hơn SQL."** Nhanh hơn cho đúng kiểu truy cập nó được thiết kế (đọc một document theo khóa). Với câu hỏi không lường trước (báo cáo, lọc theo nhiều tiêu chí, nối dữ liệu) thì thường chậm hơn và khó viết hơn.
 
-**4. Đánh đồng CAP với ACID**, hoặc nói "NoSQL dùng CAP thay cho ACID". ACID nói về transaction, CAP nói về hệ phân tán khi mạng đứt (mục 3).
+**4. Đánh đồng CAP với ACID**, hoặc nói "NoSQL dùng CAP thay cho ACID". ACID nói về transaction, CAP nói về hệ phân tán khi mạng đứt ([mục 3](#3-acid-và-cap-là-hai-chuyện-khác-nhau)).
 
 **5. Embed mọi thứ.** Lồng toàn bộ đơn hàng vào document khách hàng: mảng tăng mãi, mỗi lần thêm đơn phải ghi lại document lớn, và báo cáo theo đơn trở nên khó.
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: SQL và NoSQL** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: SQL và NoSQL**](../exercises/sql-nosql-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 

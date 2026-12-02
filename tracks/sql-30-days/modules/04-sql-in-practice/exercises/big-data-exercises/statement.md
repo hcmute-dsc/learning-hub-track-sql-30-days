@@ -2,7 +2,7 @@
 
 ## Bài tập
 
-Các bài dưới đây giả sử bạn đã chạy các ví dụ ở mục 2.2 của [bài học Ngày 25](../../lessons/25-big-data.md) (có `perf.orders_by_year` với 4 partition năm và `orders_default`).
+Các bài dưới đây giả sử bạn đã chạy các ví dụ ở [mục 2.2](../../lessons/25-big-data.md#22-partition-range-đơn-hàng-theo-năm) của [bài học Ngày 25](../../lessons/25-big-data.md) (có `perf.orders_by_year` với 4 partition năm và `orders_default`).
 
 ### Cơ bản
 

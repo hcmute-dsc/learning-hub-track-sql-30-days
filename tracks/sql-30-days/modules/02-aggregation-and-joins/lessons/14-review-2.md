@@ -43,7 +43,7 @@ license: "MIT"
 | 12 | `UNION`, `INTERSECT`, `EXCEPT` | Gộp, phần chung, phần chênh lệch | `UNION` loại trùng làm mất dòng thật |
 | 13 | `CASE`, `FILTER` | Phân loại, đếm/cộng có điều kiện, pivot | Thứ tự `WHEN`; thiếu `ELSE` thành `NULL` |
 
-Thứ tự thực thi logic của một câu `SELECT` (Ngày 9) là chìa khóa cho phần lớn các lỗi trên:
+Thứ tự thực thi logic của một câu `SELECT` ([Ngày 9](09-group-by-having.md)) là chìa khóa cho phần lớn các lỗi trên:
 
 ```mermaid
 flowchart LR
@@ -63,7 +63,7 @@ Cách làm: đọc đề, tự viết và chạy, so với kết quả trong ph�
 
 ## Bài tập
 
-Phần bài tập của bài này nằm ở bài tập **Bài tập: Ôn tập 2 - Báo cáo trên DSC Shop** ngay sau bài học.
+Phần bài tập của bài này nằm ở bài tập [**Bài tập: Ôn tập 2 - Báo cáo trên DSC Shop**](../exercises/review-2-exercises/statement.md) ngay sau bài học.
 
 ## Tóm tắt
 
@@ -73,7 +73,7 @@ Phần bài tập của bài này nằm ở bài tập **Bài tập: Ôn tập 2
 - Muốn giữ cả nhóm "không có dữ liệu": đi từ bảng chính bằng `LEFT JOIN`, dùng `COUNT(cot)` và `COALESCE`.
 - Nhiều bảng con (dòng hàng, thanh toán) cùng JOIN vào một bảng cha sẽ nhân dòng: tổng hợp từng bảng con riêng rồi mới JOIN.
 - "Có ở A mà không có ở B": `NOT EXISTS`, `LEFT JOIN ... IS NULL` hoặc `EXCEPT`; tránh `NOT IN` khi cột có thể `NULL`.
-- Top 1 mỗi nhóm và so với kỳ trước giải được bằng CTE + subquery tương quan / self JOIN; window function ở Ngày 29 sẽ làm gọn hơn.
+- Top 1 mỗi nhóm và so với kỳ trước giải được bằng CTE + subquery tương quan / self JOIN; window function ở [Ngày 29](../../04-sql-in-practice/lessons/29-recursive-queries-window-functions.md) sẽ làm gọn hơn.
 
 ## Đọc thêm
 

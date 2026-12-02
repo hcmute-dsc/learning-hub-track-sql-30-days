@@ -2,7 +2,7 @@
 
 ## Bài tập
 
-Khôi phục dữ liệu gốc trước khi làm. Bài 3 và Bài 4 bổ sung những trường hợp mà trigger `trg_order_items_decrease_stock` ([Ngày 18](../../lessons/18-triggers.md) mục 5) chưa xử lý, và tự tạo trigger riêng. Bài 7 cần trigger đó cùng procedure `place_order` của [Ngày 17](../../lessons/17-stored-procedures-functions.md) mục 6.
+Khôi phục dữ liệu gốc trước khi làm. Bài 3 và Bài 4 bổ sung những trường hợp mà trigger `trg_order_items_decrease_stock` ([Ngày 18](../../lessons/18-triggers.md) [mục 5](../../lessons/18-triggers.md#5-after-row-trừ-tồn-kho-an-toàn)) chưa xử lý, và tự tạo trigger riêng. Bài 7 cần trigger đó cùng procedure `place_order` của [Ngày 17](../../lessons/17-stored-procedures-functions.md) [mục 6](../../lessons/17-stored-procedures-functions.md#6-procedure-call-và-đặt-hàng-an-toàn).
 
 ### Cơ bản
 
@@ -113,7 +113,7 @@ Nếu đơn không tồn tại, `v_channel` là NULL và hàm áp mức 50%; cò
 
 ### Vận dụng
 
-**Bài 3.** Trigger ở Ngày 18, mục 5 chỉ trừ kho khi thêm dòng hàng. Viết trigger AFTER DELETE trên `order_items` để trả lại kho khi xóa dòng hàng. Thử xóa toàn bộ dòng hàng của đơn 40 (một Xiaomi Redmi Note 13, sản phẩm 12) và so sánh tồn kho trước và sau.
+**Bài 3.** Trigger ở [Ngày 18, mục 5](../../lessons/18-triggers.md#5-after-row-trừ-tồn-kho-an-toàn) chỉ trừ kho khi thêm dòng hàng. Viết trigger AFTER DELETE trên `order_items` để trả lại kho khi xóa dòng hàng. Thử xóa toàn bộ dòng hàng của đơn 40 (một Xiaomi Redmi Note 13, sản phẩm 12) và so sánh tồn kho trước và sau.
 
 <details>
 <summary>Đáp án</summary>
@@ -343,7 +343,7 @@ Trigger mức câu lệnh chạy một lần sau khi mọi dòng đã sửa, nh�
 
 </details>
 
-**Bài 7.** Khôi phục dữ liệu gốc, tạo trigger `trg_order_items_decrease_stock` (Ngày 18, mục 5) và procedure `place_order` (Ngày 17, mục 6). Dự đoán tồn kho chuột G102 (sản phẩm 16, đang có 60) sau `CALL place_order(16, 16, 2, NULL);`, chạy thử, giải thích và đề xuất cách sửa.
+**Bài 7.** Khôi phục dữ liệu gốc, tạo trigger `trg_order_items_decrease_stock` ([Ngày 18, mục 5](../../lessons/18-triggers.md#5-after-row-trừ-tồn-kho-an-toàn)) và procedure `place_order` ([Ngày 17, mục 6](../../lessons/17-stored-procedures-functions.md#6-procedure-call-và-đặt-hàng-an-toàn)). Dự đoán tồn kho chuột G102 (sản phẩm 16, đang có 60) sau `CALL place_order(16, 16, 2, NULL);`, chạy thử, giải thích và đề xuất cách sửa.
 
 <details>
 <summary>Đáp án</summary>

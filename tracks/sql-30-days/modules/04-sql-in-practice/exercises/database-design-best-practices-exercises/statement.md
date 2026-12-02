@@ -158,17 +158,17 @@ Kết quả:
 | iPhone 15 128GB | 1 | 19990000 | 17990000 |
 | Cáp USB-C to USB-C 1m | 1 | 150000 | 150000 |
 
-Không có cột tổng tiền: đó là dữ liệu dẫn xuất. Nếu muốn lưu sẵn thì là phi chuẩn hóa có chủ đích (mục 6), phải đồng bộ bằng trigger hoặc transaction.
+Không có cột tổng tiền: đó là dữ liệu dẫn xuất. Nếu muốn lưu sẵn thì là phi chuẩn hóa có chủ đích ([mục 6](../../lessons/27-database-design-best-practices.md#6-khi-nào-phi-chuẩn-hóa)), phải đồng bộ bằng trigger hoặc transaction.
 </details>
 
 **Bài 5.** DSC Shop thêm hai tính năng: (a) mỗi khách có nhiều địa chỉ giao hàng, tối đa một địa chỉ mặc định; (b) khách đánh giá sản phẩm từ 1 tới 5 sao, mỗi khách chỉ một đánh giá cho mỗi sản phẩm. Thiết kế bảng (trỏ tới `shop.customers`, `shop.products`) sao cho cơ sở dữ liệu tự chặn dữ liệu sai, rồi thử chèn dữ liệu vi phạm.
 
-> Gợi ý: "Tối đa một địa chỉ mặc định" là `UNIQUE` chỉ áp dụng cho các dòng `is_default`: nghĩ tới partial unique index (Ngày 15).
+> Gợi ý: "Tối đa một địa chỉ mặc định" là `UNIQUE` chỉ áp dụng cho các dòng `is_default`: nghĩ tới partial unique index ([Ngày 15](../../../03-database-objects/lessons/15-index.md)).
 
 <details>
 <summary>Đáp án</summary>
 
-(a) là quan hệ 1-n; "tối đa một địa chỉ mặc định" dùng partial unique index (Ngày 15). (b) là quan hệ n-n giữa khách và sản phẩm, bảng trung gian `reviews` có khóa chính ghép, chính khóa này giữ quy tắc "một đánh giá mỗi sản phẩm".
+(a) là quan hệ 1-n; "tối đa một địa chỉ mặc định" dùng partial unique index ([Ngày 15](../../../03-database-objects/lessons/15-index.md)). (b) là quan hệ n-n giữa khách và sản phẩm, bảng trung gian `reviews` có khóa chính ghép, chính khóa này giữ quy tắc "một đánh giá mỗi sản phẩm".
 
 ```sql
 DROP SCHEMA IF EXISTS bai_tap CASCADE;
@@ -249,7 +249,7 @@ ORDER BY p.sku;
 | ACC-008 | Cáp USB-C to USB-C 1m | 2 | 4.50 |
 | PHN-003 | Xiaomi Redmi Note 13 | 1 | 3.00 |
 
-Quy tắc "chỉ khách đã mua mới được đánh giá" không diễn đạt được bằng khóa ngoại, vì phải nhìn qua `orders` và `order_items`. Cần trigger (Ngày 18) hoặc kiểm tra trong transaction của ứng dụng. Truy vấn tìm đánh giá vi phạm (ở đây trả về 0 dòng):
+Quy tắc "chỉ khách đã mua mới được đánh giá" không diễn đạt được bằng khóa ngoại, vì phải nhìn qua `orders` và `order_items`. Cần trigger ([Ngày 18](../../../03-database-objects/lessons/18-triggers.md)) hoặc kiểm tra trong transaction của ứng dụng. Truy vấn tìm đánh giá vi phạm (ở đây trả về 0 dòng):
 
 ```sql
 SELECT r.customer_id, r.product_id
@@ -267,7 +267,7 @@ WHERE NOT EXISTS (
 
 **Bài 6.** Bảng `nguon_hang(sku, nha_cung_cap, nguoi_lien_he)` ghi mỗi sản phẩm được nhập từ nhà cung cấp nào, qua người liên hệ nào. Quy tắc: mỗi người liên hệ chỉ làm cho một nhà cung cấp (`nguoi_lien_he → nha_cung_cap`); với mỗi sản phẩm, mỗi nhà cung cấp chỉ cử một người liên hệ (`(sku, nha_cung_cap) → nguoi_lien_he`). Tìm các khóa ứng viên. Bảng đạt dạng chuẩn cao nhất nào? Nếu tách lên BCNF thì mất gì?
 
-> Gợi ý: Tìm mọi tập cột xác định được cả ba cột, rồi xét phụ thuộc `nguoi_lien_he → nha_cung_cap` theo định nghĩa 3NF và BCNF ở mục 5.
+> Gợi ý: Tìm mọi tập cột xác định được cả ba cột, rồi xét phụ thuộc `nguoi_lien_he → nha_cung_cap` theo định nghĩa 3NF và BCNF ở [mục 5](../../lessons/27-database-design-best-practices.md#5-chuẩn-hóa-từng-bước).
 
 <details>
 <summary>Đáp án</summary>
@@ -275,7 +275,7 @@ WHERE NOT EXISTS (
 - Khóa ứng viên: `{sku, nha_cung_cap}` (theo phụ thuộc thứ hai) và `{sku, nguoi_lien_he}` (vì `nguoi_lien_he → nha_cung_cap`, nên `{sku, nguoi_lien_he}` xác định cả ba cột). Mọi cột đều là thuộc tính khóa.
 - 2NF: không có cột không khóa nào, nên không thể có phụ thuộc bộ phận. 3NF: phụ thuộc `nguoi_lien_he → nha_cung_cap` có vế phải là thuộc tính khóa, nên vẫn đạt 3NF.
 - BCNF: không đạt, vì `nguoi_lien_he` không phải siêu khóa. Hệ quả: "chị A làm cho công ty X" lặp lại ở mọi sản phẩm chị A phụ trách.
-- Tách lên BCNF: `lien_he(nguoi_lien_he PRIMARY KEY, nha_cung_cap)` và `nguon_hang(sku, nguoi_lien_he, PRIMARY KEY (sku, nguoi_lien_he))`. Mất đi: quy tắc `(sku, nha_cung_cap) → nguoi_lien_he` không còn kiểm tra được bằng một `UNIQUE`, vì `nha_cung_cap` nằm ở bảng khác. Đây đúng là tình huống của mục 5.6: chọn giữ 3NF với ràng buộc đơn giản, hoặc lên BCNF và giữ quy tắc bằng trigger.
+- Tách lên BCNF: `lien_he(nguoi_lien_he PRIMARY KEY, nha_cung_cap)` và `nguon_hang(sku, nguoi_lien_he, PRIMARY KEY (sku, nguoi_lien_he))`. Mất đi: quy tắc `(sku, nha_cung_cap) → nguoi_lien_he` không còn kiểm tra được bằng một `UNIQUE`, vì `nha_cung_cap` nằm ở bảng khác. Đây đúng là tình huống của [mục 5.6](../../lessons/27-database-design-best-practices.md#56-bcnf-khi-phần-dư-thừa-nằm-ngay-trong-khóa): chọn giữ 3NF với ràng buộc đơn giản, hoặc lên BCNF và giữ quy tắc bằng trigger.
 </details>
 
 **Bài 7.** Trang quản trị cần tổng tiền của mọi đơn, mở hàng trăm lần mỗi phút, chấp nhận số liệu cũ vài phút. Hãy phi chuẩn hóa bằng materialized view (không sửa bảng `orders`), kiểm tra tổng của đơn 12 và 31, và cho thấy view không tự cập nhật khi dữ liệu gốc đổi.
