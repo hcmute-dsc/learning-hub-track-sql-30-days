@@ -5,9 +5,7 @@ lessons:
   - "08-aggregate-functions"
   - "09-group-by-having"
   - "10-join"
-  - "14-review-2"
 exercises:
   - "aggregate-functions-exercises"
   - "group-by-having-exercises"
   - "join-exercises"
-  - "review-2-exercises"

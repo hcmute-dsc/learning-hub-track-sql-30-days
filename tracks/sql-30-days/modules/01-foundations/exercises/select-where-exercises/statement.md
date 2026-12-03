@@ -245,6 +245,6 @@ WHERE city ILIKE '%chí minh%'
    OR city ILIKE '%hcm%';
 ```
 
-Kết quả: cùng 5 khách như trên. Cả hai cách đều chỉ là chữa cháy. Cách bền vững là làm sạch dữ liệu ([Ngày 5](../../lessons/05-operators-expressions.md)) và ràng buộc dữ liệu nhập vào ([Ngày 27](/lessons/512c519e-bbb8-5194-a4fa-a48ad1db1338)).
+Kết quả: cùng 5 khách như trên. Cả hai cách đều chỉ là chữa cháy. Cách bền vững là làm sạch dữ liệu ([Toán tử, biểu thức và hàm thường dùng](../../lessons/05-operators-expressions.md)) và ràng buộc dữ liệu nhập vào ([Thiết kế cơ sở dữ liệu](/lessons/512c519e-bbb8-5194-a4fa-a48ad1db1338)).
 
 </details>

@@ -28,4 +28,4 @@ Quy trình chung của dự án (vòng đời bug, review, Definition of Done): 
 
 - Track được nhập từ [`sql-challenge`](https://github.com/hcmute-dsc/sql-challenge). Hiện tại **sửa trực tiếp ở đây**. Nếu chạy lại `node tools/import-sql-challenge.mjs ../sql-challenge`, mọi chỉnh sửa trong `tracks/sql-30-days` sẽ bị ghi đè. Chỉ chạy lại khi Ban kỹ thuật thống nhất lấy lại từ nguồn.
 - Mọi câu SQL trong bài phải chạy được trên PostgreSQL 16 với dữ liệu DSC Shop: `cd tracks/sql-30-days && docker compose up -d` (xem `setup/README.md`).
-- Commit dạng `sql-30-days: <tóm tắt>`, ví dụ `sql-30-days: sửa đáp án bài 3 Ngày 10`.
+- Commit dạng `sql-30-days: <tóm tắt>`, ví dụ `sql-30-days: sửa đáp án câu 3 bài JOIN`.

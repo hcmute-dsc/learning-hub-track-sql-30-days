@@ -1,7 +1,7 @@
 ---
 uid: "de89fcae-5bd8-5bd5-8b30-4fc728d5be74"
 slug: "operators-expressions"
-title: "Ngày 5: Toán tử, biểu thức và hàm thường dùng"
+title: "Toán tử, biểu thức và hàm thường dùng"
 summary: "Số học (chia nguyên, `%`), nối chuỗi `\\|\\|`; `UPPER`, `LOWER`, `TRIM`, `LENGTH`, `SUBSTRING`, `REPLACE`, `CONCAT`; `CURRENT_DATE`, `now()`, `EXTRACT`, `DATE_TRUNC`, `AGE`, `INTERVAL`; `CAST`/`::`, `ROUND`; `COALESCE`, `NULLIF`; làm sạch `customers.city`"
 estimatedMinutes: 100
 objectives:
@@ -29,7 +29,7 @@ terms: [CAST, COALESCE, NULLIF]
 - Đổi kiểu bằng `CAST`/`::`, làm tròn bằng `ROUND`, xử lý `NULL` bằng `COALESCE` và tránh chia cho 0 bằng `NULLIF`.
 - Viết được một biểu thức làm sạch dữ liệu chuỗi nhập tay không thống nhất.
 
-**Cần biết trước:** [Ngày 3](03-select-where.md) (`SELECT`, alias, `WHERE`, `NULL`), [Ngày 4](04-order-by-limit.md) (`ORDER BY`, `LIMIT`).
+**Cần biết trước:** [SELECT và WHERE, truy vấn và lọc dữ liệu](03-select-where.md) (`SELECT`, alias, `WHERE`, `NULL`), [ORDER BY và LIMIT, sắp xếp và phân trang](04-order-by-limit.md) (`ORDER BY`, `LIMIT`).
 
 ## 1. Toán tử số học
 
@@ -125,7 +125,7 @@ Thực tế `%` thường dùng để kiểm tra chẵn lẻ (`order_id % 2 = 0`
 
 ### Thứ tự ưu tiên và ngoặc
 
-Như toán phổ thông: `*`, `/`, `%` trước `+`, `-`. Toàn bộ phép toán được tính trước phép so sánh (`=`, `<`, ...), rồi mới tới `NOT`, `AND`, `OR` (đã học ở [Ngày 3](03-select-where.md)).
+Như toán phổ thông: `*`, `/`, `%` trước `+`, `-`. Toàn bộ phép toán được tính trước phép so sánh (`=`, `<`, ...), rồi mới tới `NOT`, `AND`, `OR` (đã học ở [SELECT và WHERE, truy vấn và lọc dữ liệu](03-select-where.md)).
 
 ```sql
 SELECT 2 + 3 * 4   AS khong_ngoac,
@@ -171,7 +171,7 @@ Chỉ cần một sản phẩm hết hàng (`stock_quantity = 0`) là cả câu 
 
 ## 2. NULL trong biểu thức
 
-Ở [Ngày 3](03-select-where.md) bạn đã thấy so sánh với `NULL` cho ra `UNKNOWN`. Phép tính cũng vậy: **hầu hết phép toán và hàm gặp `NULL` đều trả `NULL`**. "Giá bán trừ một số chưa biết" thì vẫn là chưa biết.
+Ở [SELECT và WHERE, truy vấn và lọc dữ liệu](03-select-where.md) bạn đã thấy so sánh với `NULL` cho ra `UNKNOWN`. Phép tính cũng vậy: **hầu hết phép toán và hàm gặp `NULL` đều trả `NULL`**. "Giá bán trừ một số chưa biết" thì vẫn là chưa biết.
 
 ```sql
 SELECT name,
@@ -345,7 +345,7 @@ WHERE name LIKE '%inch%';
 
 ## 4. Hàm ngày giờ
 
-Nhắc lại kiểu dữ liệu ([Ngày 2](02-table-structure-and-data-types.md)): `DATE` chỉ có ngày (`birth_date`), `TIMESTAMPTZ` có ngày, giờ và múi giờ (`order_date`, `created_at`). Database DSC Shop đặt múi giờ `Asia/Ho_Chi_Minh`, nên giờ hiện ra kèm `+07`.
+Nhắc lại kiểu dữ liệu ([Bảng, kiểu dữ liệu và ràng buộc](02-table-structure-and-data-types.md)): `DATE` chỉ có ngày (`birth_date`), `TIMESTAMPTZ` có ngày, giờ và múi giờ (`order_date`, `created_at`). Database DSC Shop đặt múi giờ `Asia/Ho_Chi_Minh`, nên giờ hiện ra kèm `+07`.
 
 ### Thời điểm hiện tại
 
@@ -384,7 +384,7 @@ Các phần hay dùng khác: `DAY`, `MINUTE`, `QUARTER` (quý), `ISODOW` (thứ 
 
 ### DATE_TRUNC và ép về ngày
 
-`DATE_TRUNC('month', t)` cắt về **đầu tháng** (tương tự `'year'`, `'week'`, `'day'`, `'hour'`). Rất hay dùng để gom dữ liệu theo tháng khi học `GROUP BY` ở [Ngày 9](../../02-aggregation-and-joins/lessons/09-group-by-having.md). `order_date::date` bỏ phần giờ, chỉ giữ ngày.
+`DATE_TRUNC('month', t)` cắt về **đầu tháng** (tương tự `'year'`, `'week'`, `'day'`, `'hour'`). Rất hay dùng để gom dữ liệu theo tháng khi học `GROUP BY` ở [Nhóm dữ liệu với GROUP BY và HAVING](../../02-aggregation-and-joins/lessons/09-group-by-having.md). `order_date::date` bỏ phần giờ, chỉ giữ ngày.
 
 ```sql
 SELECT order_id,
@@ -487,7 +487,7 @@ WHERE customer_id IN (1, 8, 10);
 
 ### Lọc theo năm, tháng: dùng khoảng thay vì EXTRACT
 
-`WHERE EXTRACT(YEAR FROM order_date) = 2026` cho kết quả đúng, nhưng khi bảng lớn và có index trên `order_date`, PostgreSQL không dùng được index đó vì cột đã bị bọc trong hàm. Thói quen tốt là lọc bằng khoảng nửa mở như ở [Ngày 3](03-select-where.md). Đơn quý 1/2026:
+`WHERE EXTRACT(YEAR FROM order_date) = 2026` cho kết quả đúng, nhưng khi bảng lớn và có index trên `order_date`, PostgreSQL không dùng được index đó vì cột đã bị bọc trong hàm. Thói quen tốt là lọc bằng khoảng nửa mở như ở [SELECT và WHERE, truy vấn và lọc dữ liệu](03-select-where.md). Đơn quý 1/2026:
 
 ```sql
 SELECT order_id, order_date
@@ -504,7 +504,7 @@ WHERE order_date >= '2026-01-01'
 | 29 | 2026-02-25 13:30:00+07 |
 | 30 | 2026-03-15 21:00:00+07 |
 
-Lý do chi tiết (gọi là *sargability*) sẽ được đo bằng số liệu ở [Ngày 15](/lessons/5e972586-b489-513f-b017-17ea2a430910) và [Ngày 28](/lessons/3d1620b6-aaf6-5983-a916-0f2d070b6113).
+Lý do chi tiết (gọi là *sargability*) sẽ được đo bằng số liệu ở [Index](/lessons/5e972586-b489-513f-b017-17ea2a430910) và [Tối ưu truy vấn](/lessons/3d1620b6-aaf6-5983-a916-0f2d070b6113).
 
 ## 5. Ép kiểu và làm tròn
 
@@ -656,7 +656,7 @@ Công dụng thứ hai: biến chuỗi rỗng thành `NULL`, ví dụ `NULLIF(TR
 
 ## 7. Thực hành: làm sạch customers.city
 
-Từ [Ngày 3](03-select-where.md) ta đã biết cột `city` được nhập tay và rất lộn xộn:
+Từ [SELECT và WHERE, truy vấn và lọc dữ liệu](03-select-where.md) ta đã biết cột `city` được nhập tay và rất lộn xộn:
 
 ```sql
 SELECT DISTINCT city
@@ -781,9 +781,9 @@ ORDER BY customer_id;
 
 Lưu ý:
 
-- Đây mới chỉ là `SELECT`: bảng gốc **không đổi**. Ghi giá trị sạch vào bảng bằng `UPDATE` là việc của [Ngày 6](06-insert-update-delete.md).
-- Phải lặp lại biểu thức trong `WHERE` vì alias `city_clean` chưa tồn tại lúc `WHERE` chạy ([Ngày 3](03-select-where.md)).
-- Chuỗi `REPLACE` lồng nhau chỉ hợp với vài trường hợp. Khi có nhiều quy tắc hơn, `CASE` ([Ngày 13](/lessons/5c8090fb-1075-5af9-8068-54c1aa6e9f08)) hoặc một bảng ánh xạ "cách viết → tên chuẩn" kết hợp `JOIN` ([Ngày 10](../../02-aggregation-and-joins/lessons/10-join.md)) sẽ dễ bảo trì hơn. Còn cách bền vững nhất là chặn dữ liệu bẩn từ đầu: bảng `cities` riêng và khóa ngoại ([Ngày 27](/lessons/512c519e-bbb8-5194-a4fa-a48ad1db1338)).
+- Đây mới chỉ là `SELECT`: bảng gốc **không đổi**. Ghi giá trị sạch vào bảng bằng `UPDATE` là việc của [Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)](06-insert-update-delete.md).
+- Phải lặp lại biểu thức trong `WHERE` vì alias `city_clean` chưa tồn tại lúc `WHERE` chạy ([SELECT và WHERE, truy vấn và lọc dữ liệu](03-select-where.md)).
+- Chuỗi `REPLACE` lồng nhau chỉ hợp với vài trường hợp. Khi có nhiều quy tắc hơn, `CASE` ([CASE và tổng hợp có điều kiện](/lessons/5c8090fb-1075-5af9-8068-54c1aa6e9f08)) hoặc một bảng ánh xạ "cách viết → tên chuẩn" kết hợp `JOIN` ([Kết hợp nhiều bảng với JOIN](../../02-aggregation-and-joins/lessons/10-join.md)) sẽ dễ bảo trì hơn. Còn cách bền vững nhất là chặn dữ liệu bẩn từ đầu: bảng `cities` riêng và khóa ngoại ([Thiết kế cơ sở dữ liệu](/lessons/512c519e-bbb8-5194-a4fa-a48ad1db1338)).
 
 ## Lỗi thường gặp
 

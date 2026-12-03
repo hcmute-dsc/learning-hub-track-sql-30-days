@@ -1,7 +1,7 @@
 ---
 uid: "b15db38a-ed7f-50ec-9ddf-d434c88184c9"
 slug: "select-where"
-title: "Ngày 3: SELECT và WHERE, truy vấn và lọc dữ liệu"
+title: "SELECT và WHERE, truy vấn và lọc dữ liệu"
 summary: "`SELECT`, cột tính toán, bí danh `AS`, `DISTINCT`; `WHERE` với `=`, `<>`, `>`, `<`, `AND`/`OR`/`NOT`, `IN`, `BETWEEN`, `LIKE`/`ILIKE`; `IS NULL`/`IS NOT NULL`, logic ba trị, vì sao `= NULL` sai; thứ tự thực thi `FROM` → `WHERE` → `SELECT`"
 estimatedMinutes: 100
 objectives:
@@ -29,7 +29,7 @@ terms: [SELECT, WHERE, alias]
 - Tìm dòng có hoặc không có giá trị bằng `IS NULL`/`IS NOT NULL`, và giải thích được vì sao `= NULL` không bao giờ khớp.
 - Giải thích được thứ tự xử lý `FROM` → `WHERE` → `SELECT` và dùng nó để hiểu các thông báo lỗi.
 
-**Cần biết trước:** [Ngày 1](01-intro-to-sql-and-dbms.md) (đã dựng môi trường và mở được `psql`), [Ngày 2](02-table-structure-and-data-types.md) (bảng, cột, kiểu dữ liệu).
+**Cần biết trước:** [Giới thiệu SQL, RDBMS và môi trường thực hành](01-intro-to-sql-and-dbms.md) (đã dựng môi trường và mở được `psql`), [Bảng, kiểu dữ liệu và ràng buộc](02-table-structure-and-data-types.md) (bảng, cột, kiểu dữ liệu).
 
 Mọi ví dụ chạy trên bộ dữ liệu DSC Shop (xem [setup/README.md](../../../setup/README.md)). Bài này chỉ đọc dữ liệu, không sửa gì.
 
@@ -161,12 +161,12 @@ FROM customers;
 | TP. Hồ Chí Minh |
 | Biên Hòa |
 
-18 khách hàng nhưng chỉ có 10 giá trị khác nhau. Câu này còn lộ ra một vấn đề dữ liệu thật: TP. Hồ Chí Minh được viết 3 kiểu, Đà Nẵng 2 kiểu. Máy tính coi `'Đà Nẵng'` và `'đà nẵng'` là hai giá trị khác nhau. [Ngày 5](05-operators-expressions.md) sẽ làm sạch cột này bằng hàm chuỗi.
+18 khách hàng nhưng chỉ có 10 giá trị khác nhau. Câu này còn lộ ra một vấn đề dữ liệu thật: TP. Hồ Chí Minh được viết 3 kiểu, Đà Nẵng 2 kiểu. Máy tính coi `'Đà Nẵng'` và `'đà nẵng'` là hai giá trị khác nhau. [Toán tử, biểu thức và hàm thường dùng](05-operators-expressions.md) sẽ làm sạch cột này bằng hàm chuỗi.
 
 Thêm hai chi tiết:
 
 - Các dòng `NULL` được gom thành **một** dòng `NULL` trong kết quả `DISTINCT`.
-- Thứ tự dòng ở trên là ngẫu nhiên theo cách PostgreSQL xử lý, máy bạn có thể ra thứ tự khác. Muốn có thứ tự cố định phải dùng `ORDER BY` (học ở [Ngày 4](04-order-by-limit.md)).
+- Thứ tự dòng ở trên là ngẫu nhiên theo cách PostgreSQL xử lý, máy bạn có thể ra thứ tự khác. Muốn có thứ tự cố định phải dùng `ORDER BY` (học ở [ORDER BY và LIMIT, sắp xếp và phân trang](04-order-by-limit.md)).
 
 `DISTINCT` áp dụng cho **cả bộ cột** sau nó, không phải chỉ cột đầu tiên. Đơn hàng có những cặp (trạng thái, kênh bán) nào?
 
@@ -251,7 +251,7 @@ WHERE order_date >= '2026-09-01';
 | 39 | 2026-10-05 09:00:00+07 | paid |
 | 40 | 2026-10-14 22:00:00+07 | pending |
 
-`order_date` có kiểu `TIMESTAMPTZ` (ngày giờ có múi giờ, xem [Ngày 2](02-table-structure-and-data-types.md)), nên `'2026-09-01'` được hiểu là `2026-09-01 00:00:00` theo múi giờ của phiên làm việc (database DSC Shop đặt `Asia/Ho_Chi_Minh`, tức `+07`).
+`order_date` có kiểu `TIMESTAMPTZ` (ngày giờ có múi giờ, xem [Bảng, kiểu dữ liệu và ràng buộc](02-table-structure-and-data-types.md)), nên `'2026-09-01'` được hiểu là `2026-09-01 00:00:00` theo múi giờ của phiên làm việc (database DSC Shop đặt `Asia/Ho_Chi_Minh`, tức `+07`).
 
 ### AND, OR, NOT
 
@@ -519,7 +519,7 @@ WHERE email NOT LIKE '%@gmail.com';
 
 Có 18 khách, 10 người dùng Gmail, nhưng kết quả chỉ có 6 dòng chứ không phải 8. Hai khách còn lại (Hoàng Thị Em và Châu Ngọc Trâm) không có email, tức `email` là `NULL`. Vì sao họ biến mất? Đó chính là nội dung mục tiếp theo.
 
-> **Ghi chú dialect:** `ILIKE` chỉ có trong PostgreSQL. Trong MySQL, `LIKE` thường đã không phân biệt hoa thường (tùy collation của cột, collation mặc định kết thúc bằng `_ci` là *case-insensitive*). Trong SQL Server cũng tùy collation. Cách viết chạy được ở mọi nơi: `LOWER(name) LIKE '%iphone%'` (hàm `LOWER` học ở [Ngày 5](05-operators-expressions.md)).
+> **Ghi chú dialect:** `ILIKE` chỉ có trong PostgreSQL. Trong MySQL, `LIKE` thường đã không phân biệt hoa thường (tùy collation của cột, collation mặc định kết thúc bằng `_ci` là *case-insensitive*). Trong SQL Server cũng tùy collation. Cách viết chạy được ở mọi nơi: `LOWER(name) LIKE '%iphone%'` (hàm `LOWER` học ở [Toán tử, biểu thức và hàm thường dùng](05-operators-expressions.md)).
 
 ## 3. Thứ tự xử lý: FROM → WHERE → SELECT
 
@@ -559,7 +559,7 @@ WHERE price - cost_price > 3000000;
 | ASUS ROG Strix G16 | 4490000 |
 | Lenovo Legion 5 | 3990000 |
 
-Bức tranh đầy đủ (thêm `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`) sẽ được bổ sung dần ở [Ngày 4](04-order-by-limit.md) và [Ngày 9](../../02-aggregation-and-joins/lessons/09-group-by-having.md).
+Bức tranh đầy đủ (thêm `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`) sẽ được bổ sung dần ở [ORDER BY và LIMIT, sắp xếp và phân trang](04-order-by-limit.md) và [Nhóm dữ liệu với GROUP BY và HAVING](../../02-aggregation-and-joins/lessons/09-group-by-having.md).
 
 ## 4. NULL và logic ba trị
 
@@ -724,7 +724,7 @@ SELECT TRUE AND NULL  AS true_and_null,
 | --- | --- | --- | --- | --- |
 | NULL | f | t | NULL | NULL |
 
-(`NULL::boolean` ép `NULL` về kiểu boolean, ép kiểu học ở [Ngày 5](05-operators-expressions.md).)
+(`NULL::boolean` ép `NULL` về kiểu boolean, ép kiểu học ở [Toán tử, biểu thức và hàm thường dùng](05-operators-expressions.md).)
 
 Hệ quả: `NOT` của `UNKNOWN` vẫn là `UNKNOWN`. Vì vậy cả `WHERE city = 'Hà Nội'` lẫn `WHERE NOT (city = 'Hà Nội')` đều không trả về khách có `city` là `NULL`. Cộng hai kết quả lại không ra đủ bảng.
 
@@ -744,7 +744,7 @@ WHERE city NOT IN ('Hà Nội', NULL);
 (0 rows)
 ```
 
-Ở đây `NULL` được gõ thẳng vào nên dễ thấy. Ngoài đời nó thường đến từ một truy vấn con trả về danh sách có `NULL`, khiến cả câu trả về 0 dòng mà không báo lỗi. [Ngày 11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0) sẽ quay lại bẫy này với `NOT EXISTS`.
+Ở đây `NULL` được gõ thẳng vào nên dễ thấy. Ngoài đời nó thường đến từ một truy vấn con trả về danh sách có `NULL`, khiến cả câu trả về 0 dòng mà không báo lỗi. [Truy vấn con (subquery) và CTE](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0) sẽ quay lại bẫy này với `NOT EXISTS`.
 
 ## Lỗi thường gặp
 
@@ -800,5 +800,5 @@ Phần bài tập của bài này nằm ở bài tập [**Bài tập: SELECT và
 ## Đọc thêm
 
 - [Vì sao NOT IN của bạn trả về 0 dòng? Logic ba trị của SQL và cái bẫy NULL](https://tiennhm.io.vn/blog/sql-null-not-in-three-valued-logic) — Một câu NOT IN trả về đúng 0 dòng trong khi bảng có dữ liệu, còn NOT EXISTS cùng ý định lại trả về đủ.
-- [LEFT JOIN của bạn đã thành INNER JOIN mà không ai báo](https://tiennhm.io.vn/blog/left-join-thanh-inner-join) — Thêm một điều kiện WHERE lên cột của bảng bên phải là LEFT JOIN âm thầm biến thành INNER JOIN, và những dòng bạn cố tình giữ lại biến mất (đọc sau khi học JOIN ở [Ngày 10](../../02-aggregation-and-joins/lessons/10-join.md)).
+- [LEFT JOIN của bạn đã thành INNER JOIN mà không ai báo](https://tiennhm.io.vn/blog/left-join-thanh-inner-join) — Thêm một điều kiện WHERE lên cột của bảng bên phải là LEFT JOIN âm thầm biến thành INNER JOIN, và những dòng bạn cố tình giữ lại biến mất (đọc sau khi học JOIN ở [Kết hợp nhiều bảng với JOIN](../../02-aggregation-and-joins/lessons/10-join.md)).
 - Tài liệu PostgreSQL: [Comparison Functions and Operators](https://www.postgresql.org/docs/16/functions-comparison.html), [Pattern Matching](https://www.postgresql.org/docs/16/functions-matching.html).

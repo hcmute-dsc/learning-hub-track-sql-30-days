@@ -113,7 +113,7 @@ Kết quả:
 | Nguyễn Văn An | 0901234567 | TP. Hồ Chí Minh |
 | Phạm Minh Duy | 0987654321 | TP. Hồ Chí Minh |
 
-Để ý `đà nẵng` và `Đà Nẵng` là hai nhóm riêng, còn khách TP. Hồ Chí Minh bị chia làm ba nhóm. Dữ liệu bẩn làm hỏng cả việc sắp xếp; [Ngày 5](../../lessons/05-operators-expressions.md) sẽ làm sạch cột này.
+Để ý `đà nẵng` và `Đà Nẵng` là hai nhóm riêng, còn khách TP. Hồ Chí Minh bị chia làm ba nhóm. Dữ liệu bẩn làm hỏng cả việc sắp xếp; [Toán tử, biểu thức và hàm thường dùng](../../lessons/05-operators-expressions.md) sẽ làm sạch cột này.
 
 </details>
 
@@ -221,6 +221,6 @@ Kết quả:
 | 15 | 2025-08-02 20:00:00+07 | cancelled |
 | 14 | 2025-07-19 17:30:00+07 | delivered |
 
-Sắp giảm dần thì "trang sau" là các giá trị **nhỏ hơn** giá trị cuối. Nếu có thể trùng thời điểm, cần so sánh cả cặp `(order_date, order_id)`; cách viết đó học ở [Ngày 28](/lessons/3d1620b6-aaf6-5983-a916-0f2d070b6113).
+Sắp giảm dần thì "trang sau" là các giá trị **nhỏ hơn** giá trị cuối. Nếu có thể trùng thời điểm, cần so sánh cả cặp `(order_date, order_id)`; cách viết đó học ở [Tối ưu truy vấn](/lessons/3d1620b6-aaf6-5983-a916-0f2d070b6113).
 
 </details>

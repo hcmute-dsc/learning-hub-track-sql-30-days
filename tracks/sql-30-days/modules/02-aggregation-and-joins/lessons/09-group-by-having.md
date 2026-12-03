@@ -1,7 +1,7 @@
 ---
 uid: "0e099bb5-7564-5554-948b-ae363d597116"
 slug: "group-by-having"
-title: "Ngày 9: Nhóm dữ liệu với GROUP BY và HAVING"
+title: "Nhóm dữ liệu với GROUP BY và HAVING"
 summary: "Nhóm theo một và nhiều cột, `HAVING` khác `WHERE`, thứ tự thực thi logic đầy đủ; `ROLLUP` nhắc qua"
 estimatedMinutes: 55
 objectives:
@@ -19,7 +19,7 @@ authors:
 license: "MIT"
 ---
 
-> **Tóm tắt:** [Ngày 8](08-aggregate-functions.md) bạn đã tính một con số cho cả bảng (tổng số đơn, tổng tiền). Hôm nay bạn chia các dòng thành từng nhóm bằng `GROUP BY` để có một con số cho mỗi nhóm (số đơn của mỗi khách, số đơn mỗi tháng), rồi lọc các nhóm bằng `HAVING`. Cuối bài là thứ tự thực thi logic đầy đủ của câu `SELECT`, chìa khóa để hiểu vì sao WHERE và HAVING khác nhau.
+> **Tóm tắt:** [Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](08-aggregate-functions.md) bạn đã tính một con số cho cả bảng (tổng số đơn, tổng tiền). Hôm nay bạn chia các dòng thành từng nhóm bằng `GROUP BY` để có một con số cho mỗi nhóm (số đơn của mỗi khách, số đơn mỗi tháng), rồi lọc các nhóm bằng `HAVING`. Cuối bài là thứ tự thực thi logic đầy đủ của câu `SELECT`, chìa khóa để hiểu vì sao WHERE và HAVING khác nhau.
 
 **Sau bài này bạn có thể:**
 
@@ -28,13 +28,13 @@ license: "MIT"
 - Chọn đúng giữa `WHERE` (lọc dòng trước khi nhóm) và `HAVING` (lọc nhóm sau khi nhóm).
 - Sắp xếp được các mệnh đề `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, `DISTINCT`, `ORDER BY`, `LIMIT` theo thứ tự database xử lý.
 
-**Cần biết trước:** [Ngày 3](../../01-foundations/lessons/03-select-where.md) (SELECT, WHERE, NULL), [Ngày 4](../../01-foundations/lessons/04-order-by-limit.md) (ORDER BY, LIMIT), [Ngày 5](../../01-foundations/lessons/05-operators-expressions.md) (EXTRACT, DATE_TRUNC, ROUND), [Ngày 8](08-aggregate-functions.md) (COUNT, SUM, AVG, MIN, MAX).
+**Cần biết trước:** [SELECT và WHERE, truy vấn và lọc dữ liệu](../../01-foundations/lessons/03-select-where.md) (SELECT, WHERE, NULL), [ORDER BY và LIMIT, sắp xếp và phân trang](../../01-foundations/lessons/04-order-by-limit.md) (ORDER BY, LIMIT), [Toán tử, biểu thức và hàm thường dùng](../../01-foundations/lessons/05-operators-expressions.md) (EXTRACT, DATE_TRUNC, ROUND), [Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](08-aggregate-functions.md) (COUNT, SUM, AVG, MIN, MAX).
 
 Mọi ví dụ chạy trên bộ dữ liệu DSC Shop. Nếu chưa dựng môi trường, xem [setup/README.md](../../../setup/README.md).
 
 ## 1. Từ một con số đến một con số cho mỗi nhóm
 
-Ở [Ngày 8](08-aggregate-functions.md), hàm tổng hợp gom cả bảng thành một dòng:
+Ở [Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](08-aggregate-functions.md), hàm tổng hợp gom cả bảng thành một dòng:
 
 ```sql
 SELECT COUNT(*) AS so_don
@@ -96,7 +96,7 @@ ORDER BY so_don DESC, customer_id;
 
 (... tổng 16 dòng)
 
-Có 18 khách nhưng chỉ 16 nhóm: khách 16 và 17 chưa có đơn nào, nên trong bảng `orders` không có dòng nào để tạo nhóm cho họ. Muốn hiện cả khách chưa mua với số đơn bằng 0, bạn cần ghép bảng `customers` với `orders`, sẽ học ở [Ngày 10](10-join.md).
+Có 18 khách nhưng chỉ 16 nhóm: khách 16 và 17 chưa có đơn nào, nên trong bảng `orders` không có dòng nào để tạo nhóm cho họ. Muốn hiện cả khách chưa mua với số đơn bằng 0, bạn cần ghép bảng `customers` với `orders`, sẽ học ở [Kết hợp nhiều bảng với JOIN](10-join.md).
 
 ## 2. Quy tắc vàng: cột trong SELECT phải "đại diện" được cho cả nhóm
 
@@ -164,7 +164,7 @@ Chỉ những tổ hợp thật sự xuất hiện trong dữ liệu mới thàn
 
 ## 4. GROUP BY theo biểu thức
 
-Bạn không bắt buộc nhóm theo một cột có sẵn. Nhóm theo một biểu thức cũng được, rất hay dùng với ngày tháng (đã học `EXTRACT`, `DATE_TRUNC` ở [Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)).
+Bạn không bắt buộc nhóm theo một cột có sẵn. Nhóm theo một biểu thức cũng được, rất hay dùng với ngày tháng (đã học `EXTRACT`, `DATE_TRUNC` ở [Toán tử, biểu thức và hàm thường dùng](../../01-foundations/lessons/05-operators-expressions.md)).
 
 Số đơn mỗi năm:
 
@@ -205,7 +205,7 @@ LIMIT 5;
 
 ## 5. NULL tạo thành một nhóm riêng
 
-Ở [Ngày 3](../../01-foundations/lessons/03-select-where.md) bạn biết `NULL = NULL` không cho ra TRUE. Riêng với `GROUP BY`, mọi giá trị NULL được gom chung vào một nhóm. Xem số khách theo thành phố:
+Ở [SELECT và WHERE, truy vấn và lọc dữ liệu](../../01-foundations/lessons/03-select-where.md) bạn biết `NULL = NULL` không cho ra TRUE. Riêng với `GROUP BY`, mọi giá trị NULL được gom chung vào một nhóm. Xem số khách theo thành phố:
 
 ```sql
 SELECT city,
@@ -232,9 +232,9 @@ ORDER BY so_khach DESC, city;
 Hai điều rút ra:
 
 - Hai khách không có `city` nằm chung nhóm `NULL`.
-- `GROUP BY` so sánh chính xác từng ký tự. `TP. Hồ Chí Minh`, `Hồ Chí Minh`, `TP.HCM` là ba nhóm khác nhau, `Đà Nẵng` và `đà nẵng` cũng vậy. Dữ liệu bẩn làm báo cáo sai, nên nhóm theo biểu thức đã làm sạch (bạn đã luyện ở [Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)) trước khi tin vào con số.
+- `GROUP BY` so sánh chính xác từng ký tự. `TP. Hồ Chí Minh`, `Hồ Chí Minh`, `TP.HCM` là ba nhóm khác nhau, `Đà Nẵng` và `đà nẵng` cũng vậy. Dữ liệu bẩn làm báo cáo sai, nên nhóm theo biểu thức đã làm sạch (bạn đã luyện ở [Toán tử, biểu thức và hàm thường dùng](../../01-foundations/lessons/05-operators-expressions.md)) trước khi tin vào con số.
 
-Cột `co_sdt` nhắc lại bài [Ngày 8](08-aggregate-functions.md): `COUNT(*)` đếm mọi dòng của nhóm, còn `COUNT(phone)` bỏ qua dòng có `phone` là NULL.
+Cột `co_sdt` nhắc lại bài [Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](08-aggregate-functions.md): `COUNT(*)` đếm mọi dòng của nhóm, còn `COUNT(phone)` bỏ qua dòng có `phone` là NULL.
 
 ## 6. HAVING: lọc nhóm sau khi nhóm
 
@@ -323,11 +323,11 @@ Quy tắc thực hành: điều kiện trên cột thường (`status`, `order_d
 
 ## 8. Thứ tự thực thi logic đầy đủ
 
-Ở [Ngày 3](../../01-foundations/lessons/03-select-where.md) bạn đã biết database xử lý `FROM` → `WHERE` → `SELECT`. Giờ có thêm nhóm, thứ tự đầy đủ là:
+Ở [SELECT và WHERE, truy vấn và lọc dữ liệu](../../01-foundations/lessons/03-select-where.md) bạn đã biết database xử lý `FROM` → `WHERE` → `SELECT`. Giờ có thêm nhóm, thứ tự đầy đủ là:
 
 | Bước | Mệnh đề | Làm gì |
 | --- | --- | --- |
-| 1 | `FROM` (và `JOIN`, [Ngày 10](10-join.md)) | Lấy bảng nguồn |
+| 1 | `FROM` (và `JOIN`, [Kết hợp nhiều bảng với JOIN](10-join.md)) | Lấy bảng nguồn |
 | 2 | `WHERE` | Lọc từng dòng |
 | 3 | `GROUP BY` | Gom dòng thành nhóm |
 | 4 | `HAVING` | Lọc từng nhóm |
@@ -336,7 +336,7 @@ Quy tắc thực hành: điều kiện trên cột thường (`status`, `order_d
 | 7 | `ORDER BY` | Sắp xếp |
 | 8 | `LIMIT` / `OFFSET` | Cắt lấy một phần |
 
-Đây là thứ tự logic, tức là kết quả luôn giống như khi chạy theo thứ tự này. Bên trong, database có thể làm khác đi để chạy nhanh hơn (bạn sẽ thấy ở [Ngày 20](/lessons/bbcd36c9-a5cb-59d9-b3fb-91978307dd3f)).
+Đây là thứ tự logic, tức là kết quả luôn giống như khi chạy theo thứ tự này. Bên trong, database có thể làm khác đi để chạy nhanh hơn (bạn sẽ thấy ở [Đọc kế hoạch thực thi với EXPLAIN](/lessons/bbcd36c9-a5cb-59d9-b3fb-91978307dd3f)).
 
 Sơ đồ dưới đây đi theo truy vấn ở [mục 7](#7-where-và-having-dùng-cùng-nhau):
 
@@ -476,4 +476,4 @@ Phần bài tập của bài này nằm ở bài tập [**Bài tập: Nhóm dữ
 
 - [PostgreSQL: GROUP BY và HAVING](https://www.postgresql.org/docs/16/queries-table-expressions.html#QUERIES-GROUP)
 - [PostgreSQL: GROUPING SETS, CUBE, ROLLUP](https://www.postgresql.org/docs/16/queries-table-expressions.html#QUERIES-GROUPING-SETS)
-- [Luỹ kế của bạn sai ngay dòng đầu: window function, RANGE và cái mặc định ít ai đọc](https://tiennhm.io.vn/blog/window-function-vs-group-by) — GROUP BY gom 200.000 dòng thành 200, window function giữ nguyên cả 200.000 mà vẫn có số tổng của nhóm (window function học ở [Ngày 29](/lessons/50e4b038-854f-5f1b-a81e-c5bc4637b19f)).
+- [Luỹ kế của bạn sai ngay dòng đầu: window function, RANGE và cái mặc định ít ai đọc](https://tiennhm.io.vn/blog/window-function-vs-group-by) — GROUP BY gom 200.000 dòng thành 200, window function giữ nguyên cả 200.000 mà vẫn có số tổng của nhóm (window function học ở [Window function và truy vấn đệ quy](/lessons/50e4b038-854f-5f1b-a81e-c5bc4637b19f)).

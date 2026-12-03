@@ -4,7 +4,7 @@ title: "SQL cơ bản: truy vấn dữ liệu"
 summary: "Học SQL từ đầu với PostgreSQL 16 và bộ dữ liệu DSC Shop: đọc bảng, lọc, sắp xếp, thêm sửa xóa dữ liệu, hàm tổng hợp, GROUP BY và JOIN. Học xong thì đi tiếp track SQL trung cấp."
 language: "vi"
 level: "beginner"
-estimatedHours: 25
+estimatedHours: 23
 tags:
   - "sql"
   - "postgresql"

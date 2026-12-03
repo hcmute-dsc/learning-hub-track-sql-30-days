@@ -90,7 +90,7 @@ Kết quả:
 | --- | --- | --- | --- |
 | 18 | 16 | 2 | 88.9 |
 
-Nhân `100.0` (số thập phân) trước khi chia để tránh phép chia nguyên `16 / 18 = 0` ([Ngày 5](../../../01-foundations/lessons/05-operators-expressions.md)).
+Nhân `100.0` (số thập phân) trước khi chia để tránh phép chia nguyên `16 / 18 = 0` ([Toán tử, biểu thức và hàm thường dùng](../../../01-foundations/lessons/05-operators-expressions.md)).
 </details>
 
 **Bài 5.** Tính tổng tiền đơn 22 (cả hai món đều được giảm giá) từ `order_items`, làm tròn đến đồng, rồi đối chiếu với số tiền trong `payments`.
@@ -221,5 +221,5 @@ Kết quả:
 | --- | --- | --- | --- |
 | 40 | 579351000 | 14483775 | 9655850 |
 
-`AVG` chia cho số dòng được tổng hợp, ở đây là 60 dòng hàng, nên ra trung bình một dòng (9.655.850). Một đơn có thể có 1 đến 3 dòng, nên trung bình mỗi đơn phải lấy tổng chia số đơn khác nhau (14.483.775). Bài này tính trên mọi đơn, kể cả đơn chờ và đơn hủy, nên `tong_tien` không phải doanh thu theo định nghĩa ở [mục 6](../../lessons/08-aggregate-functions.md#6-tổng-tiền-đơn-hàng-từ-order_items) của [Ngày 8](../../lessons/08-aggregate-functions.md).
+`AVG` chia cho số dòng được tổng hợp, ở đây là 60 dòng hàng, nên ra trung bình một dòng (9.655.850). Một đơn có thể có 1 đến 3 dòng, nên trung bình mỗi đơn phải lấy tổng chia số đơn khác nhau (14.483.775). Bài này tính trên mọi đơn, kể cả đơn chờ và đơn hủy, nên `tong_tien` không phải doanh thu theo định nghĩa ở [mục 6](../../lessons/08-aggregate-functions.md#6-tổng-tiền-đơn-hàng-từ-order_items) của [Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](../../lessons/08-aggregate-functions.md).
 </details>

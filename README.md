@@ -1,6 +1,8 @@
-# Track `sql-30-days`: 30 ngày học SQL
+# Track `sql-30-days`: SQL cơ bản, truy vấn dữ liệu
 
-Repo nội dung của track **30 ngày học SQL** trên [HCMUTE DSC Learning Hub](https://learn.hcmute-dsc.io.vn): lộ trình 30 ngày với PostgreSQL 16 và bộ dữ liệu DSC Shop, 32 bài học, 32 bài tập và dự án cuối khóa.
+Repo nội dung của track **SQL cơ bản: truy vấn dữ liệu** trên [HCMUTE DSC Learning Hub](https://learn.hcmute-dsc.io.vn): SELECT, lọc, sắp xếp, thêm sửa xóa dữ liệu, hàm tổng hợp, GROUP BY và JOIN trên PostgreSQL 16 với bộ dữ liệu DSC Shop. 2 chương, 10 bài học, 10 bài tập.
+
+Slug `sql-30-days` giữ từ thời track còn là "30 ngày học SQL" (slug không đổi sau khi publish). Phần còn lại đã tách thành 3 track: [SQL trung cấp](https://github.com/hcmute-dsc/learning-hub-track-sql-intermediate), [SQL: database objects](https://github.com/hcmute-dsc/learning-hub-track-sql-database-objects), [SQL trong thực tế](https://github.com/hcmute-dsc/learning-hub-track-sql-in-practice) ([learning-hub-content#58](https://github.com/hcmute-dsc/learning-hub-content/issues/58)).
 
 Mỗi track một repo `hcmute-dsc/learning-hub-track-<slug>`, cùng chuẩn với template [`learning-hub-track-template`](https://github.com/hcmute-dsc/learning-hub-track-template) ([ADR-10](https://github.com/hcmute-dsc/learning-hub-docs/blob/main/docs/product/DECISIONS.md#adr-10--mỗi-track-một-repo-learning-hub-content-thành-registry)). Track này trước đây nằm trong [`learning-hub-content`](https://github.com/hcmute-dsc/learning-hub-content); lịch sử commit được giữ nguyên khi tách ra.
 

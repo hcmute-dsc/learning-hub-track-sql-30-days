@@ -1,7 +1,7 @@
 ---
 uid: "c9682a49-81f9-5338-9ef2-9f02eb33c31e"
 slug: "aggregate-functions"
-title: "Ngày 8: Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)"
+title: "Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)"
 summary: "`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`; `COUNT(*)`, `COUNT(cột)` và `COUNT(DISTINCT ...)`; NULL trong hàm tổng hợp; tính tổng tiền đơn từ `order_items`"
 estimatedMinutes: 65
 objectives:
@@ -27,7 +27,7 @@ license: "MIT"
 - Dự đoán được kết quả hàm tổng hợp khi cột có NULL, và dùng `COALESCE` khi cần coi NULL là 0.
 - Tính được tổng tiền một đơn hàng từ `order_items` theo công thức `quantity * unit_price * (1 - discount)`.
 
-**Cần biết trước:** [Ngày 3](../../01-foundations/lessons/03-select-where.md) (WHERE, DISTINCT, NULL), [Ngày 4](../../01-foundations/lessons/04-order-by-limit.md) (ORDER BY, LIMIT), [Ngày 5](../../01-foundations/lessons/05-operators-expressions.md) (ROUND, COALESCE).
+**Cần biết trước:** [SELECT và WHERE, truy vấn và lọc dữ liệu](../../01-foundations/lessons/03-select-where.md) (WHERE, DISTINCT, NULL), [ORDER BY và LIMIT, sắp xếp và phân trang](../../01-foundations/lessons/04-order-by-limit.md) (ORDER BY, LIMIT), [Toán tử, biểu thức và hàm thường dùng](../../01-foundations/lessons/05-operators-expressions.md) (ROUND, COALESCE).
 
 ## 1. Hàm tổng hợp là gì
 
@@ -42,7 +42,7 @@ Hàm tổng hợp nhận một tập dòng và trả về một giá trị. Bạ
 | `AVG(cot)` | Trung bình cộng | Có |
 | `MIN(cot)`, `MAX(cot)` | Nhỏ nhất, lớn nhất (số, ngày, chuỗi) | Có |
 
-Câu truy vấn có hàm tổng hợp (và chưa có `GROUP BY`) chạy theo thứ tự: `FROM` lấy bảng, `WHERE` lọc dòng, rồi hàm tổng hợp gom các dòng còn lại thành một dòng kết quả. [Ngày 9](09-group-by-having.md) sẽ chia dòng thành nhiều nhóm và tính mỗi nhóm một kết quả.
+Câu truy vấn có hàm tổng hợp (và chưa có `GROUP BY`) chạy theo thứ tự: `FROM` lấy bảng, `WHERE` lọc dòng, rồi hàm tổng hợp gom các dòng còn lại thành một dòng kết quả. [Nhóm dữ liệu với GROUP BY và HAVING](09-group-by-having.md) sẽ chia dòng thành nhiều nhóm và tính mỗi nhóm một kết quả.
 
 ## 2. COUNT: đếm
 
@@ -115,7 +115,7 @@ FROM customers;
 | --- | --- |
 | 16 | 9 |
 
-9 "thành phố" là con số sai: `TP. Hồ Chí Minh`, `Hồ Chí Minh`, `TP.HCM` là một nơi, `Đà Nẵng` và `đà nẵng` cũng vậy. Con số này chỉ đúng sau khi làm sạch cột `city` như [Ngày 5](../../01-foundations/lessons/05-operators-expressions.md) và [Ngày 6](../../01-foundations/lessons/06-insert-update-delete.md).
+9 "thành phố" là con số sai: `TP. Hồ Chí Minh`, `Hồ Chí Minh`, `TP.HCM` là một nơi, `Đà Nẵng` và `đà nẵng` cũng vậy. Con số này chỉ đúng sau khi làm sạch cột `city` như [Toán tử, biểu thức và hàm thường dùng](../../01-foundations/lessons/05-operators-expressions.md) và [Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)](../../01-foundations/lessons/06-insert-update-delete.md).
 
 Thêm một điểm tinh tế: `SELECT DISTINCT city FROM customers` trả về 10 dòng, vì `DISTINCT` coi NULL là một giá trị và in ra một dòng trống. `COUNT(DISTINCT city)` thì bỏ qua NULL nên chỉ ra 9.
 
@@ -166,7 +166,7 @@ FROM products;
 | --- | --- | --- | --- |
 | 150000 | 32990000 | 10832875.000000000000 | 10832875 |
 
-`AVG` trên cột `NUMERIC` trả về `NUMERIC` có rất nhiều chữ số thập phân, nên thường bọc trong `ROUND` ([Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)). Với cột số nguyên cũng vậy: `AVG(stock_quantity)` cho `20.6666666666666667`, không bị cắt thành số nguyên như phép chia `INT / INT`.
+`AVG` trên cột `NUMERIC` trả về `NUMERIC` có rất nhiều chữ số thập phân, nên thường bọc trong `ROUND` ([Toán tử, biểu thức và hàm thường dùng](../../01-foundations/lessons/05-operators-expressions.md)). Với cột số nguyên cũng vậy: `AVG(stock_quantity)` cho `20.6666666666666667`, không bị cắt thành số nguyên như phép chia `INT / INT`.
 
 ## 4. MIN và MAX
 
@@ -196,7 +196,7 @@ FROM customers;
 
 Ba khách không có `birth_date` bị bỏ qua, không làm hỏng kết quả.
 
-`MIN`/`MAX` chỉ trả về giá trị, không cho biết dòng nào đạt giá trị đó. Muốn biết "thanh toán lớn nhất là của đơn nào", dùng `ORDER BY ... LIMIT` ([Ngày 4](../../01-foundations/lessons/04-order-by-limit.md)):
+`MIN`/`MAX` chỉ trả về giá trị, không cho biết dòng nào đạt giá trị đó. Muốn biết "thanh toán lớn nhất là của đơn nào", dùng `ORDER BY ... LIMIT` ([ORDER BY và LIMIT, sắp xếp và phân trang](../../01-foundations/lessons/04-order-by-limit.md)):
 
 ```sql
 SELECT order_id, amount, paid_at
@@ -248,7 +248,7 @@ WHERE category_id = 4;
 
 Điểm mấu chốt: `AVG(cost_price)` bằng `SUM(cost_price) / COUNT(cost_price)`, không phải `SUM(cost_price) / COUNT(*)`. Giá nhập trung bình là 19 triệu tính trên 2 máy đã biết giá. Thường đây là điều bạn muốn: giá nhập của HP chưa biết, không có nghĩa là 0 đồng.
 
-Nếu nghiệp vụ thật sự muốn coi NULL là 0, nói rõ bằng `COALESCE` ([Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)):
+Nếu nghiệp vụ thật sự muốn coi NULL là 0, nói rõ bằng `COALESCE` ([Toán tử, biểu thức và hàm thường dùng](../../01-foundations/lessons/05-operators-expressions.md)):
 
 ```sql
 SELECT ROUND(AVG(cost_price))              AS tb_bo_qua_null,
@@ -405,7 +405,7 @@ Con số 579.351.000 chưa phải doanh thu: nó tính cả đơn đã hủy và
 
 > **Định nghĩa dùng trong cả khóa học:** doanh thu là `SUM(quantity * unit_price * (1 - discount))` trên `order_items` của các đơn có `status NOT IN ('pending', 'cancelled')`. Đơn chờ chưa trả tiền, đơn hủy không bán được, nên không tính. Định nghĩa này khớp với tổng tiền trong bảng `payments`.
 
-`status` nằm ở bảng `orders`, còn tiền nằm ở `order_items`. Kết hợp hai bảng trong một câu là việc của JOIN ([Ngày 10](10-join.md)) và subquery ([Ngày 11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0)). Với kiến thức hiện tại, ta làm hai bước. Bước 1, tìm các đơn không được tính:
+`status` nằm ở bảng `orders`, còn tiền nằm ở `order_items`. Kết hợp hai bảng trong một câu là việc của JOIN ([Kết hợp nhiều bảng với JOIN](10-join.md)) và subquery ([Truy vấn con (subquery) và CTE](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0)). Với kiến thức hiện tại, ta làm hai bước. Bước 1, tìm các đơn không được tính:
 
 ```sql
 SELECT order_id, status
@@ -443,7 +443,7 @@ SELECT SUM(amount) AS tong_thuc_thu FROM payments;
 | --- |
 | 536291000 |
 
-Khớp. Gõ tay danh sách id chỉ ổn khi học; khi dữ liệu thay đổi, danh sách sẽ sai. [Ngày 10](10-join.md) và [11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0) sẽ viết lại thành một câu tự động.
+Khớp. Gõ tay danh sách id chỉ ổn khi học; khi dữ liệu thay đổi, danh sách sẽ sai. [Kết hợp nhiều bảng với JOIN](10-join.md) và [Truy vấn con (subquery) và CTE](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0) sẽ viết lại thành một câu tự động.
 
 ## Lỗi thường gặp
 
@@ -458,7 +458,7 @@ SELECT order_id, MAX(amount) FROM payments;
 ERROR:  column "payments.order_id" must appear in the GROUP BY clause or be used in an aggregate function
 ```
 
-`MAX(amount)` gom 37 dòng thành 1, còn `order_id` có 36 giá trị khác nhau: PostgreSQL không biết in giá trị nào. Cách đúng ở thời điểm này là `ORDER BY amount DESC LIMIT 1` ([mục 4](#4-min-và-max)). `GROUP BY` ở [Ngày 9](09-group-by-having.md) sẽ giải thích thông báo lỗi này.
+`MAX(amount)` gom 37 dòng thành 1, còn `order_id` có 36 giá trị khác nhau: PostgreSQL không biết in giá trị nào. Cách đúng ở thời điểm này là `ORDER BY amount DESC LIMIT 1` ([mục 4](#4-min-và-max)). `GROUP BY` ở [Nhóm dữ liệu với GROUP BY và HAVING](09-group-by-having.md) sẽ giải thích thông báo lỗi này.
 
 > **Ghi chú dialect:** MySQL khi tắt chế độ `ONLY_FULL_GROUP_BY` (mặc định bật từ MySQL 5.7) chấp nhận câu trên và trả về một `order_id` tùy ý, không nhất thiết là đơn có `MAX(amount)`. PostgreSQL và SQL Server luôn báo lỗi.
 
@@ -473,7 +473,7 @@ SELECT order_id, amount FROM payments WHERE amount = MAX(amount);
 ERROR:  aggregate functions are not allowed in WHERE
 ```
 
-`WHERE` chạy trên từng dòng, trước khi hàm tổng hợp được tính. So sánh với kết quả tổng hợp cần subquery ([Ngày 11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0)) hoặc lọc nhóm bằng `HAVING` ([Ngày 9](09-group-by-having.md)).
+`WHERE` chạy trên từng dòng, trước khi hàm tổng hợp được tính. So sánh với kết quả tổng hợp cần subquery ([Truy vấn con (subquery) và CTE](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0)) hoặc lọc nhóm bằng `HAVING` ([Nhóm dữ liệu với GROUP BY và HAVING](09-group-by-having.md)).
 
 **3. Nhân tổng với tổng.** Đơn 13 có 2 sạc Anker 65W (890.000 mỗi cái) và 3 cáp USB-C (150.000 mỗi sợi). Tổng tiền hàng là bao nhiêu?
 
@@ -498,7 +498,7 @@ Cách sai tính `(2 + 3) * (890000 + 150000)`, ghép số lượng của món n�
 
 **5. Quên rằng SUM của tập rỗng là NULL.** Dùng `COALESCE(SUM(...), 0)` khi kết quả sẽ được hiển thị hoặc đem đi tính tiếp.
 
-**6. SUM/AVG trên cột chữ.** `SUM(full_name)` báo `function sum(character varying) does not exist`. Với chuỗi chỉ dùng được `COUNT`, `MIN`, `MAX`, và `STRING_AGG` để nối các chuỗi lại (học ở [Ngày 9](09-group-by-having.md)).
+**6. SUM/AVG trên cột chữ.** `SUM(full_name)` báo `function sum(character varying) does not exist`. Với chuỗi chỉ dùng được `COUNT`, `MIN`, `MAX`, và `STRING_AGG` để nối các chuỗi lại (học ở [Nhóm dữ liệu với GROUP BY và HAVING](09-group-by-having.md)).
 
 ## Bài tập
 
