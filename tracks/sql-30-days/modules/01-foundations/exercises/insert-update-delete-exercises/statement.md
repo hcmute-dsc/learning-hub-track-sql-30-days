@@ -314,7 +314,7 @@ Kết quả hai lệnh UPDATE:
 | --- | --- | --- |
 | 10 | iPhone 15 128GB | 17 |
 
-iPhone 15 từ 15 lên 17. Hai lệnh nằm trong cùng transaction nên hoặc cả hai được lưu, hoặc không lệnh nào: không thể có cảnh đơn đã hủy mà kho chưa được cộng lại. Đây là ý tưởng cốt lõi của [Ngày 16](../../../03-database-objects/lessons/16-transactions-acid.md). (Việc hoàn tiền trong `payments` chưa xét ở bài này.)
+iPhone 15 từ 15 lên 17. Hai lệnh nằm trong cùng transaction nên hoặc cả hai được lưu, hoặc không lệnh nào: không thể có cảnh đơn đã hủy mà kho chưa được cộng lại. Đây là ý tưởng cốt lõi của [Ngày 16](/lessons/84a63e85-799f-5df7-8158-499d77fbdcb4). (Việc hoàn tiền trong `payments` chưa xét ở bài này.)
 
 Chạy lại hai file init ([setup/README.md](../../../../setup/README.md#làm-lại-từ-đầu), mục Làm lại từ đầu) trước khi làm tiếp để kết quả khớp.
 </details>

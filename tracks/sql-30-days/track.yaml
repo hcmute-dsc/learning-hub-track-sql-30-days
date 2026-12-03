@@ -1,18 +1,18 @@
 uid: "d3ce3d05-7734-5e83-bebd-1411458600da"
 slug: "sql-30-days"
-title: "30 ngày học SQL"
-summary: "Lộ trình học SQL trong 30 ngày với PostgreSQL 16 và bộ dữ liệu DSC Shop: từ SELECT cơ bản tới index, transaction, window function, tối ưu truy vấn và bảo mật."
+title: "SQL cơ bản: truy vấn dữ liệu"
+summary: "Học SQL từ đầu với PostgreSQL 16 và bộ dữ liệu DSC Shop: đọc bảng, lọc, sắp xếp, thêm sửa xóa dữ liệu, hàm tổng hợp, GROUP BY và JOIN. Học xong thì đi tiếp track SQL trung cấp."
 language: "vi"
 level: "beginner"
-estimatedHours: 96
+estimatedHours: 25
 tags:
   - "sql"
   - "postgresql"
   - "database"
 outcomes:
-  - "Viết truy vấn SELECT, JOIN, GROUP BY, subquery và window function đúng kết quả"
-  - "Thiết kế schema có ràng buộc, index và transaction phù hợp"
-  - "Đọc kế hoạch thực thi, tối ưu truy vấn và bảo vệ database khỏi SQL injection"
+  - "Viết truy vấn SELECT có lọc, sắp xếp, phân trang đúng kết quả"
+  - "Thêm, sửa, xóa dữ liệu an toàn và hiểu ràng buộc của bảng"
+  - "Tổng hợp dữ liệu bằng hàm tổng hợp, GROUP BY, HAVING và kết hợp nhiều bảng bằng JOIN"
 maintainers:
   - "github:TienNHM"
 license: "MIT"
@@ -28,5 +28,3 @@ downloads:
 modules:
   - "01-foundations"
   - "02-aggregation-and-joins"
-  - "03-database-objects"
-  - "04-sql-in-practice"

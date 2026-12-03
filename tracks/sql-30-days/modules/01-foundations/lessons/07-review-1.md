@@ -83,4 +83,4 @@ Phần bài tập của bài này nằm ở bài tập [**Bài tập: Ôn tập 
 
 - [PostgreSQL tutorial: The SQL Language](https://www.postgresql.org/docs/16/tutorial-sql.html)
 - [PostgreSQL: Comparison Functions and Operators](https://www.postgresql.org/docs/16/functions-comparison.html) (`IS NULL`, `IS DISTINCT FROM`)
-- [Vì sao NOT IN của bạn trả về 0 dòng? Logic ba trị của SQL và cái bẫy NULL](https://tiennhm.io.vn/blog/sql-null-not-in-three-valued-logic) — đọc trước để chuẩn bị cho [Ngày 11](../../02-aggregation-and-joins/lessons/11-subquery.md).
+- [Vì sao NOT IN của bạn trả về 0 dòng? Logic ba trị của SQL và cái bẫy NULL](https://tiennhm.io.vn/blog/sql-null-not-in-three-valued-logic) — đọc trước để chuẩn bị cho [Ngày 11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0).

@@ -177,7 +177,7 @@ RESET TIME ZONE;
 
 `BOOLEAN` nhận `TRUE`, `FALSE` hoặc NULL; `psql` hiển thị là `t` và `f`. Ví dụ `products.is_active` cho biết sản phẩm còn kinh doanh hay không.
 
-`JSONB` lưu dữ liệu JSON (đã phân tích sẵn, truy vấn nhanh). `products.attributes` dùng JSONB vì mỗi loại sản phẩm có thông số khác nhau: laptop có `cpu`, `ram_gb`; điện thoại có `colors`. [Ngày 22](../../04-sql-in-practice/lessons/22-sql-json-practice.md) sẽ học cách truy vấn và khi nào nên dùng JSONB thay vì tách cột.
+`JSONB` lưu dữ liệu JSON (đã phân tích sẵn, truy vấn nhanh). `products.attributes` dùng JSONB vì mỗi loại sản phẩm có thông số khác nhau: laptop có `cpu`, `ram_gb`; điện thoại có `colors`. [Ngày 22](/lessons/fb9f69ca-9e06-5127-853e-0386075566c7) sẽ học cách truy vấn và khi nào nên dùng JSONB thay vì tách cột.
 
 > **Ghi chú dialect:** MySQL viết `BOOLEAN` nhưng thực chất lưu là `TINYINT(1)` (`TRUE` = 1, `FALSE` = 0). SQL Server dùng `BIT` (1 hoặc 0).
 
@@ -475,7 +475,7 @@ Referenced by:
 Đọc từng phần:
 
 - **Các cột**: kiểu, `not null`, giá trị mặc định. `employee_id` cho phép NULL vì đơn online không có nhân viên bán.
-- **Indexes**: khóa chính tự tạo một index tên `orders_pkey`. `orders_customer_id_idx` là index được tạo thêm cho khóa ngoại, vì PostgreSQL **không** tự tạo index cho khóa ngoại ([Ngày 15](../../03-database-objects/lessons/15-index.md) giải thích vì sao cần).
+- **Indexes**: khóa chính tự tạo một index tên `orders_pkey`. `orders_customer_id_idx` là index được tạo thêm cho khóa ngoại, vì PostgreSQL **không** tự tạo index cho khóa ngoại ([Ngày 15](/lessons/5e972586-b489-513f-b017-17ea2a430910) giải thích vì sao cần).
 - **Check constraints**: PostgreSQL viết lại `status IN (...)` thành dạng `= ANY (ARRAY[...])`, ý nghĩa như nhau.
 - **Foreign-key constraints**: các khóa ngoại của bảng này trỏ đi đâu.
 - **Referenced by**: bảng nào trỏ tới bảng này, kèm hành vi `ON DELETE`.
@@ -664,4 +664,4 @@ Phần bài tập của bài này nằm ở bài tập [**Bài tập: Bảng, ki
 - [PostgreSQL: Data Types](https://www.postgresql.org/docs/16/datatype.html) và [Constraints](https://www.postgresql.org/docs/16/ddl-constraints.html).
 - [Giới thiệu UUID (Universally Unique Identifier) - Định danh duy nhất toàn cầu](https://tiennhm.io.vn/blog/gioi-thieu-uuid-universally-unique-identifier) — UUID là chuẩn định danh 128-bit tạo được ID duy nhất toàn cầu mà không cần cơ quan trung tâm, một lựa chọn khác cho khóa chính bên cạnh `IDENTITY`.
 - [Vì sao NOT IN của bạn trả về 0 dòng? Logic ba trị của SQL và cái bẫy NULL](https://tiennhm.io.vn/blog/sql-null-not-in-three-valued-logic) — Một câu NOT IN trả về đúng 0 dòng trong khi bảng có dữ liệu; cùng một logic ba trị khiến `CHECK` cho NULL đi qua.
-- [Có index rồi mà truy vấn vẫn quét toàn bảng? Sargability và một hàm bọc quanh cột](https://tiennhm.io.vn/blog/sql-index-khong-duoc-dung-sargable) — Đọc trước cho [Ngày 15](../../03-database-objects/lessons/15-index.md) và [28](../../04-sql-in-practice/lessons/28-sql-query-optimization.md): cột đã có index, câu WHERE lọc đúng cột đó, nhưng execution plan vẫn là Seq Scan.
+- [Có index rồi mà truy vấn vẫn quét toàn bảng? Sargability và một hàm bọc quanh cột](https://tiennhm.io.vn/blog/sql-index-khong-duoc-dung-sargable) — Đọc trước cho [Ngày 15](/lessons/5e972586-b489-513f-b017-17ea2a430910) và [28](/lessons/3d1620b6-aaf6-5983-a916-0f2d070b6113): cột đã có index, câu WHERE lọc đúng cột đó, nhưng execution plan vẫn là Seq Scan.

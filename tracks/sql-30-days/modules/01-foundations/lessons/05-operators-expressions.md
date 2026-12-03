@@ -504,7 +504,7 @@ WHERE order_date >= '2026-01-01'
 | 29 | 2026-02-25 13:30:00+07 |
 | 30 | 2026-03-15 21:00:00+07 |
 
-Lý do chi tiết (gọi là *sargability*) sẽ được đo bằng số liệu ở [Ngày 15](../../03-database-objects/lessons/15-index.md) và [Ngày 28](../../04-sql-in-practice/lessons/28-sql-query-optimization.md).
+Lý do chi tiết (gọi là *sargability*) sẽ được đo bằng số liệu ở [Ngày 15](/lessons/5e972586-b489-513f-b017-17ea2a430910) và [Ngày 28](/lessons/3d1620b6-aaf6-5983-a916-0f2d070b6113).
 
 ## 5. Ép kiểu và làm tròn
 
@@ -783,7 +783,7 @@ Lưu ý:
 
 - Đây mới chỉ là `SELECT`: bảng gốc **không đổi**. Ghi giá trị sạch vào bảng bằng `UPDATE` là việc của [Ngày 6](06-insert-update-delete.md).
 - Phải lặp lại biểu thức trong `WHERE` vì alias `city_clean` chưa tồn tại lúc `WHERE` chạy ([Ngày 3](03-select-where.md)).
-- Chuỗi `REPLACE` lồng nhau chỉ hợp với vài trường hợp. Khi có nhiều quy tắc hơn, `CASE` ([Ngày 13](../../02-aggregation-and-joins/lessons/13-case-when.md)) hoặc một bảng ánh xạ "cách viết → tên chuẩn" kết hợp `JOIN` ([Ngày 10](../../02-aggregation-and-joins/lessons/10-join.md)) sẽ dễ bảo trì hơn. Còn cách bền vững nhất là chặn dữ liệu bẩn từ đầu: bảng `cities` riêng và khóa ngoại ([Ngày 27](../../04-sql-in-practice/lessons/27-database-design-best-practices.md)).
+- Chuỗi `REPLACE` lồng nhau chỉ hợp với vài trường hợp. Khi có nhiều quy tắc hơn, `CASE` ([Ngày 13](/lessons/5c8090fb-1075-5af9-8068-54c1aa6e9f08)) hoặc một bảng ánh xạ "cách viết → tên chuẩn" kết hợp `JOIN` ([Ngày 10](../../02-aggregation-and-joins/lessons/10-join.md)) sẽ dễ bảo trì hơn. Còn cách bền vững nhất là chặn dữ liệu bẩn từ đầu: bảng `cities` riêng và khóa ngoại ([Ngày 27](/lessons/512c519e-bbb8-5194-a4fa-a48ad1db1338)).
 
 ## Lỗi thường gặp
 

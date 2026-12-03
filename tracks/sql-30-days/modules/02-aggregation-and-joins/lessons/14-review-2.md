@@ -13,9 +13,6 @@ prerequisites:
   - "sql-30-days/aggregation-and-joins/aggregate-functions"
   - "sql-30-days/aggregation-and-joins/group-by-having"
   - "sql-30-days/aggregation-and-joins/join"
-  - "sql-30-days/aggregation-and-joins/subquery"
-  - "sql-30-days/aggregation-and-joins/union-intersect"
-  - "sql-30-days/aggregation-and-joins/case-when"
 authors:
   - "github:TienNHM"
 license: "MIT"
@@ -30,7 +27,7 @@ license: "MIT"
 - Nhận ra và sửa được lỗi nhân dòng khi JOIN rồi SUM, lỗi `COUNT(*)` với `LEFT JOIN`, bẫy `NOT IN` với `NULL`.
 - Giải được bài "top 1 mỗi nhóm" và "so với tháng trước" chỉ bằng CTE, subquery và JOIN.
 
-**Cần biết trước:** [Ngày 8](08-aggregate-functions.md), [Ngày 9](09-group-by-having.md), [Ngày 10](10-join.md), [Ngày 11](11-subquery.md), [Ngày 12](12-union-intersect.md), [Ngày 13](13-case-when.md)
+**Cần biết trước:** [Ngày 8](08-aggregate-functions.md), [Ngày 9](09-group-by-having.md), [Ngày 10](10-join.md), [Ngày 11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0), [Ngày 12](/lessons/39d4404e-bf8b-5a8c-a295-9d8a51366f8c), [Ngày 13](/lessons/5c8090fb-1075-5af9-8068-54c1aa6e9f08)
 
 ## Nhìn lại chặng 2
 
@@ -73,7 +70,7 @@ Phần bài tập của bài này nằm ở bài tập [**Bài tập: Ôn tập 
 - Muốn giữ cả nhóm "không có dữ liệu": đi từ bảng chính bằng `LEFT JOIN`, dùng `COUNT(cot)` và `COALESCE`.
 - Nhiều bảng con (dòng hàng, thanh toán) cùng JOIN vào một bảng cha sẽ nhân dòng: tổng hợp từng bảng con riêng rồi mới JOIN.
 - "Có ở A mà không có ở B": `NOT EXISTS`, `LEFT JOIN ... IS NULL` hoặc `EXCEPT`; tránh `NOT IN` khi cột có thể `NULL`.
-- Top 1 mỗi nhóm và so với kỳ trước giải được bằng CTE + subquery tương quan / self JOIN; window function ở [Ngày 29](../../04-sql-in-practice/lessons/29-recursive-queries-window-functions.md) sẽ làm gọn hơn.
+- Top 1 mỗi nhóm và so với kỳ trước giải được bằng CTE + subquery tương quan / self JOIN; window function ở [Ngày 29](/lessons/50e4b038-854f-5f1b-a81e-c5bc4637b19f) sẽ làm gọn hơn.
 
 ## Đọc thêm
 
