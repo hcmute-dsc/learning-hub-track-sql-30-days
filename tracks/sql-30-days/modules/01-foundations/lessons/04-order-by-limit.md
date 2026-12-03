@@ -534,14 +534,14 @@ Thời gian đo trên máy tác giả, mỗi câu chạy 3 lần (máy bạn s�
 
 <small>File gốc: [nền sáng](../../../assets/diagrams/order-by-limit/offset-va-keyset.html) · [nền tối](../../../assets/diagrams/order-by-limit/offset-va-keyset-dark.html)</small>
 
-Câu keyset nhanh vì `order_id` là khóa chính, đã có sẵn một **index** ([Ngày 2](02-table-structure-and-data-types.md) đã thấy nó trong `\d`), giống mục lục của cuốn sách: PostgreSQL tra thẳng tới chỗ `order_id > 900000` thay vì đọc từ đầu. Index học kỹ ở [Ngày 15](../../03-database-objects/lessons/15-index.md).
+Câu keyset nhanh vì `order_id` là khóa chính, đã có sẵn một **index** ([Ngày 2](02-table-structure-and-data-types.md) đã thấy nó trong `\d`), giống mục lục của cuốn sách: PostgreSQL tra thẳng tới chỗ `order_id > 900000` thay vì đọc từ đầu. Index học kỹ ở [Ngày 15](/lessons/5e972586-b489-513f-b017-17ea2a430910).
 
 Đổi lại, keyset có giới hạn: chỉ đi được "trang tiếp theo"/"trang trước", không nhảy thẳng tới trang 537 được; ứng dụng phải nhớ giá trị cuối của trang trước. Vì vậy:
 
 - Danh sách ngắn, cần nút số trang (trang quản trị, vài nghìn dòng): `LIMIT ... OFFSET` là đủ.
 - Danh sách dài, cuộn vô hạn (bảng tin, lịch sử đơn hàng): dùng keyset.
 
-[Ngày 28](../../04-sql-in-practice/lessons/28-sql-query-optimization.md) quay lại keyset với nhiều cột sắp xếp và đo bằng `EXPLAIN ANALYZE`.
+[Ngày 28](/lessons/3d1620b6-aaf6-5983-a916-0f2d070b6113) quay lại keyset với nhiều cột sắp xếp và đo bằng `EXPLAIN ANALYZE`.
 
 ## Lỗi thường gặp
 

@@ -744,7 +744,7 @@ WHERE city NOT IN ('Hà Nội', NULL);
 (0 rows)
 ```
 
-Ở đây `NULL` được gõ thẳng vào nên dễ thấy. Ngoài đời nó thường đến từ một truy vấn con trả về danh sách có `NULL`, khiến cả câu trả về 0 dòng mà không báo lỗi. [Ngày 11](../../02-aggregation-and-joins/lessons/11-subquery.md) sẽ quay lại bẫy này với `NOT EXISTS`.
+Ở đây `NULL` được gõ thẳng vào nên dễ thấy. Ngoài đời nó thường đến từ một truy vấn con trả về danh sách có `NULL`, khiến cả câu trả về 0 dòng mà không báo lỗi. [Ngày 11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0) sẽ quay lại bẫy này với `NOT EXISTS`.
 
 ## Lỗi thường gặp
 

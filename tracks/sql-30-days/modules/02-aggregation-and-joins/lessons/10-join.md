@@ -49,7 +49,7 @@ LIMIT 3;
 | 2 | 2 | 4 | delivered |
 | 3 | 3 | NULL | delivered |
 
-Bảng `orders` chỉ lưu `customer_id`, tức là một con số trỏ sang bảng `customers` (khóa ngoại, [Ngày 2](../../01-foundations/lessons/02-table-structure-and-data-types.md)). Tên, email, thành phố của khách nằm ở bảng `customers`. Thiết kế như vậy để mỗi thông tin chỉ lưu một chỗ: khách đổi số điện thoại thì sửa một dòng, không phải sửa mọi đơn hàng của họ (bạn sẽ học kỹ lý do ở [Ngày 27](../../04-sql-in-practice/lessons/27-database-design-best-practices.md)).
+Bảng `orders` chỉ lưu `customer_id`, tức là một con số trỏ sang bảng `customers` (khóa ngoại, [Ngày 2](../../01-foundations/lessons/02-table-structure-and-data-types.md)). Tên, email, thành phố của khách nằm ở bảng `customers`. Thiết kế như vậy để mỗi thông tin chỉ lưu một chỗ: khách đổi số điện thoại thì sửa một dòng, không phải sửa mọi đơn hàng của họ (bạn sẽ học kỹ lý do ở [Ngày 27](/lessons/512c519e-bbb8-5194-a4fa-a48ad1db1338)).
 
 Cái giá phải trả: muốn in "đơn 1 của Nguyễn Văn An", bạn phải ghép hai bảng. Đó là việc của `JOIN`.
 
@@ -207,7 +207,7 @@ LEFT JOIN employees e ON e.employee_id = o.employee_id
 ORDER BY o.order_id;
 ```
 
-> **Ghi chú dialect:** MySQL không có `FULL JOIN`. Cách thay thế là ghép kết quả của `LEFT JOIN` và `RIGHT JOIN` bằng `UNION` (học ở [Ngày 12](12-union-intersect.md)):
+> **Ghi chú dialect:** MySQL không có `FULL JOIN`. Cách thay thế là ghép kết quả của `LEFT JOIN` và `RIGHT JOIN` bằng `UNION` (học ở [Ngày 12](/lessons/39d4404e-bf8b-5a8c-a295-9d8a51366f8c)):
 >
 > ```sql
 > SELECT e.full_name, o.order_id FROM employees e LEFT JOIN orders o ON o.employee_id = e.employee_id
@@ -286,7 +286,7 @@ ORDER BY e.employee_id;
 | 7 | Lâm Gia Huy | Kỹ thuật viên | Trần Quốc Bảo |
 | 8 | Kiều Anh Thư | Thực tập sinh bán hàng | Phạm Thị Thu |
 
-Dùng `LEFT JOIN` để giữ giám đốc (không có quản lý). Với `INNER JOIN` bạn chỉ còn 7 dòng. SELF JOIN chỉ đi lên được một cấp; đi hết cây (giám đốc → trưởng phòng → nhân viên → thực tập sinh) cần CTE đệ quy, học ở [Ngày 29](../../04-sql-in-practice/lessons/29-recursive-queries-window-functions.md).
+Dùng `LEFT JOIN` để giữ giám đốc (không có quản lý). Với `INNER JOIN` bạn chỉ còn 7 dòng. SELF JOIN chỉ đi lên được một cấp; đi hết cây (giám đốc → trưởng phòng → nhân viên → thực tập sinh) cần CTE đệ quy, học ở [Ngày 29](/lessons/50e4b038-854f-5f1b-a81e-c5bc4637b19f).
 
 ## 7. CROSS JOIN: mọi tổ hợp
 
@@ -341,7 +341,7 @@ WHERE oi.product_id IS NULL;
 | --- | --- |
 | ACC-009 | Lót chuột DSC XXL |
 
-Hãy kiểm tra `IS NULL` trên một cột không bao giờ NULL khi đã ghép được (khóa chính hoặc cột trong `ON`), như `o.order_id`. Nếu kiểm tra một cột vốn có thể NULL, như `o.note`, bạn sẽ lẫn cả các đơn có thật nhưng không ghi chú. [Ngày 11](11-subquery.md) sẽ học cách viết khác cho cùng câu hỏi: `NOT EXISTS`.
+Hãy kiểm tra `IS NULL` trên một cột không bao giờ NULL khi đã ghép được (khóa chính hoặc cột trong `ON`), như `o.order_id`. Nếu kiểm tra một cột vốn có thể NULL, như `o.note`, bạn sẽ lẫn cả các đơn có thật nhưng không ghi chú. [Ngày 11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0) sẽ học cách viết khác cho cùng câu hỏi: `NOT EXISTS`.
 
 ## 9. Bẫy 1: điều kiện ở WHERE biến LEFT JOIN thành INNER JOIN
 
@@ -439,7 +439,7 @@ WHERE o.order_id = 12;
 
 `order_items` và `payments` đều là bảng con của `orders`, nhưng giữa chúng không có quan hệ gì. JOIN cả hai vào cùng một đơn thì mỗi dòng hàng được ghép với từng lần thanh toán: 2 × 2 = 4 dòng. Một đơn có 3 dòng hàng và 2 lần trả sẽ ra 6 dòng. Lỗi này nguy hiểm vì câu lệnh chạy bình thường, số trông hợp lý, và với đơn chỉ có 1 lần thanh toán thì kết quả lại đúng.
 
-Cách sửa: tổng hợp từng bảng con riêng (mỗi đơn còn một dòng), rồi mới JOIN. Việc này cần truy vấn con trong `FROM`, sẽ học kỹ ở [Ngày 11](11-subquery.md). Ở đây chỉ cần hiểu mỗi phần trong ngoặc là một derived table (bảng kết quả của một subquery) đã được `GROUP BY order_id`:
+Cách sửa: tổng hợp từng bảng con riêng (mỗi đơn còn một dòng), rồi mới JOIN. Việc này cần truy vấn con trong `FROM`, sẽ học kỹ ở [Ngày 11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0). Ở đây chỉ cần hiểu mỗi phần trong ngoặc là một derived table (bảng kết quả của một subquery) đã được `GROUP BY order_id`:
 
 ```sql
 SELECT o.order_id, h.tien_hang, t.da_thanh_toan

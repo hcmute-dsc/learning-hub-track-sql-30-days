@@ -336,7 +336,7 @@ Quy tắc thực hành: điều kiện trên cột thường (`status`, `order_d
 | 7 | `ORDER BY` | Sắp xếp |
 | 8 | `LIMIT` / `OFFSET` | Cắt lấy một phần |
 
-Đây là thứ tự logic, tức là kết quả luôn giống như khi chạy theo thứ tự này. Bên trong, database có thể làm khác đi để chạy nhanh hơn (bạn sẽ thấy ở [Ngày 20](../../03-database-objects/lessons/20-query-performance.md)).
+Đây là thứ tự logic, tức là kết quả luôn giống như khi chạy theo thứ tự này. Bên trong, database có thể làm khác đi để chạy nhanh hơn (bạn sẽ thấy ở [Ngày 20](/lessons/bbcd36c9-a5cb-59d9-b3fb-91978307dd3f)).
 
 Sơ đồ dưới đây đi theo truy vấn ở [mục 7](#7-where-và-having-dùng-cùng-nhau):
 
@@ -476,4 +476,4 @@ Phần bài tập của bài này nằm ở bài tập [**Bài tập: Nhóm dữ
 
 - [PostgreSQL: GROUP BY và HAVING](https://www.postgresql.org/docs/16/queries-table-expressions.html#QUERIES-GROUP)
 - [PostgreSQL: GROUPING SETS, CUBE, ROLLUP](https://www.postgresql.org/docs/16/queries-table-expressions.html#QUERIES-GROUPING-SETS)
-- [Luỹ kế của bạn sai ngay dòng đầu: window function, RANGE và cái mặc định ít ai đọc](https://tiennhm.io.vn/blog/window-function-vs-group-by) — GROUP BY gom 200.000 dòng thành 200, window function giữ nguyên cả 200.000 mà vẫn có số tổng của nhóm (window function học ở [Ngày 29](../../04-sql-in-practice/lessons/29-recursive-queries-window-functions.md)).
+- [Luỹ kế của bạn sai ngay dòng đầu: window function, RANGE và cái mặc định ít ai đọc](https://tiennhm.io.vn/blog/window-function-vs-group-by) — GROUP BY gom 200.000 dòng thành 200, window function giữ nguyên cả 200.000 mà vẫn có số tổng của nhóm (window function học ở [Ngày 29](/lessons/50e4b038-854f-5f1b-a81e-c5bc4637b19f)).

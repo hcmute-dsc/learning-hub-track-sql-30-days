@@ -244,5 +244,5 @@ Kết quả:
 | Phụ kiện | 65657000 |
 | Máy tính | 42330000 |
 
-Đây là JOIN 5 bảng, trong đó `categories` xuất hiện hai lần với hai vai (`con`, `cha`). Lưu ý `Laptop` lại là con của `Máy tính`: muốn cộng dồn đến danh mục gốc, bạn phải đi lên nhiều cấp, việc của CTE đệ quy ở [Ngày 29](../../../04-sql-in-practice/lessons/29-recursive-queries-window-functions.md).
+Đây là JOIN 5 bảng, trong đó `categories` xuất hiện hai lần với hai vai (`con`, `cha`). Lưu ý `Laptop` lại là con của `Máy tính`: muốn cộng dồn đến danh mục gốc, bạn phải đi lên nhiều cấp, việc của CTE đệ quy ở [Ngày 29](/lessons/50e4b038-854f-5f1b-a81e-c5bc4637b19f).
 </details>

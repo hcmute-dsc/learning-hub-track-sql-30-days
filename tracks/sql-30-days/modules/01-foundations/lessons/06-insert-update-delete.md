@@ -527,7 +527,7 @@ Tóm lại ba thói quen:
 2. Ưu tiên lọc theo khóa chính hoặc cột UNIQUE (`customer_id`, `sku`, `email`), không lọc theo tên vì tên có thể trùng (DSC Shop có hai khách `Nguyễn Văn An`).
 3. Sửa dữ liệu quan trọng thì bọc trong `BEGIN ... COMMIT/ROLLBACK`, nhìn số dòng bị ảnh hưởng và `RETURNING` trước khi `COMMIT`.
 
-Transaction còn nhiều điều để nói (ACID, nhiều người sửa cùng lúc, SAVEPOINT); bạn sẽ học kỹ ở [Ngày 16](../../03-database-objects/lessons/16-transactions-acid.md).
+Transaction còn nhiều điều để nói (ACID, nhiều người sửa cùng lúc, SAVEPOINT); bạn sẽ học kỹ ở [Ngày 16](/lessons/84a63e85-799f-5df7-8158-499d77fbdcb4).
 
 > **Ghi chú dialect:** MySQL viết `START TRANSACTION` (cũng chấp nhận `BEGIN`), SQL Server viết `BEGIN TRANSACTION`. MySQL Workbench mặc định bật safe update mode: `UPDATE`/`DELETE` không lọc theo cột khóa sẽ bị chặn với lỗi 1175. PostgreSQL không có chế độ này, nên quy trình trên càng quan trọng.
 

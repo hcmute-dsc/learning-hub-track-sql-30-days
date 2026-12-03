@@ -48,7 +48,7 @@ Hai khái niệm cốt lõi ([Ngày 2](02-table-structure-and-data-types.md) h�
 - **Khóa chính** (primary key): cột xác định duy nhất mỗi dòng, ví dụ `customers.customer_id`.
 - **Khóa ngoại** (foreign key): cột trỏ tới khóa chính của bảng khác, ví dụ `orders.customer_id`.
 
-**RDBMS** là phần mềm quản lý database quan hệ. Khi bạn gửi một câu SQL, RDBMS phân tích câu lệnh, chọn cách thực hiện mà nó ước lượng là rẻ nhất ([Ngày 20](../../03-database-objects/lessons/20-query-performance.md) học cách đọc query plan), rồi đọc/ghi dữ liệu trên đĩa:
+**RDBMS** là phần mềm quản lý database quan hệ. Khi bạn gửi một câu SQL, RDBMS phân tích câu lệnh, chọn cách thực hiện mà nó ước lượng là rẻ nhất ([Ngày 20](/lessons/bbcd36c9-a5cb-59d9-b3fb-91978307dd3f) học cách đọc query plan), rồi đọc/ghi dữ liệu trên đĩa:
 
 ```mermaid
 flowchart LR
@@ -282,8 +282,8 @@ Câu lệnh SQL chia thành bốn nhóm theo việc chúng làm:
 | --- | --- | --- | --- | --- |
 | DDL | Data Definition Language | Định nghĩa cấu trúc: tạo, sửa, xóa bảng và các đối tượng khác | `CREATE`, `ALTER`, `DROP`, `TRUNCATE` | [Ngày 2](02-table-structure-and-data-types.md), [6](06-insert-update-delete.md) |
 | DML | Data Manipulation Language | Đọc và thay đổi dữ liệu trong bảng | `SELECT`, `INSERT`, `UPDATE`, `DELETE` | Ngày 3-14 |
-| DCL | Data Control Language | Cấp và thu hồi quyền | `GRANT`, `REVOKE` | [Ngày 30](../../04-sql-in-practice/lessons/30-database-security.md) |
-| TCL | Transaction Control Language | Gom nhiều lệnh thành một transaction (giao dịch): hoặc tất cả thành công, hoặc không gì cả | `BEGIN`, `COMMIT`, `ROLLBACK`, `SAVEPOINT` | [Ngày 6](06-insert-update-delete.md), [16](../../03-database-objects/lessons/16-transactions-acid.md) |
+| DCL | Data Control Language | Cấp và thu hồi quyền | `GRANT`, `REVOKE` | [Ngày 30](/lessons/aed122a8-95bc-5eac-bd3e-08ba93cc624d) |
+| TCL | Transaction Control Language | Gom nhiều lệnh thành một transaction (giao dịch): hoặc tất cả thành công, hoặc không gì cả | `BEGIN`, `COMMIT`, `ROLLBACK`, `SAVEPOINT` | [Ngày 6](06-insert-update-delete.md), [16](/lessons/84a63e85-799f-5df7-8158-499d77fbdcb4) |
 
 Nhiều tài liệu tách `SELECT` ra một nhóm riêng là **DQL** (Data Query Language), vì nó chỉ đọc chứ không thay đổi dữ liệu. Hai cách chia đều gặp, bạn chỉ cần biết cả hai.
 

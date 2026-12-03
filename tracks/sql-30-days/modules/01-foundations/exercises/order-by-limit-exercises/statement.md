@@ -221,6 +221,6 @@ Kết quả:
 | 15 | 2025-08-02 20:00:00+07 | cancelled |
 | 14 | 2025-07-19 17:30:00+07 | delivered |
 
-Sắp giảm dần thì "trang sau" là các giá trị **nhỏ hơn** giá trị cuối. Nếu có thể trùng thời điểm, cần so sánh cả cặp `(order_date, order_id)`; cách viết đó học ở [Ngày 28](../../../04-sql-in-practice/lessons/28-sql-query-optimization.md).
+Sắp giảm dần thì "trang sau" là các giá trị **nhỏ hơn** giá trị cuối. Nếu có thể trùng thời điểm, cần so sánh cả cặp `(order_date, order_id)`; cách viết đó học ở [Ngày 28](/lessons/3d1620b6-aaf6-5983-a916-0f2d070b6113).
 
 </details>

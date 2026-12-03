@@ -26,30 +26,12 @@ Cần Docker. Trong thư mục này chạy `docker compose up -d`, xem [setup/RE
 - [Ngày 8: Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](modules/02-aggregation-and-joins/lessons/08-aggregate-functions.md)
 - [Ngày 9: Nhóm dữ liệu với GROUP BY và HAVING](modules/02-aggregation-and-joins/lessons/09-group-by-having.md)
 - [Ngày 10: Kết hợp nhiều bảng với JOIN](modules/02-aggregation-and-joins/lessons/10-join.md)
-- [Ngày 11: Truy vấn con (subquery) và CTE](modules/02-aggregation-and-joins/lessons/11-subquery.md)
-- [Ngày 12: UNION, INTERSECT và EXCEPT](modules/02-aggregation-and-joins/lessons/12-union-intersect.md)
-- [Ngày 13: CASE và tổng hợp có điều kiện](modules/02-aggregation-and-joins/lessons/13-case-when.md)
 - [Ngày 14: Ôn tập 2 - Báo cáo trên DSC Shop](modules/02-aggregation-and-joins/lessons/14-review-2.md)
 
-### Chặng 3: Index, transaction và các đối tượng database
+## Học tiếp
 
-- [Ngày 15: Chỉ mục (index)](modules/03-database-objects/lessons/15-index.md)
-- [Ngày 16: Transaction và ACID](modules/03-database-objects/lessons/16-transactions-acid.md)
-- [Ngày 17: Function và Stored Procedure](modules/03-database-objects/lessons/17-stored-procedures-functions.md)
-- [Ngày 18: Trigger](modules/03-database-objects/lessons/18-triggers.md)
-- [Ngày 19: View và materialized view](modules/03-database-objects/lessons/19-views.md)
-- [Ngày 20: Đọc kế hoạch thực thi với EXPLAIN](modules/03-database-objects/lessons/20-query-performance.md)
-- [Ngày 21: Ôn tập 3 (Ngày 15-20)](modules/03-database-objects/lessons/21-review-3.md)
+Các phần sau đã tách thành track riêng (learning-hub-content#58), học theo thứ tự:
 
-### Chặng 4: SQL trong thực tế
-
-- [Ngày 22: Làm việc với JSON và JSONB](modules/04-sql-in-practice/lessons/22-sql-json-practice.md)
-- [Ngày 23: Kết nối SQL từ ứng dụng](modules/04-sql-in-practice/lessons/23-sql-connect-apps.md)
-- [Ngày 24: Nhập và xuất dữ liệu với CSV](modules/04-sql-in-practice/lessons/24-import-export-data.md)
-- [Ngày 25: SQL và dữ liệu lớn](modules/04-sql-in-practice/lessons/25-big-data.md)
-- [Ngày 26: SQL và NoSQL](modules/04-sql-in-practice/lessons/26-sql-nosql.md)
-- [Ngày 27: Thiết kế cơ sở dữ liệu](modules/04-sql-in-practice/lessons/27-database-design-best-practices.md)
-- [Ngày 28: Tối ưu truy vấn](modules/04-sql-in-practice/lessons/28-sql-query-optimization.md)
-- [Ngày 29: Window function và truy vấn đệ quy](modules/04-sql-in-practice/lessons/29-recursive-queries-window-functions.md)
-- [Ngày 30: Bảo mật cơ sở dữ liệu](modules/04-sql-in-practice/lessons/30-database-security.md)
-- [Tổng kết và dự án cuối khóa](modules/04-sql-in-practice/lessons/99-summary.md)
+1. [SQL trung cấp](https://learn.hcmute-dsc.io.vn/tracks/sql-intermediate): subquery, UNION, CASE, window function, CTE đệ quy, nhập xuất dữ liệu, thiết kế database.
+2. [SQL: database objects](https://learn.hcmute-dsc.io.vn/tracks/sql-database-objects): index, transaction, function, trigger, view, EXPLAIN.
+3. [SQL trong thực tế](https://learn.hcmute-dsc.io.vn/tracks/sql-in-practice): JSON, kết nối từ ứng dụng, dữ liệu lớn, tối ưu, bảo mật, dự án cuối.

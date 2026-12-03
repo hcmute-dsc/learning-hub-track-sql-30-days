@@ -1,4 +1,4 @@
-Làm các bước dưới đây **một lần**, trước [Ngày 1](../modules/01-foundations/lessons/01-intro-to-sql-and-dbms.md). Mất khoảng 20–40 phút, lâu nhất là lần đầu cài Docker trên Windows. Track này không cần Git hay GitHub, trừ [dự án cuối khóa](../modules/04-sql-in-practice/exercises/final-project/statement.md) (nộp bằng repo GitHub).
+Làm các bước dưới đây **một lần**, trước [Ngày 1](../modules/01-foundations/lessons/01-intro-to-sql-and-dbms.md). Mất khoảng 20–40 phút, lâu nhất là lần đầu cài Docker trên Windows. Track này không cần Git hay GitHub, trừ [dự án cuối khóa](/exercises/1b5cf7e7-fc28-5df4-ac51-c40c88aa39c2) (nộp bằng repo GitHub).
 
 ## 1. Chuẩn bị chung
 
@@ -29,7 +29,7 @@ Lần đầu Docker tải image nên mất vài phút. Xong, bạn có:
 
 **Cách 2: cài PostgreSQL trực tiếp**, khi máy không chạy được Docker. Các bước nằm trong file [setup/README.md](../setup/README.md) của bộ file cài đặt.
 
-File [setup/README.md](../setup/README.md) còn có: nạp dữ liệu lớn cho các bài hiệu năng (cần từ [Ngày 4](../modules/01-foundations/lessons/04-order-by-limit.md), chậm nhất trước [Ngày 15](../modules/03-database-objects/lessons/15-index.md)), cách đưa dữ liệu về trạng thái gốc khi lỡ sửa hỏng, và mô tả các bảng của DSC Shop.
+File [setup/README.md](../setup/README.md) còn có: nạp dữ liệu lớn cho các bài hiệu năng (cần từ [Ngày 4](../modules/01-foundations/lessons/04-order-by-limit.md), chậm nhất trước [Ngày 15](/lessons/5e972586-b489-513f-b017-17ea2a430910)), cách đưa dữ liệu về trạng thái gốc khi lỡ sửa hỏng, và mô tả các bảng của DSC Shop.
 
 ## 4. Tự kiểm tra
 

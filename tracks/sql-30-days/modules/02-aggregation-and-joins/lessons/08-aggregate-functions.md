@@ -405,7 +405,7 @@ Con số 579.351.000 chưa phải doanh thu: nó tính cả đơn đã hủy và
 
 > **Định nghĩa dùng trong cả khóa học:** doanh thu là `SUM(quantity * unit_price * (1 - discount))` trên `order_items` của các đơn có `status NOT IN ('pending', 'cancelled')`. Đơn chờ chưa trả tiền, đơn hủy không bán được, nên không tính. Định nghĩa này khớp với tổng tiền trong bảng `payments`.
 
-`status` nằm ở bảng `orders`, còn tiền nằm ở `order_items`. Kết hợp hai bảng trong một câu là việc của JOIN ([Ngày 10](10-join.md)) và subquery ([Ngày 11](11-subquery.md)). Với kiến thức hiện tại, ta làm hai bước. Bước 1, tìm các đơn không được tính:
+`status` nằm ở bảng `orders`, còn tiền nằm ở `order_items`. Kết hợp hai bảng trong một câu là việc của JOIN ([Ngày 10](10-join.md)) và subquery ([Ngày 11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0)). Với kiến thức hiện tại, ta làm hai bước. Bước 1, tìm các đơn không được tính:
 
 ```sql
 SELECT order_id, status
@@ -443,7 +443,7 @@ SELECT SUM(amount) AS tong_thuc_thu FROM payments;
 | --- |
 | 536291000 |
 
-Khớp. Gõ tay danh sách id chỉ ổn khi học; khi dữ liệu thay đổi, danh sách sẽ sai. [Ngày 10](10-join.md) và [11](11-subquery.md) sẽ viết lại thành một câu tự động.
+Khớp. Gõ tay danh sách id chỉ ổn khi học; khi dữ liệu thay đổi, danh sách sẽ sai. [Ngày 10](10-join.md) và [11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0) sẽ viết lại thành một câu tự động.
 
 ## Lỗi thường gặp
 
@@ -473,7 +473,7 @@ SELECT order_id, amount FROM payments WHERE amount = MAX(amount);
 ERROR:  aggregate functions are not allowed in WHERE
 ```
 
-`WHERE` chạy trên từng dòng, trước khi hàm tổng hợp được tính. So sánh với kết quả tổng hợp cần subquery ([Ngày 11](11-subquery.md)) hoặc lọc nhóm bằng `HAVING` ([Ngày 9](09-group-by-having.md)).
+`WHERE` chạy trên từng dòng, trước khi hàm tổng hợp được tính. So sánh với kết quả tổng hợp cần subquery ([Ngày 11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0)) hoặc lọc nhóm bằng `HAVING` ([Ngày 9](09-group-by-having.md)).
 
 **3. Nhân tổng với tổng.** Đơn 13 có 2 sạc Anker 65W (890.000 mỗi cái) và 3 cáp USB-C (150.000 mỗi sợi). Tổng tiền hàng là bao nhiêu?
 
