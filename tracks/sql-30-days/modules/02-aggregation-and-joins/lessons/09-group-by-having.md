@@ -476,4 +476,4 @@ Phần bài tập của bài này nằm ở bài tập [**Bài tập: Nhóm dữ
 
 - [PostgreSQL: GROUP BY và HAVING](https://www.postgresql.org/docs/16/queries-table-expressions.html#QUERIES-GROUP)
 - [PostgreSQL: GROUPING SETS, CUBE, ROLLUP](https://www.postgresql.org/docs/16/queries-table-expressions.html#QUERIES-GROUPING-SETS)
-- [Luỹ kế của bạn sai ngay dòng đầu: window function, RANGE và cái mặc định ít ai đọc](https://tiennhm.io.vn/blog/window-function-vs-group-by) — GROUP BY gom 200.000 dòng thành 200, window function giữ nguyên cả 200.000 mà vẫn có số tổng của nhóm (window function học ở [Window function và truy vấn đệ quy](/lessons/50e4b038-854f-5f1b-a81e-c5bc4637b19f)).
+- [Luỹ kế của bạn sai ngay dòng đầu: window function, RANGE và cái mặc định ít ai đọc](https://tiennhm.io.vn/blog/window-function-vs-group-by) — GROUP BY gom 200.000 dòng thành 200, window function giữ nguyên cả 200.000 mà vẫn có số tổng của nhóm (window function học ở [Window function](/lessons/50e4b038-854f-5f1b-a81e-c5bc4637b19f)).

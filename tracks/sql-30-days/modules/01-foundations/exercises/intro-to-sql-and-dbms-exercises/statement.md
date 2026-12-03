@@ -113,7 +113,7 @@ Có 3 sản phẩm hết hàng: `Acer Nitro V 15`, `Nokia 105 4G`, `Loa JBL Flip
 <details>
 <summary>Đáp án</summary>
 
-Bốn danh mục gốc có `parent_id` là NULL: `Máy tính` (1), `Điện thoại & Tablet` (6), `Phụ kiện` (9), `Thiết bị mạng` (13). `Laptop gaming` (3) có cha là `Laptop` (2), và `Laptop` có cha là `Máy tính` (1): `Máy tính` > `Laptop` > `Laptop gaming`. [Window function và truy vấn đệ quy](/lessons/50e4b038-854f-5f1b-a81e-c5bc4637b19f) bạn sẽ viết truy vấn đệ quy để máy tự đi theo cây này.
+Bốn danh mục gốc có `parent_id` là NULL: `Máy tính` (1), `Điện thoại & Tablet` (6), `Phụ kiện` (9), `Thiết bị mạng` (13). `Laptop gaming` (3) có cha là `Laptop` (2), và `Laptop` có cha là `Máy tính` (1): `Máy tính` > `Laptop` > `Laptop gaming`. Ở bài [CTE đệ quy](/lessons/01a23c7a-fac7-729a-b453-3f715b0b64de) bạn sẽ viết truy vấn đệ quy để máy tự đi theo cây này.
 </details>
 
 **Bài 6.** Xếp mỗi câu lệnh sau vào nhóm DDL, DML, DCL hoặc TCL:
