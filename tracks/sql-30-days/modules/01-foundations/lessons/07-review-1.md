@@ -20,7 +20,7 @@ authors:
 license: "MIT"
 ---
 
-> **Tóm tắt:** Bài ôn tập chặng đầu. Không có kiến thức mới: bạn dùng lại những gì đã học trong chương 1 (khám phá schema, kiểu dữ liệu và ràng buộc, SELECT/WHERE/NULL, ORDER BY/LIMIT, biểu thức và hàm, INSERT/UPDATE/DELETE) để giải 16 bài tập trên DSC Shop, chia ba mức độ, có đáp án và kết quả thật để tự chấm.
+> **Tóm tắt:** Bài ôn tập chương 1. Không có kiến thức mới: bạn dùng lại những gì đã học trong chương 1 (khám phá schema, kiểu dữ liệu và ràng buộc, SELECT/WHERE/NULL, ORDER BY/LIMIT, biểu thức và hàm, INSERT/UPDATE/DELETE) để giải 16 bài tập trên DSC Shop, chia ba mức độ, có đáp án và kết quả thật để tự chấm.
 
 **Sau bài này bạn có thể:**
 
@@ -42,20 +42,20 @@ docker compose exec -T db psql -U postgres -d sql_challenge -f /docker-entrypoin
 
 4. Chỉ dùng kiến thức đến [Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)](06-insert-update-delete.md): chưa dùng `COUNT`/`SUM` ([Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](../../02-aggregation-and-joins/lessons/08-aggregate-functions.md)), `GROUP BY` ([Nhóm dữ liệu với GROUP BY và HAVING](../../02-aggregation-and-joins/lessons/09-group-by-having.md)) hay JOIN ([Kết hợp nhiều bảng với JOIN](../../02-aggregation-and-joins/lessons/10-join.md)).
 
-Gợi ý tự chấm: làm đúng 12/16 bài trở lên là sẵn sàng sang [chặng 2](../../02-aggregation-and-joins/lessons/08-aggregate-functions.md). Sai bài nào, đọc lại ngày ghi trong ngoặc ở đầu bài đó.
+Gợi ý tự chấm: làm đúng 12/16 bài trở lên là sẵn sàng sang [chương 2](../../02-aggregation-and-joins/lessons/08-aggregate-functions.md). Sai bài nào, đọc lại bài học ghi trong ngoặc ở đầu bài đó.
 
 ## Ôn nhanh
 
-| Ngày | Ý chính cần nhớ |
+| Bài | Ý chính cần nhớ |
 | --- | --- |
-| 1 | SQL là ngôn ngữ khai báo: bạn nói muốn gì, database tự tìm cách lấy. `\dt` liệt kê bảng, `\d ten_bang` xem cấu trúc. Nhóm lệnh: DDL (`CREATE`, `ALTER`, `DROP`), DML (`SELECT`, `INSERT`, `UPDATE`, `DELETE`), DCL (`GRANT`, `REVOKE`), TCL (`BEGIN`, `COMMIT`, `ROLLBACK`) |
-| 2 | Tiền dùng `NUMERIC`, không dùng `FLOAT`. Khóa chính `GENERATED ALWAYS AS IDENTITY`. Ràng buộc `NOT NULL`, `UNIQUE`, `CHECK`, `DEFAULT`, khóa ngoại `REFERENCES ... ON DELETE` |
-| 3 | `SELECT ... FROM ... WHERE`; `IN`, `BETWEEN`, `LIKE`/`ILIKE`; `IS NULL`, không bao giờ `= NULL`; `NOT` > `AND` > `OR`, nên dùng ngoặc khi trộn `AND`/`OR` |
-| 4 | `ORDER BY` nhiều cột, `ASC`/`DESC`, `NULLS FIRST/LAST`; `LIMIT ... OFFSET ...`; phân trang cần `ORDER BY` xác định duy nhất thứ tự |
-| 5 | `INT / INT` chia nguyên; `\|\|` nối chuỗi; `UPPER`, `TRIM`, `REPLACE`, `SUBSTRING`; `EXTRACT`, `AGE`, `INTERVAL`; `::kieu`; `ROUND`; `COALESCE`, `NULLIF` |
-| 6 | `INSERT ... RETURNING`, `INSERT ... SELECT`, `ON CONFLICT`; `UPDATE ... FROM`; `DELETE`; `TRUNCATE`. Quy trình an toàn: SELECT xem trước, `BEGIN`, kiểm tra, `COMMIT`/`ROLLBACK` |
+| [Giới thiệu SQL](01-intro-to-sql-and-dbms.md) | SQL là ngôn ngữ khai báo: bạn nói muốn gì, database tự tìm cách lấy. `\dt` liệt kê bảng, `\d ten_bang` xem cấu trúc. Nhóm lệnh: DDL (`CREATE`, `ALTER`, `DROP`), DML (`SELECT`, `INSERT`, `UPDATE`, `DELETE`), DCL (`GRANT`, `REVOKE`), TCL (`BEGIN`, `COMMIT`, `ROLLBACK`) |
+| [Bảng và kiểu dữ liệu](02-table-structure-and-data-types.md) | Tiền dùng `NUMERIC`, không dùng `FLOAT`. Khóa chính `GENERATED ALWAYS AS IDENTITY`. Ràng buộc `NOT NULL`, `UNIQUE`, `CHECK`, `DEFAULT`, khóa ngoại `REFERENCES ... ON DELETE` |
+| [SELECT và WHERE](03-select-where.md) | `SELECT ... FROM ... WHERE`; `IN`, `BETWEEN`, `LIKE`/`ILIKE`; `IS NULL`, không bao giờ `= NULL`; `NOT` > `AND` > `OR`, nên dùng ngoặc khi trộn `AND`/`OR` |
+| [ORDER BY và LIMIT](04-order-by-limit.md) | `ORDER BY` nhiều cột, `ASC`/`DESC`, `NULLS FIRST/LAST`; `LIMIT ... OFFSET ...`; phân trang cần `ORDER BY` xác định duy nhất thứ tự |
+| [Biểu thức và hàm](05-operators-expressions.md) | `INT / INT` chia nguyên; `\|\|` nối chuỗi; `UPPER`, `TRIM`, `REPLACE`, `SUBSTRING`; `EXTRACT`, `AGE`, `INTERVAL`; `::kieu`; `ROUND`; `COALESCE`, `NULLIF` |
+| [Thêm, sửa, xóa](06-insert-update-delete.md) | `INSERT ... RETURNING`, `INSERT ... SELECT`, `ON CONFLICT`; `UPDATE ... FROM`; `DELETE`; `TRUNCATE`. Quy trình an toàn: SELECT xem trước, `BEGIN`, kiểm tra, `COMMIT`/`ROLLBACK` |
 
-## Lỗi thường gặp (tổng hợp chặng 1)
+## Lỗi thường gặp (tổng hợp chương 1)
 
 | Lỗi | Ví dụ sai | Cách đúng |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ Phần bài tập của bài này nằm ở bài tập [**Bài tập: Ôn tập 
 - NULL là "chưa biết": dùng `IS NULL`/`IS NOT NULL`, nhớ rằng `<>` và phép nối chuỗi cũng gặp NULL; `COALESCE` để thay giá trị mặc định, `NULLS LAST` khi sắp xếp.
 - Biểu thức: cẩn thận chia nguyên, dùng `ROUND`, ép kiểu `::`, lọc ngày bằng điều kiện khoảng.
 - Ghi dữ liệu: ràng buộc là người gác cổng; sửa/xóa theo khóa chính, xem trước bằng SELECT, chạy trong `BEGIN`, kiểm tra rồi mới `COMMIT`.
-- Chặng 2 bắt đầu từ [Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](../../02-aggregation-and-joins/lessons/08-aggregate-functions.md): gom nhiều dòng thành con số thống kê.
+- Chương 2 bắt đầu từ [Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](../../02-aggregation-and-joins/lessons/08-aggregate-functions.md): gom nhiều dòng thành con số thống kê.
 
 ## Đọc thêm
 

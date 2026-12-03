@@ -1,0 +1,17 @@
+uid: "bce73188-d17e-46f6-bfe8-2dbd5608e793"
+slug: "review-2-exercises"
+title: "Bài tập: Ôn tập chương 2"
+type: "self_check"
+difficulty: "medium"
+lesson: "review-2"
+estimatedMinutes: 75
+tags:
+  - "sql"
+authors:
+  - "github:TienNHM"
+license: "MIT"
+spec:
+  checklist:
+    - "Làm đúng ít nhất 8/11 bài; bài sai thì đọc lại bài học ghi trong ngoặc ở đầu bài"
+    - "Kết quả khớp đáp án cả về số dòng, giá trị và thứ tự (với bài có `ORDER BY`)"
+    - "Báo cáo doanh thu dùng cùng quy ước `status NOT IN ('pending', 'cancelled')`"

@@ -1,6 +1,6 @@
 # Track `sql-30-days`: SQL cơ bản, truy vấn dữ liệu
 
-Repo nội dung của track **SQL cơ bản: truy vấn dữ liệu** trên [HCMUTE DSC Learning Hub](https://learn.hcmute-dsc.io.vn): SELECT, lọc, sắp xếp, thêm sửa xóa dữ liệu, hàm tổng hợp, GROUP BY và JOIN trên PostgreSQL 16 với bộ dữ liệu DSC Shop. 2 chương, 10 bài học, 10 bài tập.
+Repo nội dung của track **SQL cơ bản: truy vấn dữ liệu** trên [HCMUTE DSC Learning Hub](https://learn.hcmute-dsc.io.vn): SELECT, lọc, sắp xếp, thêm sửa xóa dữ liệu, hàm tổng hợp, GROUP BY và JOIN trên PostgreSQL 16 với bộ dữ liệu DSC Shop. 2 chương, 11 bài học, 11 bài tập.
 
 Slug `sql-30-days` giữ từ thời track còn là "30 ngày học SQL" (slug không đổi sau khi publish). Phần còn lại đã tách thành 3 track: [SQL trung cấp](https://github.com/hcmute-dsc/learning-hub-track-sql-intermediate), [SQL: database objects](https://github.com/hcmute-dsc/learning-hub-track-sql-database-objects), [SQL trong thực tế](https://github.com/hcmute-dsc/learning-hub-track-sql-in-practice) ([learning-hub-content#58](https://github.com/hcmute-dsc/learning-hub-content/issues/58)).
 
