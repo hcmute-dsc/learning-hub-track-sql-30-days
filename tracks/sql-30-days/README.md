@@ -10,7 +10,7 @@ Cần Docker. Trong thư mục này chạy `docker compose up -d`, xem [setup/RE
 
 ## Mục lục
 
-### Chặng 1: Nền tảng và truy vấn đơn giản
+### Chương 1: Nền tảng và truy vấn đơn giản
 
 - [Giới thiệu SQL, RDBMS và môi trường thực hành](modules/01-foundations/lessons/01-intro-to-sql-and-dbms.md)
 - [Bảng, kiểu dữ liệu và ràng buộc](modules/01-foundations/lessons/02-table-structure-and-data-types.md)
@@ -20,11 +20,12 @@ Cần Docker. Trong thư mục này chạy `docker compose up -d`, xem [setup/RE
 - [Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)](modules/01-foundations/lessons/06-insert-update-delete.md)
 - [Ôn tập chương 1](modules/01-foundations/lessons/07-review-1.md)
 
-### Chặng 2: Tổng hợp và kết hợp dữ liệu
+### Chương 2: Tổng hợp và kết hợp dữ liệu
 
 - [Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](modules/02-aggregation-and-joins/lessons/08-aggregate-functions.md)
 - [Nhóm dữ liệu với GROUP BY và HAVING](modules/02-aggregation-and-joins/lessons/09-group-by-having.md)
 - [Kết hợp nhiều bảng với JOIN](modules/02-aggregation-and-joins/lessons/10-join.md)
+- [Ôn tập chương 2](modules/02-aggregation-and-joins/lessons/11-review-2.md)
 
 ## Học tiếp
 

@@ -12,6 +12,6 @@ authors:
 license: "MIT"
 spec:
   checklist:
-    - "Làm đúng ít nhất 12/16 bài; bài sai thì đọc lại ngày ghi trong ngoặc ở đầu bài"
+    - "Làm đúng ít nhất 12/16 bài; bài sai thì đọc lại bài học ghi trong ngoặc ở đầu bài"
     - "Kết quả khớp đáp án cả về số dòng, giá trị và thứ tự (với bài có `ORDER BY`)"
     - "Các bài sửa dữ liệu kết thúc bằng `ROLLBACK` hoặc làm trên bảng nháp, nên dữ liệu shop vẫn như cũ"
