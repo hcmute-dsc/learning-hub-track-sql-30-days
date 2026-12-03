@@ -251,7 +251,7 @@ Các điểm mấu chốt:
 
 - `UNIQUE` trên `order_id` biến quan hệ thành 1-1: mỗi đơn tối đa một lần giao.
 - `CHECK (delivered_at >= shipped_at)` là ràng buộc **cấp bảng** vì liên quan hai cột, viết sau danh sách cột.
-- Đơn 2 có `delivered_at` là NULL, điều kiện `NULL >= shipped_at` cho kết quả không xác định, và `CHECK` vẫn nhận dòng. Ở đây đó đúng là điều ta muốn (chưa giao xong), nhưng hãy nhớ hiện tượng này: `CHECK` không thay được `NOT NULL`. [Ngày 3](../../lessons/03-select-where.md) giải thích logic ba trị đứng sau.
+- Đơn 2 có `delivered_at` là NULL, điều kiện `NULL >= shipped_at` cho kết quả không xác định, và `CHECK` vẫn nhận dòng. Ở đây đó đúng là điều ta muốn (chưa giao xong), nhưng hãy nhớ hiện tượng này: `CHECK` không thay được `NOT NULL`. [SELECT và WHERE, truy vấn và lọc dữ liệu](../../lessons/03-select-where.md) giải thích logic ba trị đứng sau.
 </details>
 
 **Bài 8.** `order_items` và `payments` đều trỏ tới `orders`, nhưng chỉ `order_items` có `ON DELETE CASCADE`. Thử xóa đơn 1 trong một transaction rồi hủy (`BEGIN ... ROLLBACK`, để chắc chắn không mất dữ liệu). Chuyện gì xảy ra với các dòng `order_items` của đơn 1? Vì sao thiết kế này hợp lý?

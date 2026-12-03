@@ -1,7 +1,7 @@
 ---
 uid: "ec9b758d-47df-55b9-bece-b913cdda65f7"
 slug: "join"
-title: "Ngày 10: Kết hợp nhiều bảng với JOIN"
+title: "Kết hợp nhiều bảng với JOIN"
 summary: "`INNER`/`LEFT`/`RIGHT`/`FULL`/`CROSS JOIN`, SELF JOIN (`employees`), JOIN 3-4 bảng, alias bảng, điều kiện ở `ON` và ở `WHERE` với `LEFT JOIN`, anti-join, nhân dòng khi JOIN rồi `SUM`"
 estimatedMinutes: 70
 objectives:
@@ -30,7 +30,7 @@ license: "MIT"
 - Dùng anti-join (`LEFT JOIN ... WHERE ... IS NULL`) để tìm khách chưa mua, sản phẩm chưa bán.
 - Nhận ra và tránh được hai lỗi: đặt điều kiện ở `WHERE` làm LEFT JOIN thành INNER JOIN, và nhân dòng khi JOIN hai bảng con rồi `SUM`.
 
-**Cần biết trước:** [Ngày 2](../../01-foundations/lessons/02-table-structure-and-data-types.md) (khóa chính, khóa ngoại), [Ngày 3](../../01-foundations/lessons/03-select-where.md) (alias cột, NULL), [Ngày 8](08-aggregate-functions.md), [Ngày 9](09-group-by-having.md) (GROUP BY, HAVING).
+**Cần biết trước:** [Bảng, kiểu dữ liệu và ràng buộc](../../01-foundations/lessons/02-table-structure-and-data-types.md) (khóa chính, khóa ngoại), [SELECT và WHERE, truy vấn và lọc dữ liệu](../../01-foundations/lessons/03-select-where.md) (alias cột, NULL), [Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](08-aggregate-functions.md), [Nhóm dữ liệu với GROUP BY và HAVING](09-group-by-having.md) (GROUP BY, HAVING).
 
 ## 1. Vì sao cần JOIN?
 
@@ -49,7 +49,7 @@ LIMIT 3;
 | 2 | 2 | 4 | delivered |
 | 3 | 3 | NULL | delivered |
 
-Bảng `orders` chỉ lưu `customer_id`, tức là một con số trỏ sang bảng `customers` (khóa ngoại, [Ngày 2](../../01-foundations/lessons/02-table-structure-and-data-types.md)). Tên, email, thành phố của khách nằm ở bảng `customers`. Thiết kế như vậy để mỗi thông tin chỉ lưu một chỗ: khách đổi số điện thoại thì sửa một dòng, không phải sửa mọi đơn hàng của họ (bạn sẽ học kỹ lý do ở [Ngày 27](/lessons/512c519e-bbb8-5194-a4fa-a48ad1db1338)).
+Bảng `orders` chỉ lưu `customer_id`, tức là một con số trỏ sang bảng `customers` (khóa ngoại, [Bảng, kiểu dữ liệu và ràng buộc](../../01-foundations/lessons/02-table-structure-and-data-types.md)). Tên, email, thành phố của khách nằm ở bảng `customers`. Thiết kế như vậy để mỗi thông tin chỉ lưu một chỗ: khách đổi số điện thoại thì sửa một dòng, không phải sửa mọi đơn hàng của họ (bạn sẽ học kỹ lý do ở [Thiết kế cơ sở dữ liệu](/lessons/512c519e-bbb8-5194-a4fa-a48ad1db1338)).
 
 Cái giá phải trả: muốn in "đơn 1 của Nguyễn Văn An", bạn phải ghép hai bảng. Đó là việc của `JOIN`.
 
@@ -119,7 +119,7 @@ ORDER BY c.customer_id, o.order_id;
 
 Không có `WHERE`, câu này trả về 42 dòng: 40 dòng ghép được và 2 dòng của khách 16, 17. `WHERE c.customer_id >= 15` ở đây chỉ để in cho gọn, và nó lọc trên cột của bảng bên trái nên không ảnh hưởng tới việc giữ dòng (xem bẫy ở [mục 9](#9-bẫy-1-điều-kiện-ở-where-biến-left-join-thành-inner-join) để thấy khi nào `WHERE` gây hại).
 
-Kết hợp với `GROUP BY` ([Ngày 9](09-group-by-having.md)) để đếm số đơn của mọi khách, kể cả người chưa mua:
+Kết hợp với `GROUP BY` ([Nhóm dữ liệu với GROUP BY và HAVING](09-group-by-having.md)) để đếm số đơn của mọi khách, kể cả người chưa mua:
 
 ```sql
 SELECT c.customer_id, c.full_name, COUNT(o.order_id) AS so_don
@@ -207,7 +207,7 @@ LEFT JOIN employees e ON e.employee_id = o.employee_id
 ORDER BY o.order_id;
 ```
 
-> **Ghi chú dialect:** MySQL không có `FULL JOIN`. Cách thay thế là ghép kết quả của `LEFT JOIN` và `RIGHT JOIN` bằng `UNION` (học ở [Ngày 12](/lessons/39d4404e-bf8b-5a8c-a295-9d8a51366f8c)):
+> **Ghi chú dialect:** MySQL không có `FULL JOIN`. Cách thay thế là ghép kết quả của `LEFT JOIN` và `RIGHT JOIN` bằng `UNION` (học ở [UNION, INTERSECT và EXCEPT](/lessons/39d4404e-bf8b-5a8c-a295-9d8a51366f8c)):
 >
 > ```sql
 > SELECT e.full_name, o.order_id FROM employees e LEFT JOIN orders o ON o.employee_id = e.employee_id
@@ -286,7 +286,7 @@ ORDER BY e.employee_id;
 | 7 | Lâm Gia Huy | Kỹ thuật viên | Trần Quốc Bảo |
 | 8 | Kiều Anh Thư | Thực tập sinh bán hàng | Phạm Thị Thu |
 
-Dùng `LEFT JOIN` để giữ giám đốc (không có quản lý). Với `INNER JOIN` bạn chỉ còn 7 dòng. SELF JOIN chỉ đi lên được một cấp; đi hết cây (giám đốc → trưởng phòng → nhân viên → thực tập sinh) cần CTE đệ quy, học ở [Ngày 29](/lessons/50e4b038-854f-5f1b-a81e-c5bc4637b19f).
+Dùng `LEFT JOIN` để giữ giám đốc (không có quản lý). Với `INNER JOIN` bạn chỉ còn 7 dòng. SELF JOIN chỉ đi lên được một cấp; đi hết cây (giám đốc → trưởng phòng → nhân viên → thực tập sinh) cần CTE đệ quy, học ở [Window function và truy vấn đệ quy](/lessons/50e4b038-854f-5f1b-a81e-c5bc4637b19f).
 
 ## 7. CROSS JOIN: mọi tổ hợp
 
@@ -341,7 +341,7 @@ WHERE oi.product_id IS NULL;
 | --- | --- |
 | ACC-009 | Lót chuột DSC XXL |
 
-Hãy kiểm tra `IS NULL` trên một cột không bao giờ NULL khi đã ghép được (khóa chính hoặc cột trong `ON`), như `o.order_id`. Nếu kiểm tra một cột vốn có thể NULL, như `o.note`, bạn sẽ lẫn cả các đơn có thật nhưng không ghi chú. [Ngày 11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0) sẽ học cách viết khác cho cùng câu hỏi: `NOT EXISTS`.
+Hãy kiểm tra `IS NULL` trên một cột không bao giờ NULL khi đã ghép được (khóa chính hoặc cột trong `ON`), như `o.order_id`. Nếu kiểm tra một cột vốn có thể NULL, như `o.note`, bạn sẽ lẫn cả các đơn có thật nhưng không ghi chú. [Truy vấn con (subquery) và CTE](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0) sẽ học cách viết khác cho cùng câu hỏi: `NOT EXISTS`.
 
 ## 9. Bẫy 1: điều kiện ở WHERE biến LEFT JOIN thành INNER JOIN
 
@@ -358,7 +358,7 @@ ORDER BY c.customer_id;
 
 Kết quả chỉ có 15 dòng, không có dòng nào bằng 0. Khách 9 (chỉ mua năm 2025), khách 16 và 17 (chưa mua) biến mất.
 
-Lý do nằm ở thứ tự thực thi ([Ngày 9](09-group-by-having.md)): `FROM ... LEFT JOIN` chạy trước, tạo ra dòng của khách 16 với `o.order_date` là NULL. Sau đó `WHERE` chạy: `NULL >= '2026-01-01'` không phải TRUE, nên dòng bị loại. Mọi dòng mà LEFT JOIN cố công giữ lại đều bị `WHERE` bỏ đi, kết quả giống hệt INNER JOIN.
+Lý do nằm ở thứ tự thực thi ([Nhóm dữ liệu với GROUP BY và HAVING](09-group-by-having.md)): `FROM ... LEFT JOIN` chạy trước, tạo ra dòng của khách 16 với `o.order_date` là NULL. Sau đó `WHERE` chạy: `NULL >= '2026-01-01'` không phải TRUE, nên dòng bị loại. Mọi dòng mà LEFT JOIN cố công giữ lại đều bị `WHERE` bỏ đi, kết quả giống hệt INNER JOIN.
 
 Cách đúng: đưa điều kiện trên bảng bên phải vào `ON`. Khi đó điều kiện là một phần của việc "tìm cặp", không phải bộ lọc sau cùng:
 
@@ -439,7 +439,7 @@ WHERE o.order_id = 12;
 
 `order_items` và `payments` đều là bảng con của `orders`, nhưng giữa chúng không có quan hệ gì. JOIN cả hai vào cùng một đơn thì mỗi dòng hàng được ghép với từng lần thanh toán: 2 × 2 = 4 dòng. Một đơn có 3 dòng hàng và 2 lần trả sẽ ra 6 dòng. Lỗi này nguy hiểm vì câu lệnh chạy bình thường, số trông hợp lý, và với đơn chỉ có 1 lần thanh toán thì kết quả lại đúng.
 
-Cách sửa: tổng hợp từng bảng con riêng (mỗi đơn còn một dòng), rồi mới JOIN. Việc này cần truy vấn con trong `FROM`, sẽ học kỹ ở [Ngày 11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0). Ở đây chỉ cần hiểu mỗi phần trong ngoặc là một derived table (bảng kết quả của một subquery) đã được `GROUP BY order_id`:
+Cách sửa: tổng hợp từng bảng con riêng (mỗi đơn còn một dòng), rồi mới JOIN. Việc này cần truy vấn con trong `FROM`, sẽ học kỹ ở [Truy vấn con (subquery) và CTE](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0). Ở đây chỉ cần hiểu mỗi phần trong ngoặc là một derived table (bảng kết quả của một subquery) đã được `GROUP BY order_id`:
 
 ```sql
 SELECT o.order_id, h.tien_hang, t.da_thanh_toan
@@ -513,7 +513,7 @@ ORDER BY c.customer_id;
 | 16 | Tạ Quang Sơn | 1 | 0 |
 | 17 | Châu Ngọc Trâm | 1 | 0 |
 
-Tương tự, `SUM` của khách chưa mua ra NULL; dùng `COALESCE(SUM(...), 0)` ([Ngày 5](../../01-foundations/lessons/05-operators-expressions.md)) nếu muốn hiện 0.
+Tương tự, `SUM` của khách chưa mua ra NULL; dùng `COALESCE(SUM(...), 0)` ([Toán tử, biểu thức và hàm thường dùng](../../01-foundations/lessons/05-operators-expressions.md)) nếu muốn hiện 0.
 
 **4. WHERE trên bảng bên phải của LEFT JOIN.** Xem [mục 9](#9-bẫy-1-điều-kiện-ở-where-biến-left-join-thành-inner-join).
 

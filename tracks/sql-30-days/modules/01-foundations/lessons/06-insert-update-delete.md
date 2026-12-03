@@ -1,7 +1,7 @@
 ---
 uid: "5eb7d481-4759-506f-a92d-0aecb0093d38"
 slug: "insert-update-delete"
-title: "Ngày 6: Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)"
+title: "Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)"
 summary: "`INSERT` (nhiều dòng, `RETURNING`, `INSERT ... SELECT`), `UPDATE` (có điều kiện, `UPDATE ... FROM`), `DELETE`, UPSERT `ON CONFLICT`, `TRUNCATE`; quy trình an toàn: `SELECT` xem trước, chạy trong `BEGIN ... ROLLBACK`/`COMMIT`; lỗi vi phạm ràng buộc"
 estimatedMinutes: 95
 objectives:
@@ -30,7 +30,7 @@ terms: [INSERT, UPDATE, DELETE, transaction, COMMIT, ROLLBACK]
 - Áp dụng quy trình "SELECT xem trước, chạy trong transaction, kiểm tra rồi mới COMMIT" cho mọi lệnh sửa/xóa.
 - Đọc hiểu thông báo lỗi khi vi phạm ràng buộc (UNIQUE, NOT NULL, CHECK, khóa ngoại) và biết cách xử lý.
 
-**Cần biết trước:** [Ngày 2](02-table-structure-and-data-types.md) (ràng buộc, IDENTITY), [Ngày 3](03-select-where.md) (WHERE, NULL), [Ngày 5](05-operators-expressions.md) (ROUND, hàm chuỗi).
+**Cần biết trước:** [Bảng, kiểu dữ liệu và ràng buộc](02-table-structure-and-data-types.md) (ràng buộc, IDENTITY), [SELECT và WHERE, truy vấn và lọc dữ liệu](03-select-where.md) (WHERE, NULL), [Toán tử, biểu thức và hàm thường dùng](05-operators-expressions.md) (ROUND, hàm chuỗi).
 
 ## Trước khi bắt đầu: bài này sẽ sửa dữ liệu shop
 
@@ -72,7 +72,7 @@ ROLLBACK;
 | --- | --- | --- | --- |
 | 19 | Lâm Thảo Vy | Cần Thơ | t |
 
-- `customer_id` là cột `GENERATED ALWAYS AS IDENTITY` ([Ngày 2](02-table-structure-and-data-types.md)) nên PostgreSQL tự sinh số tiếp theo: 19.
+- `customer_id` là cột `GENERATED ALWAYS AS IDENTITY` ([Bảng, kiểu dữ liệu và ràng buộc](02-table-structure-and-data-types.md)) nên PostgreSQL tự sinh số tiếp theo: 19.
 - `created_at` có `DEFAULT now()` nên tự điền thời điểm hiện tại.
 - Cột không được nhắc tới và không có DEFAULT sẽ nhận `NULL`.
 
@@ -169,11 +169,11 @@ SELECT * FROM call_list;
 | 1 | 5 | Hoàng Thị Em | 0934567890 | Bổ sung thông tin còn thiếu |
 | 2 | 11 | Lý Thanh Mai | 0933444555 | Bổ sung thông tin còn thiếu |
 
-Số cột và kiểu của `SELECT` phải khớp với danh sách cột sau `INSERT INTO`. Khách 13 và 17 cũng thiếu thông tin nhưng không có số điện thoại nên bị loại. Chú ý ngoặc quanh nhóm `OR` ([Ngày 3](03-select-where.md)): thiếu ngoặc thì `AND` được ưu tiên trước và kết quả sẽ sai.
+Số cột và kiểu của `SELECT` phải khớp với danh sách cột sau `INSERT INTO`. Khách 13 và 17 cũng thiếu thông tin nhưng không có số điện thoại nên bị loại. Chú ý ngoặc quanh nhóm `OR` ([SELECT và WHERE, truy vấn và lọc dữ liệu](03-select-where.md)): thiếu ngoặc thì `AND` được ưu tiên trước và kết quả sẽ sai.
 
 ### Khi INSERT vi phạm ràng buộc
 
-Các ràng buộc học ở [Ngày 2](02-table-structure-and-data-types.md) chính là "người gác cổng". Đọc thông báo lỗi là biết dòng dữ liệu sai ở đâu.
+Các ràng buộc học ở [Bảng, kiểu dữ liệu và ràng buộc](02-table-structure-and-data-types.md) chính là "người gác cổng". Đọc thông báo lỗi là biết dòng dữ liệu sai ở đâu.
 
 ```sql
 -- Email đã có người dùng (UNIQUE)
@@ -309,7 +309,7 @@ ROLLBACK;
 
 `ROUND(x, -3)` làm tròn tới hàng nghìn (số âm nghĩa là làm tròn về bên trái dấu phẩy): `7990000 * 1.05 = 8389500.00` thành `8390000`. Trong vế phải, `price` là giá trị cũ của chính dòng đó.
 
-Ví dụ làm sạch dữ liệu (nối tiếp [Ngày 5](05-operators-expressions.md)): gộp các cách viết khác nhau của TP. Hồ Chí Minh về một dạng.
+Ví dụ làm sạch dữ liệu (nối tiếp [Toán tử, biểu thức và hàm thường dùng](05-operators-expressions.md)): gộp các cách viết khác nhau của TP. Hồ Chí Minh về một dạng.
 
 ```sql
 BEGIN;
@@ -345,7 +345,7 @@ ROLLBACK;
 | TAB-001 | iPad Air M2 11 inch | 15291000 |
 | TAB-002 | Samsung Galaxy Tab S9 FE | 8541000 |
 
-Đọc như sau: với mỗi sản phẩm, tìm danh mục có cùng `category_id`; nếu tên danh mục là `Máy tính bảng` thì sửa giá. Vì có hai bảng nên viết rõ `products.price`, `categories.name` để khỏi nhầm cột. Cách ghép hai bảng theo cột chung này chính là JOIN, sẽ học kỹ ở [Ngày 10](../../02-aggregation-and-joins/lessons/10-join.md).
+Đọc như sau: với mỗi sản phẩm, tìm danh mục có cùng `category_id`; nếu tên danh mục là `Máy tính bảng` thì sửa giá. Vì có hai bảng nên viết rõ `products.price`, `categories.name` để khỏi nhầm cột. Cách ghép hai bảng theo cột chung này chính là JOIN, sẽ học kỹ ở [Kết hợp nhiều bảng với JOIN](../../02-aggregation-and-joins/lessons/10-join.md).
 
 > **Ghi chú dialect:** `UPDATE ... FROM` là cú pháp của PostgreSQL (SQL Server cũng có dạng tương tự). MySQL viết `UPDATE products JOIN categories ON ... SET ...`.
 
@@ -384,7 +384,7 @@ ROLLBACK;
 
 ### Khóa ngoại chặn xóa (hoặc xóa lan)
 
-[Ngày 2](02-table-structure-and-data-types.md) bạn đã học các hành vi `ON DELETE`. Giờ là lúc thấy chúng hoạt động.
+[Bảng, kiểu dữ liệu và ràng buộc](02-table-structure-and-data-types.md) bạn đã học các hành vi `ON DELETE`. Giờ là lúc thấy chúng hoạt động.
 
 Khách 1 đã có đơn hàng. Khóa ngoại `orders.customer_id` không khai báo `ON DELETE`, nên mặc định là chặn:
 
@@ -527,7 +527,7 @@ Tóm lại ba thói quen:
 2. Ưu tiên lọc theo khóa chính hoặc cột UNIQUE (`customer_id`, `sku`, `email`), không lọc theo tên vì tên có thể trùng (DSC Shop có hai khách `Nguyễn Văn An`).
 3. Sửa dữ liệu quan trọng thì bọc trong `BEGIN ... COMMIT/ROLLBACK`, nhìn số dòng bị ảnh hưởng và `RETURNING` trước khi `COMMIT`.
 
-Transaction còn nhiều điều để nói (ACID, nhiều người sửa cùng lúc, SAVEPOINT); bạn sẽ học kỹ ở [Ngày 16](/lessons/84a63e85-799f-5df7-8158-499d77fbdcb4).
+Transaction còn nhiều điều để nói (ACID, nhiều người sửa cùng lúc, SAVEPOINT); bạn sẽ học kỹ ở [Transaction và ACID](/lessons/84a63e85-799f-5df7-8158-499d77fbdcb4).
 
 > **Ghi chú dialect:** MySQL viết `START TRANSACTION` (cũng chấp nhận `BEGIN`), SQL Server viết `BEGIN TRANSACTION`. MySQL Workbench mặc định bật safe update mode: `UPDATE`/`DELETE` không lọc theo cột khóa sẽ bị chặn với lỗi 1175. PostgreSQL không có chế độ này, nên quy trình trên càng quan trọng.
 
@@ -664,7 +664,7 @@ WHERE full_name = 'Nguyễn Văn An';
 
 Hai người khác nhau. `UPDATE ... WHERE full_name = 'Nguyễn Văn An'` sẽ sửa cả hai. Đúng: xác định người cần sửa rồi dùng `WHERE customer_id = 15`.
 
-**3. So sánh với NULL bằng `=`.** Như [Ngày 3](03-select-where.md), `= NULL` không bao giờ đúng, nên lệnh sau sửa 0 dòng mà không báo lỗi:
+**3. So sánh với NULL bằng `=`.** Như [SELECT và WHERE, truy vấn và lọc dữ liệu](03-select-where.md), `= NULL` không bao giờ đúng, nên lệnh sau sửa 0 dòng mà không báo lỗi:
 
 ```sql
 -- SAI

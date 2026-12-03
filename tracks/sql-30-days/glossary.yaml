@@ -4,7 +4,7 @@
 # Thứ tự trong file không quan trọng: site xếp A–Z.
 # Không viết dấu ": " trong giá trị (YAML hiểu sai); chữ NULL, true, false phải để trong ngoặc kép.
 
-# ---- Ngày 1: SQL, database, RDBMS
+# ---- SQL, database, RDBMS
 
 - term: SQL
   expansion: Structured Query Language
@@ -49,7 +49,7 @@
   example: SELECT, INSERT, UPDATE, DELETE
   see: [DDL]
 
-# ---- Ngày 2: bảng, kiểu dữ liệu, ràng buộc
+# ---- bảng, kiểu dữ liệu, ràng buộc
 
 - term: schema
   literal: lược đồ, bản phác
@@ -79,7 +79,7 @@
   meaning: Giá trị "không có hoặc chưa biết", khác với 0 và chuỗi rỗng. So sánh với NULL dùng IS NULL, không dùng =.
   example: WHERE phone IS NULL
 
-# ---- Ngày 3: SELECT và WHERE
+# ---- SELECT và WHERE
 
 - term: SELECT
   literal: chọn
@@ -98,7 +98,7 @@
   meaning: Tên tạm đặt cho cột hoặc bảng trong một câu lệnh, viết sau AS.
   example: SELECT price - cost_price AS profit FROM products;
 
-# ---- Ngày 4: ORDER BY, LIMIT, OFFSET
+# ---- ORDER BY, LIMIT, OFFSET
 
 - term: ORDER BY
   literal: sắp xếp theo
@@ -118,7 +118,7 @@
   example: LIMIT 10 OFFSET 20
   see: [LIMIT]
 
-# ---- Ngày 5: biểu thức và hàm
+# ---- biểu thức và hàm
 
 - term: CAST
   literal: đúc, ép khuôn
@@ -138,7 +138,7 @@
   example: NULLIF(city, '')
   see: [COALESCE, "NULL"]
 
-# ---- Ngày 6: ghi dữ liệu
+# ---- ghi dữ liệu
 
 - term: INSERT
   literal: chèn vào

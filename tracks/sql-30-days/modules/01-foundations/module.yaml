@@ -2,7 +2,6 @@ uid: "e7fa4bad-7240-55c2-9838-0146ce1640b7"
 slug: "foundations"
 title: "Chặng 1: Nền tảng và truy vấn đơn giản"
 lessons:
-  - "00-30-day-sql-learning-roadmap"
   - "01-intro-to-sql-and-dbms"
   - "02-table-structure-and-data-types"
   - "03-select-where"

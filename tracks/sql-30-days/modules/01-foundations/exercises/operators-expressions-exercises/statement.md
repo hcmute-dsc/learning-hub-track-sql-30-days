@@ -110,7 +110,7 @@ Kết quả:
 | Phạm Minh Duy | 2003-01-30 | 23 |
 | Tạ Quang Sơn | 2002-12-12 | 23 |
 
-Trẻ nhất là sinh muộn nhất, nên sắp `birth_date DESC`. Đừng sắp theo `tuoi`: Phát và Phong cùng 22 tuổi, nên `ORDER BY tuoi` không quyết định ai đứng trước (thiếu cột phá hòa, như [Ngày 4](../../lessons/04-order-by-limit.md) đã cảnh báo). Thiếu `WHERE birth_date IS NOT NULL` thì `DESC` đặt `NULL` lên đầu, nên điều kiện này là bắt buộc.
+Trẻ nhất là sinh muộn nhất, nên sắp `birth_date DESC`. Đừng sắp theo `tuoi`: Phát và Phong cùng 22 tuổi, nên `ORDER BY tuoi` không quyết định ai đứng trước (thiếu cột phá hòa, như [ORDER BY và LIMIT, sắp xếp và phân trang](../../lessons/04-order-by-limit.md) đã cảnh báo). Thiếu `WHERE birth_date IS NOT NULL` thì `DESC` đặt `NULL` lên đầu, nên điều kiện này là bắt buộc.
 
 </details>
 

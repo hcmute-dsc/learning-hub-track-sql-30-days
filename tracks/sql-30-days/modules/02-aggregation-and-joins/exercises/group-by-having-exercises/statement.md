@@ -89,7 +89,7 @@ Kết quả:
 
 **Bài 4.** Tìm 5 sản phẩm (`product_id`) có giá trị đặt hàng cao nhất trong `order_items` (tổng `quantity * unit_price * (1 - discount)`), kèm tổng số lượng đã đặt. Làm tròn đến đồng.
 
-Lưu ý: đây chưa phải doanh thu. Trong khóa này, doanh thu chỉ tính các đơn có `status NOT IN ('pending', 'cancelled')` (đơn đã thanh toán, khớp với bảng `payments`). Muốn lọc theo `status` phải ghép `order_items` với `orders`, việc của [Ngày 10](../../lessons/10-join.md). Bài này tính mọi đơn, kể cả đơn chờ xử lý và đơn hủy.
+Lưu ý: đây chưa phải doanh thu. Trong khóa này, doanh thu chỉ tính các đơn có `status NOT IN ('pending', 'cancelled')` (đơn đã thanh toán, khớp với bảng `payments`). Muốn lọc theo `status` phải ghép `order_items` với `orders`, việc của [Kết hợp nhiều bảng với JOIN](../../lessons/10-join.md). Bài này tính mọi đơn, kể cả đơn chờ xử lý và đơn hủy.
 
 <details>
 <summary>Đáp án</summary>
@@ -194,7 +194,7 @@ Kết quả:
 | 2025-09-01 | 3 |
 | 2025-11-01 | 3 |
 
-Lọc năm bằng khoảng `>= '2025-01-01' AND < '2026-01-01'` thay vì `EXTRACT(YEAR ...) = 2025`: kết quả như nhau, nhưng cách so sánh trực tiếp trên cột cho phép database dùng index ([Ngày 15](/lessons/5e972586-b489-513f-b017-17ea2a430910), [28](/lessons/3d1620b6-aaf6-5983-a916-0f2d070b6113)).
+Lọc năm bằng khoảng `>= '2025-01-01' AND < '2026-01-01'` thay vì `EXTRACT(YEAR ...) = 2025`: kết quả như nhau, nhưng cách so sánh trực tiếp trên cột cho phép database dùng index ([Index](/lessons/5e972586-b489-513f-b017-17ea2a430910), [Tối ưu truy vấn](/lessons/3d1620b6-aaf6-5983-a916-0f2d070b6113)).
 </details>
 
 **Bài 8.** Tìm các sản phẩm xuất hiện trong ít nhất 3 đơn hàng khác nhau. Hiển thị `product_id`, số đơn và tổng số lượng đã đặt (tính mọi đơn, kể cả đơn chờ và đơn hủy), sắp xếp theo số đơn giảm dần.
@@ -236,7 +236,7 @@ Khóa chính của `order_items` là `(order_id, product_id)`, nên trong một 
 <details>
 <summary>Đáp án</summary>
 
-`GROUP BY customer_id HAVING COUNT(*) >= 3` cho ra 5 dòng (mỗi khách một dòng, xem [mục 6](../../lessons/09-group-by-having.md#6-having-lọc-nhóm-sau-khi-nhóm) của [Ngày 9](../../lessons/09-group-by-having.md)). Muốn đếm số dòng đó, bạn phải tổng hợp thêm một lần nữa trên kết quả của truy vấn trước. Việc này cần truy vấn con trong `FROM`, học ở [Ngày 11](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0):
+`GROUP BY customer_id HAVING COUNT(*) >= 3` cho ra 5 dòng (mỗi khách một dòng, xem [mục 6](../../lessons/09-group-by-having.md#6-having-lọc-nhóm-sau-khi-nhóm) của [Nhóm dữ liệu với GROUP BY và HAVING](../../lessons/09-group-by-having.md)). Muốn đếm số dòng đó, bạn phải tổng hợp thêm một lần nữa trên kết quả của truy vấn trước. Việc này cần truy vấn con trong `FROM`, học ở [Truy vấn con (subquery) và CTE](/lessons/b6103102-58b2-59ef-b904-f6164e82dda0):
 
 ```sql
 SELECT COUNT(*) AS so_khach
