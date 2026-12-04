@@ -286,7 +286,7 @@ ORDER BY e.employee_id;
 | 7 | Lâm Gia Huy | Kỹ thuật viên | Trần Quốc Bảo |
 | 8 | Kiều Anh Thư | Thực tập sinh bán hàng | Phạm Thị Thu |
 
-Dùng `LEFT JOIN` để giữ giám đốc (không có quản lý). Với `INNER JOIN` bạn chỉ còn 7 dòng. SELF JOIN chỉ đi lên được một cấp; đi hết cây (giám đốc → trưởng phòng → nhân viên → thực tập sinh) cần CTE đệ quy, học ở [Window function và truy vấn đệ quy](/lessons/50e4b038-854f-5f1b-a81e-c5bc4637b19f).
+Dùng `LEFT JOIN` để giữ giám đốc (không có quản lý). Với `INNER JOIN` bạn chỉ còn 7 dòng. SELF JOIN chỉ đi lên được một cấp; đi hết cây (giám đốc → trưởng phòng → nhân viên → thực tập sinh) cần CTE đệ quy, học ở [CTE đệ quy](/lessons/01a23c7a-fac7-729a-b453-3f715b0b64de).
 
 ## 7. CROSS JOIN: mọi tổ hợp
 

@@ -244,5 +244,5 @@ Kết quả:
 | Phụ kiện | 65657000 |
 | Máy tính | 42330000 |
 
-Đây là JOIN 5 bảng, trong đó `categories` xuất hiện hai lần với hai vai (`con`, `cha`). Lưu ý `Laptop` lại là con của `Máy tính`: muốn cộng dồn đến danh mục gốc, bạn phải đi lên nhiều cấp, việc của CTE đệ quy ở [Window function và truy vấn đệ quy](/lessons/50e4b038-854f-5f1b-a81e-c5bc4637b19f).
+Đây là JOIN 5 bảng, trong đó `categories` xuất hiện hai lần với hai vai (`con`, `cha`). Lưu ý `Laptop` lại là con của `Máy tính`: muốn cộng dồn đến danh mục gốc, bạn phải đi lên nhiều cấp, việc của CTE đệ quy ở [CTE đệ quy](/lessons/01a23c7a-fac7-729a-b453-3f715b0b64de).
 </details>
